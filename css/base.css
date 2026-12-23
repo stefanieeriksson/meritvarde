@@ -1,8 +1,5 @@
-/* css/base.css: fonts, resets and what all four designs share. Each design sets the colours below in its own file. */
-@font-face{font-family:Familjen;src:url(../fonts/familjen-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:Hanken;src:url(../fonts/hanken-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+/* css/base.css: fonts, resets and the plain structure. The colours are set in css/look.css. */
 @font-face{font-family:Anybody;src:url(../fonts/anybody-latin-standard-normal.woff2) format('woff2');font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-@font-face{font-family:Schibsted;src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
 @font-face{font-family:Bricolage;src:url(../fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
 @font-face{font-family:SplineMono;src:url(../fonts/spline-sans-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
