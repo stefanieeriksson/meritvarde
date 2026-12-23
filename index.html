@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv" data-d="1">
+<html lang="sv" data-d="5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,16 +12,21 @@
 <link rel="stylesheet" href="css/d2.css">
 <link rel="stylesheet" href="css/d3.css">
 <link rel="stylesheet" href="css/d4.css">
+<link rel="stylesheet" href="css/d5.css">
 </head>
 <body>
-<header class="site"><a class="mark" href="./">Meritvärde</a><div id="dots" role="group" aria-label="Välj design"></div></header>
+<header class="site"><a class="mark" href="./">Meritvärde</a><nav aria-label="På sidan"><a href="#rakna">Räkna ut</a><a href="#sa-raknas-det">Så räknas det</a><a href="#meritpoang">Meritpoäng</a><a href="#fragor">Frågor</a></nav><div id="dots" role="group" aria-label="Välj design"></div></header>
 <main>
-<h1>Räkna ut ditt meritvärde</h1>
+<h1 id="rakna">Räkna ut ditt meritvärde</h1>
+<p class="lede">Sätt dina betyg, så räknar vi ihop dem med meritpoängen och visar vad siffran räcker till.</p>
 <div id="app"><p class="hint">Laddar räknaren...</p><noscript>Räknaren behöver JavaScript. Längre ner kan du läsa hur du räknar själv.</noscript></div>
 <article class="info">
+<section id="sa-raknas-det">
 <h2>Så räknas meritvärdet</h2>
 <p>Meritvärdet är siffran du söker till högskolan med. Det är ditt jämförelsetal plus dina meritpoäng, och kan bli högst 22,5.</p>
 <p>Varje betyg har ett värde: A är 20, B är 17,5, C är 15, D är 12,5, E är 10 och F är 0. Gångra värdet med poängen för kursen eller ämnet, lägg ihop allt och dela med alla poäng. Är summan 34 000 och du har 2 400 poäng blir jämförelsetalet 14,17. Gymnasiearbetet räknas inte med.</p>
+</section>
+<section id="meritpoang">
 <h2>Meritpoäng</h2>
 <p>Du kan få högst 2,5 meritpoäng: upp till 1,5 för språk, 1,5 för matte och 1,0 för engelska. Du behöver minst E. Det som krävs för att vara behörig till utbildningen ger inga meritpoäng.</p>
 <div class="tbl"><table>
@@ -36,13 +41,18 @@
 <tr><td>Moderna språk 4</td><td>Moderna språk – fortsättning nivå 2</td><td>1,0</td></tr>
 <tr><td>Moderna språk 5</td><td>Moderna språk – fördjupning nivå 1</td><td>0,5</td></tr>
 </tbody></table></div>
+</section>
+<section>
 <h2>Kursbetyg eller ämnesbetyg?</h2>
 <p>Började du gymnasiet hösten 2024 eller tidigare har du kursbetyg (Gy11): ett betyg för varje kurs. Började du hösten 2025 eller senare får du ämnesbetyg (Gy25): ett betyg för hela ämnet, och klarar du en högre nivå ersätter det betyget nivåerna under.</p>
+</section>
+<section id="fragor">
 <h2>Vanliga frågor</h2>
 <details><summary>Kan jag ha olika meritvärden till olika utbildningar?</summary><p>Ja. Kurser som krävs för en utbildning ger inga meritpoäng dit, men kan ge det någon annanstans. Därför frågar vi vad utbildningen kräver.</p></details>
 <details><summary>Räknas ett F?</summary><p>Ja, ett F i examen räknas som 0 och drar ner snittet.</p></details>
 <details><summary>Hur räknas extra kurser?</summary><p>Utökade kurser räknas bara med om de krävs för behörighet eller ger meritpoäng.</p></details>
 <details><summary>Gäller det här meritvärdet till gymnasiet också?</summary><p>Nej. När du söker till gymnasiet med betyg från nian räknas meritvärdet på ett annat sätt.</p></details>
+</section>
 <p class="src">Det här är en uppskattning, inte ett besked. Kolla mot <a href="https://www.antagning.se/">antagning.se</a> innan du söker. Reglerna kommer från högskoleförordningen, UHR och antagning.se, kurserna från Skolverket. Antagningspoängen är UHR:s från hösten 2026, urval 2.</p>
 </article>
 </main>

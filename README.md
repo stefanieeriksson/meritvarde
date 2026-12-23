@@ -10,15 +10,17 @@ Plain files, no build step, no framework. Run it locally with `python3 -m http.s
 |---|---|
 | `index.html` | the page: title, description, header, and the text for readers and search engines |
 | `js/rules.js` | the rules for the calculation. The original; Truten (repo `syv`, `js/merit.js`) has the same rules |
-| `js/app.js` | the calculator on the page, what is saved, and the four designs |
-| `css/base.css`, `css/d1.css` to `d4.css` | shared styles, and one file per design |
+| `js/app.js` | the calculator on the page, what is saved, and the designs |
+| `css/base.css`, `css/d1.css` to `d5.css` | shared styles, and one file per design |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
 | `tools/test_rules.js` | checks the rules: `node tools/test_rules.js` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
-**The four designs** (circles 1 to 4 in the header, or `?d=1` in the address): 1 one course at a time, 2 everything on one page,
-3 where do you land (last autumn's figures as a landscape; pick a grade, tap the courses), 4 the worksheet with every step of the sum.
+**The designs** (circles 1 to 5 in the header, or `?d=1` in the address): 1 one course at a time, 2 everything on one page,
+3 where do you land (last autumn's figures as a landscape; pick a grade, tap the courses), 4 the worksheet with every step of the sum,
+5 (opens first) Truten's look: neutral background, black header, no dropdowns, choices fold away once made, with the landscape from 3
+and the working from 4. Stefanie didn't like 1 to 4: strong background colours, dropdowns, no header.
 
 **Saved in the browser only** (localStorage): grades in `meritvarde.v1`, the design in `meritvarde.d`. No cookies.
 

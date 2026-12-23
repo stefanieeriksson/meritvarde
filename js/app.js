@@ -1,18 +1,18 @@
-// js/app.js: the calculator on the page: what is saved, the four designs (1-4, the circles in the header) and everything they share.
+// js/app.js: the calculator on the page: what is saved, the designs (1-5, the circles in the header) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The designs' looks are css/d1.css to css/d4.css, switched by data-d on <html>.
+// The rules are js/rules.js. The designs' looks are css/d1.css to css/d5.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}, step, brush}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app'), $$ = q => [...document.querySelectorAll(q)];
-  const DESIGNS = { 1: 'En i taget', 2: 'Allt på en sida', 3: 'Var hamnar du?', 4: 'Räkneblad' };
+  const DESIGNS = { 1: 'En i taget', 2: 'Allt på en sida', 3: 'Var hamnar du?', 4: 'Räkneblad', 5: 'Som Truten' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), step: 0, brush: 'C' });
   let S = fresh(), D = null, lastTotal = 0;
   try { const o = JSON.parse(get(KEY)); if (o && o[11] && o[25]) S = Object.assign(fresh(), o); } catch (e) { /* unreadable: start fresh */ }
-  let d = (new URLSearchParams(location.search).get('d') || get(DKEY) || '1'); if (!DESIGNS[d]) d = '1';
+  let d = (new URLSearchParams(location.search).get('d') || get(DKEY) || '5'); if (!DESIGNS[d]) d = '5';
 
   const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (v, n) => v.toFixed(n == null ? 2 : n).replace('.', ','), int = v => String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
@@ -50,7 +50,7 @@
   }
   function fine() { // what the programme you want requires, and which language level you read
     const a = S.y === '11', M = a ? ['Inget särskilt', 'Matematik 2', 'Matematik 3', 'Matematik 4'] : ['Inget särskilt', 'Matematik nivå 2', 'Matematik – fortsättning nivå 1', 'Matematik – fortsättning nivå 2'];
-    return '<details class="fine"' + (S.fine ? ' open' : '') + '><summary>Vad kräver utbildningen du vill till?</summary><p class="hint">' + (a ? 'Kurser' : 'Nivåer') + ' som krävs ger inga meritpoäng. Vet du inte än kan du lämna det här.</p><label class="sel"><span>Matte</span><select data-req="ma">' + M.map((x, k) => opt(k, st().ma, x)).join('') + '</select></label><label class="sel"><span>Språk</span><select data-req="sp">' + ['Inget särskilt', a ? 'Moderna språk 3' : 'Moderna språk – fortsättning nivå 1'].map((x, k) => opt(k, st().sp, x)).join('') + '</select></label></details>';
+    return '<details class="fine" data-fold="fine"' + (S.fine ? ' open' : '') + '><summary>Vad kräver utbildningen du vill till?</summary><p class="hint">' + (a ? 'Kurser' : 'Nivåer') + ' som krävs ger inga meritpoäng. Vet du inte än kan du lämna det här.</p><label class="sel"><span>Matte</span><select data-req="ma">' + M.map((x, k) => opt(k, st().ma, x)).join('') + '</select></label><label class="sel"><span>Språk</span><select data-req="sp">' + ['Inget särskilt', a ? 'Moderna språk 3' : 'Moderna språk – fortsättning nivå 1'].map((x, k) => opt(k, st().sp, x)).join('') + '</select></label></details>';
   }
   const parts = c => '<dl class="parts"><div><dt>Jämförelsetal</dt><dd>' + num(c.avg) + '</dd></div><div><dt>Meritpoäng</dt><dd>+' + num(c.merit, 1) + '</dd></div></dl>';
   const count = c => c.pts ? '<p class="count">' + int(c.pts) + ' av ' + int(prog().total) + ' poäng har betyg' + (c.pts < prog().total ? ', så siffran kan ändras.' : '.') + '</p>' : '';
@@ -121,7 +121,7 @@
     if (ok) h += note() + '<section class="paint"><h2>Välj ett betyg och tryck på alla ' + words() + ' där du har det</h2><div class="canvas"><div class="tiles">' + T.rows.map((r, i) => '<button type="button" data-tile="' + i + '" class="' + (r.g ? 'on' : '') + '" style="--w:' + r.p + '" aria-label="' + E(r.s) + ', ' + r.p + ' poäng, ' + (r.g ? 'betyg ' + r.g : 'inget betyg') + '"><span>' + E(r.s) + '</span><b>' + (r.g || '') + '</b></button>').join('') + '</div><div class="brush" role="group" aria-label="Betyg att sätta">' + G.map(g => '<button type="button" data-brush="' + g + '" aria-pressed="' + (S.brush === g) + '">' + g + '</button>').join('') + '</div></div></section>' + change() + add() + '<div class="rest">' + after(c) + fine() + '</div>' + saved();
     return h;
   }
-  const change = () => '<details class="fine change"' + (S.change ? ' open' : '') + '><summary>Ändra poäng och språk, eller ta bort ' + words() + '</summary><p class="hint">Läser du språk på ett annat steg? Välj rätt, för steget avgör meritpoängen.</p><ul>' + st().rows.map((r, i) => '<li>' + name(r, i) + points(r, i) + drop(r, i) + '</li>').join('') + '</ul></details>';
+  const change = () => '<details class="fine change" data-fold="change"' + (S.change ? ' open' : '') + '><summary>Ändra poäng och språk, eller ta bort ' + words() + '</summary><p class="hint">Läser du språk på ett annat steg? Välj rätt, för steget avgör meritpoängen.</p><ul>' + st().rows.map((r, i) => '<li>' + name(r, i) + points(r, i) + drop(r, i) + '</li>').join('') + '</ul></details>';
 
   /* ---------- 4: the worksheet ---------- */
   function d4() {
@@ -133,19 +133,62 @@
     return h + fine() + '</div><div class="rest">' + after(c) + '</div>' + saved();
   }
 
+  /* ---------- 5: Truten's look. No dropdowns: chips, and what you have chosen folds away ---------- */
+  const chip = (attr, on, label) => '<button type="button" class="chip" ' + attr + ' aria-pressed="' + !!on + '">' + E(label) + '</button>';
+  function sug(q) { // chips under the search field: what gives merit points, or what matches the typing
+    const T = st(), low = q.trim().toLowerCase();
+    if (!low) return LEVELS[S.y].map((x, i) => T.rows.filter(r => same(r.s, x[0])).reduce((a, r) => a + r.p, 0) >= x[1] ? '' : '<button type="button" class="chip" data-lev="' + i + '">' + E(x[2]) + '</button>').join('');
+    const all = [...new Set(D.gy[S.y].add.concat(LANGS[S.y], LEVELS[S.y].map(x => x[0]).filter(n => !/^Matematik [23]$/.test(n))))].filter(n => n.toLowerCase().includes(low) && (S.y === '25' || !T.rows.some(r => r.s === n)));
+    return all.sort((a, b) => a.toLowerCase().indexOf(low) - b.toLowerCase().indexOf(low) || a.localeCompare(b, 'sv')).slice(0, 10).map(n => '<button type="button" class="chip" data-addc="' + E(n) + '">' + E(n) + '</button>').join('') || '<p class="hint">Finns inte i vår lista. Tryck på Lägg till, så tar vi med den ändå.</p>';
+  }
+  function choose() {
+    const T = st(), p = prog(), set = S.yset || T.prog, need = !set ? 'y' : !p ? 'prog' : p.inr && !T.inr ? 'inr' : '', ask = S.ask && (S.ask !== 'inr' || (p && p.inr)) ? S.ask : need;
+    const done1 = [set && ['y', 'Började', S.y === '11' ? '2024 eller tidigare' : '2025 eller senare'], p && ['prog', 'Program', p.n], p && p.inr && T.inr && ['inr', 'Inriktning', T.inr]].filter(Boolean);
+    let h = done1.length ? '<div class="chosen">' + done1.map(x => '<button type="button" data-ask="' + x[0] + '" aria-expanded="' + (ask === x[0]) + '"><small>' + x[1] + '</small><b>' + E(x[2]) + '</b><span>Ändra</span></button>').join('') + '</div>' : '';
+    const list = (xs, key, cur) => '<div class="chips">' + xs.map(x => chip('data-' + key + '="' + E(x[0]) + '"', cur === x[0], x[1])).join('') + '</div>';
+    if (ask === 'y') h += '<section class="panel q"><h2>När började du gymnasiet?</h2><div class="year">' + YEARS.map(x => '<button type="button" data-y="' + x[0] + '" aria-pressed="' + !!(set && S.y === x[0]) + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join('') + '</div></section>';
+    if (ask === 'prog') { const P = D.gy[S.y].programs; h += '<section class="panel q"><h2>Vilket program går du?</h2><h3>Högskoleförberedande</h3>' + list(P.filter(x => !x.voc).map(x => [x.id, x.n]), 'pb', T.prog) + '<h3>Yrkesprogram</h3>' + list(P.filter(x => x.voc).map(x => [x.id, x.n]), 'pb', T.prog) + '</section>'; }
+    if (ask === 'inr') h += '<section class="panel q"><h2>Vilken inriktning?</h2>' + list(p.inr.map(x => [x.n, x.n]), 'ib', T.inr) + '</section>';
+    return h;
+  }
+  function row5(r, i, c) {
+    const open = S.ed === i, lang = LANGS[S.y].includes(r.s), k = G.indexOf(r.g), P = [50, 100, 150, 200, 300, 400].concat(r.p).filter((x, n, a) => a.indexOf(x) === n).sort((a, b) => a - b);
+    const up = r.g && k > 0 ? calc(st().rows.map((q, n) => n === i ? { ...q, g: G[k - 1] } : q), S.y, st().ma, st().sp).total - c.total : 0;
+    return '<li' + (open ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + r.p + ' poäng</small></div>' + grades(r, i) + '<small class="up">' + (up > 0 ? num(up).replace(/^/, '+') + ' med ' + G[k - 1] : '') + '</small><button type="button" class="edit" data-ed="' + i + '" aria-expanded="' + open + '" aria-label="Ändra ' + E(r.s) + '">Ändra</button>' +
+      (open ? '<div class="more">' + (lang ? '<p>Vilket steg läser du?</p><div class="chips">' + LANGS[S.y].map(x => chip('data-setl="' + i + ':' + E(x) + '"', x === r.s, x.replace('Moderna språk – ', ''))).join('') + '</div>' : '') + '<p>Hur många poäng?</p><div class="chips">' + P.map(x => chip('data-setp="' + i + ':' + x + '"', x === r.p, x)).join('') + '<button type="button" class="rm" data-x="' + i + '">Ta bort ' + (S.y === '11' ? 'kursen' : 'ämnet') + '</button></div></div>' : '') + '</li>';
+  }
+  function d5() {
+    const T = st(), ok = ready(), c = now(), on = ok && c.pts, a = S.y === '11', left = ok ? prog().total - T.rows.reduce((x, r) => x + r.p, 0) : 0;
+    const fold = (key, title, inner) => '<details class="panel fold" data-fold="' + key + '"' + (S[key] ? ' open' : '') + '><summary>' + title + '</summary>' + inner + '</details>';
+    const top = '<section class="panel top5"><div><h2>Ditt meritvärde</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + count(c) : '<p class="wait">' + (ok ? 'Sätt ett betyg, så dyker siffran upp här.' : 'Svara på frågorna ovanför, så börjar vi räkna.') + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? 'Blått är program du hade kommit in på förra hösten, om du är behörig.' : 'Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.') + '</p></div></section>';
+    if (!ok) return choose() + top;
+    const M = a ? ['Inget särskilt', 'Matematik 2', 'Matematik 3', 'Matematik 4'] : ['Inget särskilt', 'Nivå 2', 'Fortsättning nivå 1', 'Fortsättning nivå 2'];
+    const req = fold('fine', 'Vad kräver utbildningen du vill till?', '<p class="hint">' + (a ? 'Kurser' : 'Nivåer') + ' som krävs ger inga meritpoäng. Vet du inte än kan du hoppa över det här.</p><h3>Matte</h3><div class="chips">' + M.map((x, k) => chip('data-setr="ma:' + k + '"', T.ma === k, x)).join('') + '</div><h3>Språk</h3><div class="chips">' + ['Inget särskilt', a ? 'Moderna språk 3' : 'Fortsättning nivå 1'].map((x, k) => chip('data-setr="sp:' + k + '"', T.sp === k, x)).join('') + '</div>');
+    const work = on ? fold('work', 'Visa uträkningen', '<table><tbody>' + T.rows.filter(r => r.g).map(r => '<tr><td>' + E(r.s) + '</td><td>' + num(V[r.g], 1) + ' × ' + r.p + '</td><td>' + int(V[r.g] * r.p) + '</td></tr>').join('') + '</tbody><tfoot><tr><td colspan="2">Summan av allt</td><td>' + int(c.sum) + '</td></tr><tr><td colspan="2">Delat med ' + int(c.pts) + ' poäng</td><td>' + num(c.avg) + '</td></tr><tr><td colspan="2">Meritpoäng</td><td>+' + num(c.merit, 1) + '</td></tr><tr><td colspan="2">Ditt meritvärde</td><td>' + num(c.total) + '</td></tr></tfoot></table>') : '';
+    const empty = T.rows.some(r => !r.g);
+    return choose() + top + '<div class="cols"><div><h2>Dina betyg</h2>' + note().replace('Ändra poängen eller ta bort raden.', 'Tryck på Ändra på raden.') + '<ul class="rows5">' + T.rows.map((r, i) => row5(r, i, c)).join('') + '</ul>' +
+      (empty ? '<div class="chips fill"><span>Fyll resten med</span>' + ['A', 'B', 'C', 'D', 'E'].map(g => '<button type="button" class="chip" data-fill="' + g + '">' + g + '</button>').join('') + '</div>' : '') +
+      '<section class="panel add5"><h2>Har du läst något mer?</h2><p class="hint">' + (left > 0 ? int(left) + ' poäng kvar till ' + int(prog().total) + '. ' : '') + 'De här kan ge meritpoäng. Sök efter andra ' + words() + '.</p><form data-addform><input name="s" data-more="1" aria-label="Sök ' + word() + '" placeholder="Sök ' + word() + '" autocomplete="off"><button type="submit">Lägg till</button></form><div class="chips" id="sug">' + sug('') + '</div></section>' + req + work + saved() + '</div><aside>' + after(c) + '</aside></div>';
+  }
+
   /* ---------- drawing and events ---------- */
   function draw(focus) {
     document.documentElement.dataset.d = d;
     document.getElementById('dots').innerHTML = Object.keys(DESIGNS).map(k => '<button type="button" data-design="' + k + '" aria-pressed="' + (d === k) + '" aria-label="Design ' + k + ': ' + DESIGNS[k] + '" title="' + DESIGNS[k] + '">' + k + '</button>').join('');
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
-    app.querySelectorAll('.fine').forEach(x => { S[x.matches('.change') ? 'change' : 'fine'] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 1: d1, 2: d2, 3: d3, 4: d4 }[d]();
+    app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
+    app.innerHTML = { 1: d1, 2: d2, 3: d3, 4: d4, 5: d5 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
     const b = app.querySelector('[data-total]'); if (b) { const w = v => Math.max(50, Math.min(150, 50 + (v - 10) / 12.5 * 100)); b.style.fontStretch = w(lastTotal || +b.dataset.total) + '%'; const v = +b.dataset.total; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.fontStretch = w(v) + '%'; })); lastTotal = v; }
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };
   const move = n => { S.step += n; done(); window.scrollTo(0, 0); const h = app.querySelector('.card h2, .card .lead'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+  const next = () => { if (d === '1') return move(1); S.ask = ''; S.ed = -1; done(); };
+  function addCourse(n, p) { // Gy25: one grade covers the whole subject, so more of a subject is more points in its row
+    const T = st(), all = D.gy[S.y].add.concat(LEVELS[S.y].map(x => x[0]), LANGS[S.y]), s = all.find(x => x.toLowerCase() === n.toLowerCase()) || n, r = S.y === '25' && T.rows.find(x => x.s === s);
+    if (r) r.p += p; else T.rows.push({ s, p, g: '' });
+  }
   function setGrade(i, g, viaKey) {
     const r = st().rows[i]; if (!r) return; r.g = r.g === g && !viaKey ? '' : g;
     if (d === '1') { save(); draw(); if (r.g) setTimeout(() => { if (d === '1') move(1); }, 260); return; }
@@ -155,15 +198,23 @@
     const b = e.target.closest('button, a'); if (!b) return; const q = b.dataset, T = st();
     if (q.design) { d = q.design; put(DKEY, d); draw(); window.scrollTo(0, 0); return; }
     if (!D || !app.contains(b)) return;
-    if (q.y || q.yb) { S.y = q.y || q.yb; if (q.yb) return move(1); done(); }
-    else if (q.pb) { T.prog = q.pb; T.inr = ''; fillRows(); move(1); }
-    else if (q.ib) { T.inr = q.ib; fillRows(); move(1); }
+    if (q.y || q.yb) { S.y = q.y || q.yb; S.yset = 1; if (q.yb) return move(1); S.ask = ''; S.ed = -1; done(); }
+    else if (q.pb) { T.prog = q.pb; T.inr = ''; fillRows(); next(); }
+    else if (q.ib) { T.inr = q.ib; fillRows(); next(); }
+    else if (q.ask) { S.ask = S.ask === q.ask ? '' : q.ask; done(); }
+    else if (q.ed) { S.ed = S.ed === +q.ed ? -1 : +q.ed; done(); }
+    else if (q.setp) { const [i, v] = q.setp.split(':'); T.rows[+i].p = +v; done(); }
+    else if (q.setl) { const i = q.setl.indexOf(':'); T.rows[+q.setl.slice(0, i)].s = q.setl.slice(i + 1); done(); }
+    else if (q.setr) { const [k, v] = q.setr.split(':'); T[k] = +v; done(); }
+    else if (q.fill) { T.rows.forEach(r => { if (!r.g) r.g = q.fill; }); done(); }
+    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); done('[data-more]'); }
+    else if (q.addc) { addCourse(q.addc, 100); done('[data-more]'); }
     else if (q.step) move(+q.step);
     else if (q.goto) { S.step = +q.goto; move(0); }
     else if (q.g) { const [i, g] = q.g.split(':'); setGrade(+i, g); }
     else if (q.tile) { const r = T.rows[+q.tile]; r.g = r.g === S.brush ? '' : S.brush; done(); }
     else if (q.brush) { S.brush = q.brush; done(); }
-    else if (q.x) { T.rows.splice(+q.x, 1); done(); if (d === '1') move(0); }
+    else if (q.x) { T.rows.splice(+q.x, 1); S.ed = -1; done(); if (d === '1') move(0); }
     else if ('clear' in q) { app.innerHTML = ''; S = fresh(); lastTotal = 0; done(); window.scrollTo(0, 0); }
     else if ('dock' in q) { e.preventDefault(); document.getElementById('res').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   });
@@ -175,8 +226,10 @@
     else if (q.lang) { T.rows[+q.lang].s = v; done(); }
     else if (q.req) { T[q.req] = +v; done(); }
   });
-  app.addEventListener('toggle', e => { if (e.target.matches('.fine')) { S[e.target.matches('.change') ? 'change' : 'fine'] = e.target.open ? 1 : 0; save(); } }, true);
+  document.addEventListener('input', e => { if (e.target.matches('[data-more]')) document.getElementById('sug').innerHTML = sug(e.target.value); });
+  app.addEventListener('toggle', e => { if (e.target.dataset.fold) { S[e.target.dataset.fold] = e.target.open ? 1 : 0; save(); } }, true);
   document.addEventListener('submit', e => {
+    if (e.target.matches('[data-addform]')) { e.preventDefault(); const v = e.target.elements.s.value.trim().slice(0, 80); if (v) { addCourse(v, 100); done('[data-more]'); } return; }
     if (!e.target.matches('[data-add]')) return; e.preventDefault(); const f = e.target.elements, n = f.s.value.trim().slice(0, 80), p = +f.p.value; if (!n) return;
     const T = st(), all = D.gy[S.y].add.concat(LEVELS[S.y].map(x => x[0])), s = all.find(x => x.toLowerCase() === n.toLowerCase()) || n, r = S.y === '25' && T.rows.find(x => !x.g && x.s === s);
     if (r) r.p += p; else T.rows.push({ s, p, g: '' });

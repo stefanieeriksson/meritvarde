@@ -14,5 +14,7 @@ Stefanie's rules (the same as in the Truten repo, `syv`):
 - No characters that only AI uses: no curly apostrophe, no arrows, no ellipsis character, no long dash, no spaced dash as a sentence
   break (subject names like "Matematik – fortsättning" are official and fine).
 - Every file starts with a line saying what it holds (not JSON). New files go in the README's table.
+- The look: Truten's (design 5). Neutral background, a real header, no dropdowns, choices that fold away once made. No strong
+  background colours, no bare enterprise look, nothing sticky except the header.
 - Never make the worksheet design look like a real grade certificate.
 - Don't rename the localStorage keys: students' saved grades are there.
