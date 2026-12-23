@@ -35,7 +35,7 @@ All share Truten's look (`css/look.css`) and the same parts: questions that fold
 number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 and 11 to 13 were dropped (Dec 2026) and nothing is renumbered.
 4 the worksheet: squared paper, ring your grades. 5 the list, as in Truten. 7 the ladder: tiles with programme codes, a shelf and a colour for each area, and a ladder with the
 programmes you stand between. 9 is 5 with fewer boxes and bigger headings. 10 is 5 with the black header
-going on behind the heading. 14 is 5 with the headings on black, and nothing else changed.
+going on behind the heading. 14, 15 and 16 are 5 with a coloured strip behind the headings (light blue, blue, yellow; black was too dark), the number of programmes big with a bar, and coloured scores.
 
 **Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
 

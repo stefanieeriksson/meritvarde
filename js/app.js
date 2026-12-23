@@ -7,7 +7,7 @@
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 9: 'Listan med färre rutor', 10: 'Listan med mörk topp', 14: 'Listan med mörka rubriker' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 9: 'Listan med färre rutor', 10: 'Listan med mörk topp', 14: 'Listan med ljusblå rubriker', 15: 'Listan med blå rubriker', 16: 'Listan med gula rubriker' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;
@@ -55,7 +55,10 @@
   function mean(c) {
     if (!c.pts) return ''; const { under, over } = picks(c, 3, 1);
     const li = (x, up) => '<li' + (up ? ' class="over"' : '') + '><span><b>' + E(x[0]) + '</b><small>' + place(x) + '</small></span><em>' + (up ? num(x[3] - c.total) + L(' till', ' more') : num(x[3])) + '</em></li>';
-    return '<section class="mean"><h2>' + L('Med ', 'With ') + num(c.total) + L(' hade du kommit in på ', ' you would have got into ') + ofAll(c) + L(' program förra hösten', ' university programmes last autumn') + '</h2><p class="hint">' + iffy() + '</p>' +
+    const got = reach(c.total), all = D.adm.p.length, intro = L('Med ', 'With ') + num(c.total) + L(' hade du kommit in på ', ' you would have got into ');
+    // 14 to 16: the count is big, with a bar for how much of everything it is
+    const head = d >= 14 ? intro + '<b>' + int(got) + '</b> <span>' + L('av ', 'of ') + int(all) + L(' program förra hösten', ' programmes last autumn') + '</span><i style="--w:' + (got / all * 100).toFixed(1) + '%"></i>' : intro + ofAll(c) + L(' program förra hösten', ' university programmes last autumn');
+    return '<section class="mean"><h2>' + head + '</h2><p class="hint">' + iffy() + '</p>' +
       (under.length ? '<h3>' + L('Några du hade klarat', 'Some you would have made') + '</h3><ul>' + under.map(x => li(x)).join('') + '</ul>' : '') + (over.length ? '<h3>' + L('Precis utom räckhåll', 'Just out of reach') + '</h3><ul>' + li(over[0], true) + '</ul>' : '') + '</section>';
   }
   function lifts(c) { // what would raise the number most: try each change and compare. [[text, gain]]
@@ -158,7 +161,7 @@
       fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 5: the list (9, 10 and 14 are the same with their own css) ---------- */
+  /* ---------- 5: the list (9, 10 and 14 to 16 are the same with their own css) ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
@@ -205,7 +208,7 @@
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 7: d7, 9: d5, 10: d5, 14: d5 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 9: d5, 10: d5, 14: d5, 15: d5, 16: d5 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };
