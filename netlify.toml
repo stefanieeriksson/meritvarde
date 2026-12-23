@@ -1,6 +1,6 @@
 # netlify.toml: how Netlify publishes the site (preview: https://meritvardenu.netlify.app). Only what the page needs is published.
 [build]
-  command = "rm -rf dist && mkdir dist && cp -r index.html css js data fonts dist/"
+  command = "rm -rf dist && mkdir dist && cp -r index.html icon.svg icon-180.png css js data fonts dist/"
   publish = "dist"
 
 # One app: the parts of the page have their own addresses, all served by index.html (js/pages.js moves to the right part).
@@ -14,6 +14,14 @@
   status = 200
 [[redirects]]
   from = "/fragor"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/en"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/en/*"
   to = "/index.html"
   status = 200
 # /design: the calculator with the five designs to compare (circles in the header). Not linked from anywhere, and kept out of search engines.

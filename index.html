@@ -6,7 +6,8 @@
 <title>Räkna ut ditt meritvärde: gymnasiebetyg och meritpoäng</title>
 <meta name="description" content="Räkna ut ditt meritvärde till högskolan. Fyll i dina gymnasiebetyg, få meritpoängen uträknade och se vilka program du hade kommit in på förra hösten.">
 <meta name="robots" content="noindex"><!-- take this line away at launch: until then the page stays out of Google -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23173b2f'/><path d='M8 23V10l8 8 8-8v13' fill='none' stroke='%23fff' stroke-width='3.6'/></svg>">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/look.css">
 <link rel="stylesheet" href="/css/d1.css">
@@ -15,12 +16,14 @@
 <link rel="stylesheet" href="/css/d4.css">
 </head>
 <body>
-<header class="site"><a class="mark" href="/">Meritvärde.nu</a><nav aria-label="Sidor"><a href="/" aria-current="page">Räkna ut</a><a href="/sa-raknas-det">Så räknas det</a><a class="ph" href="/meritpoang">Meritpoäng</a><a href="/fragor">Frågor</a></nav><div id="dots" role="group" aria-label="Välj design"></div></header>
+<header class="site"><a class="mark" href="/">Meritvärde.nu</a><nav class="in-sv" aria-label="Sidor"><a href="/" aria-current="page">Räkna ut</a><a href="/sa-raknas-det">Så räknas det</a><a class="ph" href="/meritpoang">Meritpoäng</a><a href="/fragor">Frågor</a></nav><nav class="in-en" aria-label="On the page"><a href="/en">Calculator</a><a href="/en/parents">Parents</a><a href="/en/how-it-works">How it works</a><a href="/en/questions">Questions</a></nav><a class="lang" href="/en" lang="en" hreflang="en">English</a><div id="dots" role="group" aria-label="Välj design"></div></header>
 <main>
-<h1>Räkna ut ditt meritvärde</h1>
-<p class="lede">Sätt dina betyg, så räknar vi ihop dem med meritpoängen och visar vad siffran räcker till.</p>
+<h1 class="in-sv">Räkna ut ditt meritvärde</h1>
+<p class="lede in-sv">Sätt dina betyg, så räknar vi ihop dem med meritpoängen och visar vad siffran räcker till.</p>
+<h1 class="in-en">Calculate your meritvärde</h1>
+<p class="lede in-en">Meritvärde is the number you apply to Swedish universities with. Put in the grades from gymnasium (upper secondary school), and see the number and what it is enough for. <a href="/en/parents">Are you a parent? Start here.</a></p>
 <div id="app"><p class="hint">Laddar räknaren...</p><noscript>Räknaren behöver JavaScript. <a href="/sa-raknas-det">Så räknar du själv</a>.</noscript></div>
-<article class="info">
+<article class="info in-sv">
 <section id="sa-raknas-det">
 <h2>Så räknas meritvärdet</h2>
 <p>Meritvärdet är siffran du söker till högskolan med. Det är ditt jämförelsetal plus dina meritpoäng, och kan bli högst 22,5.</p>
@@ -51,7 +54,7 @@
 <details><summary>Hur högt kan meritvärdet bli?</summary><p>22,5. Det är A i allt, som ger 20, plus 2,5 meritpoäng.</p></details>
 <details><summary>Vad är skillnaden på jämförelsetal och meritvärde?</summary><p>Jämförelsetalet är snittet på dina betyg. Meritvärdet är jämförelsetalet plus <a href="/meritpoang">meritpoängen</a>.</p></details>
 <details><summary>Kan jag ha olika meritvärden till olika utbildningar?</summary><p>Ja. Kurser som krävs för en utbildning ger inga meritpoäng dit, men kan ge det någon annanstans. Därför frågar vi vad utbildningen kräver.</p></details>
-<details><summary>Räknas ett F?</summary><p>Ja, ett F i examen räknas som 0 och drar ner snittet.</p></details>
+<details><summary>Räknas ett F?</summary><p>Ja, ett F i examen räknas som 0 och drar ner snittet. Med ämnesbetyg (Gy25) gäller F bara nivån du fick det på: har du C på nivå 2 och F på nivå 3 räknas C på 200 poäng och F på 100.</p></details>
 <details><summary>Hur räknas extra kurser?</summary><p>Utökade kurser räknas bara med om de krävs för behörighet eller ger meritpoäng.</p></details>
 <details><summary>Gäller det här meritvärdet till gymnasiet också?</summary><p>Nej. När du söker till gymnasiet med betyg från nian räknas meritvärdet på ett annat sätt.</p></details>
 <details><summary>Vad behöver man för att komma in?</summary><p>Det beror på hur många som söker, så gränsen ändras varje gång. I räknaren jämför vi med förra hösten. Det är en ledtråd, inget löfte.</p></details>
@@ -59,10 +62,94 @@
 </section>
 <p class="src">Det här är en uppskattning, inte ett besked. Kolla mot <a href="https://www.antagning.se/">antagning.se</a> innan du söker. Reglerna kommer från högskoleförordningen, UHR och antagning.se, kurserna från Skolverket. Antagningspoängen är UHR:s från hösten 2026, urval 2.</p>
 </article>
+<article class="info in-en">
+<section id="parents" class="wide">
+<h2>For parents</h2>
+<p class="big-p">New to the Swedish system? This is what the number means, what happens when, and how you can help, even if you don't speak Swedish.</p>
+<div class="two">
+<div>
+<h3>What is a meritvärde?</h3>
+<p>It is the average of your child's grades from gymnasium (upper secondary school, ages 16 to 19), plus up to 2.5 extra points for advanced maths, English and languages. The highest possible is 22.5. For most programmes there is no essay, no interview and no letter from the school: the number decides.</p>
+<h3>There are two ways in</h3>
+<p>At least a third of the places go by grades, and at least a third by <span lang="sv">högskoleprovet</span>, a voluntary national test held twice a year. You can use both. A weak test result never lowers the chance you have with your grades.</p>
+<h3>A high number is not always enough</h3>
+<p>Your child must also be <b lang="sv">behörig</b>, which means eligible: they must have passed the courses the programme requires. An engineering programme, for example, asks for a lot of maths. Look for "<span lang="sv">behörighet</span>" on the programme's page.</p>
+<h3>What does it cost?</h3>
+<p>There are no tuition fees for citizens of Sweden, the EU, the EEA or Switzerland, for people with a permanent residence permit in Sweden, or for those with a temporary permit for something other than studies. Not sure? <a href="https://www.universityadmissions.se/">Check on universityadmissions.se</a>.</p>
+</div>
+<div>
+<h3>What happens when</h3>
+<p>For programmes that start in the autumn:</p>
+<ul>
+<li><b>Mid-March:</b> applications open on antagning.se.</li>
+<li><b>15 April:</b> last day to apply, in the last year of school and before the final grades are set. Some programmes have other dates.</li>
+<li><b>June:</b> the final grades.</li>
+<li><b>July:</b> the first answer. Your child must reply in time, or the place goes to someone else. Easy to miss in the holidays!</li>
+</ul>
+<h3>How you can help</h3>
+<ul>
+<li>Ask which courses are still left. Those grades can still change the number.</li>
+<li>Talk early about maths, English and languages. The courses that give extra points are often chosen a year ahead.</li>
+<li>Put the dream programme first in the application. Your child is offered the highest choice they get into, so aiming high costs nothing.</li>
+<li>Book a talk with the school's <span lang="sv">studie- och yrkesvägledare</span> (SYV), the study counsellor. It is free, and you can ask for an interpreter.</li>
+<li>Not enough this year? Grades can be improved later in adult education, <span lang="sv">komvux</span>. It is common, and it is not a failure.</li>
+</ul>
+</div>
+</div>
+<h3>Words you will see</h3>
+<dl class="words">
+<div><dt lang="sv">betyg</dt><dd>grade, A to F. E is a pass, F is a fail</dd></div>
+<div><dt lang="sv">poäng</dt><dd>points: how big a course is, not how well it went</dd></div>
+<div><dt lang="sv">jämförelsetal</dt><dd>the grade average, before extra points</dd></div>
+<div><dt lang="sv">meritpoäng</dt><dd>merit points, the extra ones</dd></div>
+<div><dt lang="sv">behörig</dt><dd>eligible, allowed to apply</dd></div>
+<div><dt lang="sv">antagen</dt><dd>admitted: you got in</dd></div>
+<div><dt lang="sv">reserv</dt><dd>on the waiting list</dd></div>
+<div><dt lang="sv">sista anmälningsdag</dt><dd>last day to apply</dd></div>
+</dl>
+</section>
+<section id="how-it-works">
+<h2>How it is counted</h2>
+<p>Every grade has a value: A is 20, B is 17.5, C is 15, D is 12.5, E is 10 and F is 0. Multiply the value by the points for the course, add everything up and divide by all the points. If the sum is 34,000 and you have 2,400 points, the average is 14.17. The final-year project (<span lang="sv">gymnasiearbete</span>) is not counted.</p>
+<p>Then add the merit points. In Swedish texts the decimals have a comma: 14,17.</p>
+</section>
+<section id="merit-points">
+<h2>Merit points</h2>
+<p>You can get at most 2.5: up to 1.5 for languages, 1.5 for maths and 1.0 for English. You need at least an E. Courses that the programme requires give no merit points there.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Course (Gy11)</th><th scope="col">Level (Gy25)</th><th scope="col">Merit points</th></tr></thead>
+<tbody>
+<tr><td><span lang="sv">Engelska 7</span></td><td><span lang="sv">Engelska nivå 3</span></td><td>1.0</td></tr>
+<tr><td><span lang="sv">Matematik 2</span></td><td><span lang="sv">Matematik nivå 2</span></td><td>0.5</td></tr>
+<tr><td><span lang="sv">Matematik 3</span></td><td><span lang="sv">Matematik – fortsättning nivå 1</span></td><td>0.5</td></tr>
+<tr><td><span lang="sv">Matematik 4</span></td><td><span lang="sv">Matematik – fortsättning nivå 2</span></td><td>0.5</td></tr>
+<tr><td><span lang="sv">Matematik 5</span></td><td><span lang="sv">Matematik – fördjupning nivå 1</span></td><td>1.0</td></tr>
+<tr><td><span lang="sv">Moderna språk 3</span></td><td><span lang="sv">Moderna språk – fortsättning nivå 1</span></td><td>0.5</td></tr>
+<tr><td><span lang="sv">Moderna språk 4</span></td><td><span lang="sv">Moderna språk – fortsättning nivå 2</span></td><td>1.0</td></tr>
+<tr><td><span lang="sv">Moderna språk 5</span></td><td><span lang="sv">Moderna språk – fördjupning nivå 1</span></td><td>0.5</td></tr>
+</tbody></table></div>
+<p class="hint">Engelska is English, matematik is maths, moderna språk is modern languages such as Spanish, French or German.</p>
+</section>
+<section>
+<h2>Course grades or subject grades?</h2>
+<p>If you started gymnasium in autumn 2024 or earlier you have course grades (Gy11): one grade for each course. If you started in autumn 2025 or later you get subject grades (Gy25): one grade for the whole subject, and passing a higher level replaces the grade for the levels below.</p>
+</section>
+<section id="questions" class="wide">
+<h2>Common questions</h2>
+<details><summary>How high can it be?</summary><p>22.5. That is an A in everything, which gives 20, plus 2.5 merit points.</p></details>
+<details><summary>What number do you need to get in?</summary><p>It depends on how many apply, so it changes every time. The calculator compares with last autumn. That is a hint, not a promise.</p></details>
+<details><summary>Can I have different numbers for different programmes?</summary><p>Yes. Courses that a programme requires give no merit points there, but they can somewhere else. That is why we ask what the programme requires.</p></details>
+<details><summary>Does an F count?</summary><p>Yes, an F in the diploma counts as 0 and lowers the average. With subject grades (Gy25) the F only counts for the level it was given on: with a C on level 2 and an F on level 3, the C counts for 200 points and the F for 100.</p></details>
+<details><summary>My child has grades from another country. Can we use this?</summary><p>No, this is only for grades from a Swedish gymnasium. Foreign grades are converted by the admissions office when you apply.</p></details>
+<details><summary>Is this the same as the number for getting into gymnasium?</summary><p>No. When you apply to gymnasium with grades from year 9, the meritvärde is counted in another way.</p></details>
+<details><summary>Do you save the grades?</summary><p>No, they are only saved in your own browser. You can remove them with "Clear everything" under the grades.</p></details>
+</section>
+<p class="src">This is an estimate, not a decision. Check with <a href="https://www.antagning.se/">antagning.se</a> before you apply. The rules come from the Swedish Higher Education Ordinance, UHR and antagning.se, the courses from Skolverket. The admission scores are UHR's from autumn 2026, second selection.</p>
+</article>
 </main>
-<footer class="site"><p>En räknare från Truten.</p></footer>
+<footer class="site"><p class="in-sv">En räknare från Truten.</p><p class="in-en">A calculator from Truten.</p></footer>
 <script src="/js/rules.js"></script>
-<script src="/js/app.js"></script>
 <script src="/js/pages.js"></script>
+<script src="/js/app.js"></script>
 </body>
 </html>

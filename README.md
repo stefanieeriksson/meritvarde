@@ -2,7 +2,8 @@
 
 A calculator for the Swedish merit rating (meritvärde) for university applications: Gy11 course grades and Gy25 subject grades, with
 merit points worked out, what the number would have got you into last autumn, and what would raise it. A site of its own that leads on
-to Truten. In Swedish. Preview: https://meritvardenu.netlify.app
+to Truten. In Swedish, with an English version at `/en` that has more for parents.
+Preview: https://meritvardenu.netlify.app
 
 Plain files, no build step, no framework. Run it locally with `python3 tools/serve.py`.
 
@@ -11,13 +12,15 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `index.html` | the whole app: title, description, header, the calculator's place, and the texts to read |
 | `js/rules.js` | the rules for the calculation. The original; Truten (repo `syv`, `js/merit.js`) has the same rules |
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
-| `js/pages.js` | one app, an address for each part without `#` (`/sa-raknas-det`, `/meritpoang`, `/fragor`); also in `netlify.toml` |
+| `js/pages.js` | one app, an address for each part without `#` (`/sa-raknas-det`, `/en/parents` ...), and the switch between Swedish and English; also in `netlify.toml` |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
 | `css/d1.css` to `css/d4.css` | what is special to designs 1 to 4 |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
+| `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
 | `tools/serve.py` | runs the site locally with Netlify's addresses |
 | `tools/test_rules.js` | checks the rules: `node tools/test_rules.js` |
+| `icon.svg`, `icon-180.png` | the icon in the browser tab and on a phone's home screen (for now: number 9, MV joined) |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
 **The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles 1 to 5 in the header switch between them, or `/design?d=1`. All share Truten's look (`css/look.css`), the questions that fold
@@ -31,3 +34,6 @@ grades. 5 the list, as in Truten.
 **Before launch:** pick a design and remove the others, the circles and `/design`, take away the `noindex` line in `index.html`, change `TRUTEN`
 in `js/app.js` to Truten's live address, add Google Analytics (its own property), fill in the missing Gy11 programmes (SA and TE lack
 orientations; BF, EE, FT, FS, IN, NB and RL use the shared list), and update the admission figures once a year.
+
+**Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the texts in `index.html` come twice, in `.in-sv` and `.in-en`.
+Change both. Course names are always saved in Swedish.

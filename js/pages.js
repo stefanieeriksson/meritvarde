@@ -1,34 +1,46 @@
-// js/pages.js: one app, with an address for each part (/sa-raknas-det, /meritpoang, /fragor): the menu moves on the same page and changes the
-// address and the tab title, with no reload. netlify.toml serves index.html at these addresses. Page views can be counted in go() later.
+// js/pages.js: one app, with an address for each part (/sa-raknas-det, /en/parents ...) and the two languages. The menu moves on the same page and
+// changes the address and the tab title, with no reload. netlify.toml serves index.html at these addresses. Loaded before js/app.js, which
+// reads the language from lang on <html>. Page views can be counted in go() later.
 (function () {
   'use strict';
-  const PAGES = { // address: [id of the part, tab title]
-    '/': ['', document.title],
-    '/sa-raknas-det': ['sa-raknas-det', 'Så räknas meritvärdet | Meritvärde.nu'],
-    '/meritpoang': ['meritpoang', 'Meritpoäng: vilka kurser ger, och hur mycket | Meritvärde.nu'],
-    '/fragor': ['fragor', 'Vanliga frågor om meritvärde | Meritvärde.nu']
+  const root = document.documentElement, N = ' | Meritvärde.nu';
+  const PAGES = { // address: [language, id of the part, tab title, the same part in the other language]
+    '/': ['sv', '', document.title, '/en'],
+    '/sa-raknas-det': ['sv', 'sa-raknas-det', 'Så räknas meritvärdet' + N, '/en/how-it-works'],
+    '/meritpoang': ['sv', 'meritpoang', 'Meritpoäng: vilka kurser ger, och hur mycket' + N, '/en/merit-points'],
+    '/fragor': ['sv', 'fragor', 'Vanliga frågor om meritvärde' + N, '/en/questions'],
+    '/en': ['en', '', 'Calculate your meritvärde for Swedish universities' + N, '/'],
+    '/en/parents': ['en', 'parents', 'For parents: how Swedish university admission works' + N, '/'],
+    '/en/how-it-works': ['en', 'how-it-works', 'How meritvärde is counted' + N, '/sa-raknas-det'],
+    '/en/merit-points': ['en', 'merit-points', 'Merit points: which courses give them' + N, '/meritpoang'],
+    '/en/questions': ['en', 'questions', 'Common questions about meritvärde' + N, '/fragor']
   };
-  const path = () => location.pathname.replace(/(.)\/$/, '$1'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const path = () => location.pathname.replace(/(.)\/$/, '$1'), known = () => PAGES[path()] ? path() : /^\/en\//.test(path()) ? '/en' : '/';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, design = path() === '/design'; // at /design the address stays, so the circles do too
   let moved = false; // the visitor has scrolled: don't pull the page back when the calculator has loaded
   function mark(p) {
-    document.title = PAGES[p][1];
+    const [lang, , title, other] = PAGES[p], b = document.querySelector('header .lang'), change = root.lang !== lang;
+    root.lang = lang; document.title = title; document.querySelector('header .mark').setAttribute('href', lang === 'en' ? '/en' : '/');
+    b.textContent = lang === 'en' ? 'Svenska' : 'English'; b.lang = b.hreflang = lang === 'en' ? 'sv' : 'en'; b.setAttribute('href', other);
     document.querySelectorAll('header nav a').forEach(a => { if (a.getAttribute('href') === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (change) document.dispatchEvent(new Event('language'));
   }
   function show(p, smooth) {
-    const el = PAGES[p][0] && document.getElementById(PAGES[p][0]), behavior = smooth && !calm ? 'smooth' : 'instant';
+    const el = PAGES[p][1] && document.getElementById(PAGES[p][1]), behavior = smooth && !calm ? 'smooth' : 'instant';
     if (!el) { window.scrollTo({ top: 0, behavior }); return; }
     el.scrollIntoView({ block: 'start', behavior }); const h = el.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
-  function go(p) {
-    if (path() !== '/design') { if (path() !== p) history.pushState(null, '', p); mark(p); } // at /design the address stays, so the circles do too
-    show(p, true);
+  function go(p, smooth) {
+    if (!design && path() !== p) history.pushState(null, '', p);
+    mark(p); show(p, smooth);
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !PAGES[a.getAttribute('href')]) return;
-    e.preventDefault(); go(a.getAttribute('href'));
+    e.preventDefault(); go(a.getAttribute('href'), !a.matches('.lang'));
   });
   history.scrollRestoration = 'manual'; window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); // back and forward go to the right part; a reload keeps its place
-  window.addEventListener('popstate', () => { const p = path(); if (PAGES[p]) { mark(p); show(p); } });
+  window.addEventListener('popstate', () => { if (!design) { mark(known()); show(known()); } });
   ['wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, () => { moved = true; }, { passive: true }));
-  const start = path(); if (PAGES[start] && start !== '/') { mark(start); show(start); document.addEventListener('calculator-ready', () => { if (!moved && path() === start) show(start); }); }
+  const start = known(); mark(start);
+  if (PAGES[start][1]) { show(start); document.addEventListener('calculator-ready', () => { if (!moved && known() === start) show(start); }); }
 })();
