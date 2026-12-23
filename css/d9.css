@@ -1,0 +1,7 @@
+/* css/d9.css: design 9, the list (5) with fewer boxes: the grades on one sheet, bigger headings, and the boxes at the side without frames. */
+[data-d="9"] h2{letter-spacing:-.025em}[data-d="9"] .q h2,[data-d="9"] .cols>div>h2{font-size:clamp(27px,3vw,34px);font-weight:800}[data-d="9"] .q h3{color:var(--ink)}
+[data-d="9"] .panel{border-color:transparent;box-shadow:none;border-radius:16px}[data-d="9"] .top5{padding:26px 28px}[data-d="9"] .top5 .big{font-size:104px}[data-d="9"] .top5 h2{font-size:22px;font-weight:800}
+[data-d="9"] .rows5{gap:0;background:#fff;border-radius:16px;padding:6px 0}[data-d="9"] .rows5 li{border:0;border-radius:0;padding:9px 14px 9px 22px}[data-d="9"] .rows5 li+li{border-top:1.5px solid #e9edf5}[data-d="9"] .g button{border-color:transparent;background:#eff2f8}
+[data-d="9"] .chosen button{border-color:transparent}[data-d="9"] .chosen button:hover,[data-d="9"] .chosen [aria-expanded=true]{border-color:var(--acc)}[data-d="9"] .chip{box-shadow:none}
+[data-d="9"] aside{gap:34px}[data-d="9"] aside section:not(.truten){padding:0;border:0;border-radius:0;box-shadow:none;background:none}[data-d="9"] aside h2{font-size:27px;font-weight:800;line-height:1.12;padding-top:12px;border-top:4px solid var(--ink)}[data-d="9"] .add5 h2{font-size:26px;font-weight:800}
+@media(max-width:620px){[data-d="9"] .top5{padding:20px 16px}[data-d="9"] .top5 .big{font-size:88px}[data-d="9"] .rows5 li{padding:11px 14px 13px}}

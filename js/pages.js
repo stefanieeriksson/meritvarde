@@ -1,47 +1,34 @@
-// js/pages.js: one app, with an address for each part (/sa-raknas-det, /en/parents ...) and the two languages. The menu moves on the same page and
-// changes the address and the tab title, with no reload. netlify.toml serves index.html at these addresses. Loaded before js/app.js, which
-// reads the language from lang on <html>. Page views can be counted in go() later.
+// js/pages.js: one app, with a page of its own for each address (made by tools/build.js). A link swaps the texts around the calculator and changes the
+// address, the title and the language, with no reload; the calculator stays where it is. Page views can be counted in go() later.
 (function () {
   'use strict';
-  const root = document.documentElement, N = ' | Meritvärde.nu';
-  const PAGES = { // address: [language, id of the part, tab title, the same part in the other language]
-    '/': ['sv', '', document.title, '/en'],
-    '/sa-raknas-det': ['sv', 'sa-raknas-det', 'Så räknas meritvärdet' + N, '/en/how-it-works'],
-    '/meritpoang': ['sv', 'meritpoang', 'Meritpoäng: vilka kurser ger, och hur mycket' + N, '/en/merit-points'],
-    '/fragor': ['sv', 'fragor', 'Vanliga frågor om meritvärde' + N, '/en/questions'],
-    '/en': ['en', '', 'Calculate your meritvärde for Swedish universities' + N, '/'],
-    '/en/parents': ['en', 'parents', 'For parents: how Swedish university admission works' + N, '/'],
-    '/en/how-it-works': ['en', 'how-it-works', 'How meritvärde is counted' + N, '/sa-raknas-det'],
-    '/en/merit-points': ['en', 'merit-points', 'Merit points: which courses give them' + N, '/meritpoang'],
-    '/en/questions': ['en', 'questions', 'Common questions about meritvärde' + N, '/fragor']
-  };
-  const path = () => location.pathname.replace(/(.)\/$/, '$1'), known = () => PAGES[path()] ? path() : /^\/en\//.test(path()) ? '/en' : '/';
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, stay = ['/design', '/truten'].includes(path()); // at these the address stays, and with it the circles or Truten
-  let cur = '', moved = false; // the visitor has scrolled: don't pull the page back when the calculator has loaded
-  function mark(p) {
-    const [lang, , title, other] = PAGES[p], b = document.querySelector('header .lang'), change = root.lang !== lang;
-    cur = p; root.lang = lang; document.title = title; document.querySelector('header .mark').setAttribute('href', lang === 'en' ? '/en' : '/');
-    b.textContent = lang === 'en' ? 'Svenska' : 'English'; b.lang = b.hreflang = lang === 'en' ? 'sv' : 'en'; b.setAttribute('href', other);
-    document.querySelectorAll('header nav a').forEach(a => { if (a.getAttribute('href') === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (change) document.dispatchEvent(new Event('language'));
+  const root = document.documentElement, $ = (q, d) => (d || document).querySelector(q), docs = {};
+  const path = () => location.pathname.replace(/(.)\/$/, '$1'), stay = ['/design', '/truten'].includes(path()); // at these the address stays, and with it the circles or Truten
+  const isPage = a => /^\/[a-z0-9/-]*$/.test(a.getAttribute('href') || '') && !a.target;
+  let turn = 0;
+  function load(p) { return docs[p] || (docs[p] = fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.text(); }).then(t => new DOMParser().parseFromString(t, 'text/html')).catch(e => { delete docs[p]; throw e; })); }
+  function put(doc) {
+    const was = root.lang; ['#intro', '#below'].forEach(q => { $(q).innerHTML = $(q, doc).innerHTML; });
+    ['header nav', 'header .lang'].forEach(q => $(q).replaceWith(document.importNode($(q, doc), true)));
+    $('header .mark').setAttribute('href', $('header .mark', doc).getAttribute('href')); $('meta[name=description]').content = $('meta[name=description]', doc).content;
+    document.title = doc.title; root.lang = doc.documentElement.lang; root.dataset.page = doc.documentElement.dataset.page; foot();
+    if (was !== root.lang) document.dispatchEvent(new Event('language'));
   }
-  function show(p, smooth) {
-    const el = PAGES[p][1] && document.getElementById(PAGES[p][1]), behavior = smooth && !calm ? 'smooth' : 'instant';
-    if (!el) { window.scrollTo({ top: 0, behavior }); return; }
-    el.scrollIntoView({ block: 'start', behavior }); const h = el.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
+  async function go(p, push, keep) {
+    const mine = ++turn; let doc; try { doc = await load(p); } catch (e) { location.href = p; return; }
+    if (mine !== turn) return; // another link was clicked meanwhile
+    if (push && !stay && path() !== p) history.pushState(null, '', p);
+    put(doc); if (keep) return;
+    window.scrollTo({ top: 0, behavior: 'instant' }); const h = $('#intro h1'); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
-  function go(p, smooth) {
-    if (!stay && path() !== p) history.pushState(null, '', p);
-    mark(p); show(p, smooth);
-  }
+  function foot() { if (path() === '/truten') $('footer.site').innerHTML = '<p>' + (root.lang === 'en' ? 'A calculator from Truten.' : 'En räknare från Truten.') + '</p>'; }
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !PAGES[a.getAttribute('href')]) return;
-    e.preventDefault(); go(a.getAttribute('href'), !a.matches('.lang'));
+    if (e.target.closest('[data-calc]')) { $('#intro .calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); return; }
+    const a = e.target.closest('a[href]'); if (!a || !isPage(a) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); const p = a.getAttribute('href'); if (p === root.dataset.page) window.scrollTo({ top: 0, behavior: 'smooth' }); else go(p, true, a.matches('.lang'));
   });
-  history.scrollRestoration = 'manual'; window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); // back and forward go to the right part (within the questions: js/app.js); a reload keeps its place
-  window.addEventListener('popstate', () => { if (!stay && known() !== cur) { mark(known()); show(known()); } });
-  ['wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, () => { moved = true; }, { passive: true }));
-  if (path() === '/truten') document.querySelector('footer.site').innerHTML = '<p class="in-sv">En räknare från Truten.</p><p class="in-en">A calculator from Truten.</p>';
-  const start = known(); mark(start);
-  if (PAGES[start][1]) { show(start); document.addEventListener('calculator-ready', () => { if (!moved && known() === start) show(start); }); }
+  document.addEventListener('pointerover', e => { const a = e.target.closest && e.target.closest('header a[href]'); if (a && isPage(a)) load(a.getAttribute('href')).catch(() => {}); }); // ready before the click
+  history.scrollRestoration = 'manual'; window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); // a reload keeps its place
+  window.addEventListener('popstate', () => { if (!stay && path() !== root.dataset.page) go(path()); }); // back within the questions: js/app.js
+  foot();
 })();

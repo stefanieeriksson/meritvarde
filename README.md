@@ -10,12 +10,14 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 
 | File | What it holds |
 |---|---|
-| `index.html` | the whole app: title, description, header, the calculator's place, and the texts to read |
+| `index.html` | the frame around every page: header, the calculator's place, footer |
+| `pages/sv/`, `pages/en/` | the texts, one file per address, with title and description for search engines |
+| `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
 | `js/rules.js` | the rules for the calculation. The original; Truten (repo `syv`, `js/merit.js`) has the same rules |
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
-| `js/pages.js` | one app, an address for each part without `#` (`/sa-raknas-det`, `/en/parents` ...), and the switch between Swedish and English; also in `netlify.toml` |
+| `js/pages.js` | one app: a link swaps the texts around the calculator with no reload, and changes the address, title and language |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
-| `css/d4.css`, `css/d7.css`, `css/d8.css` | what is special to designs 4, 7 and 8 |
+| `css/d4.css`, `css/d7.css`, `css/d9.css`, `css/d10.css` | what is special to designs 4, 7, 9 and 10 |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -27,9 +29,10 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 
 **The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them, or `/design?d=7`.
 All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
-number (`need`) and the working. No dropdowns. 1 to 3 and 6 were dropped (Dec 2026) and nothing is renumbered.
+number (`need`) and the working. No dropdowns. 1 to 3, 6 and 8 were dropped (Dec 2026) and nothing is renumbered.
 4 the worksheet: squared paper, ring your grades. 5 the list, as in Truten. 7 the ladder: tiles with programme codes, a shelf and a colour for each area, and a ladder with the
-programmes you stand between. 8 is 5 with more contrast: a black result box and coloured headings.
+programmes you stand between. 9 is 5 with fewer boxes and bigger headings. 10 is 5 with the black header
+going on behind the heading.
 
 **Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
 
@@ -37,9 +40,9 @@ programmes you stand between. 8 is 5 with more contrast: a black result box and 
 
 **Saved in the browser only** (localStorage): grades in `meritvarde.v1`, the design in `meritvarde.d`. No cookies.
 
-**Before launch:** pick a design and remove the others, the circles and `/design`, take away the `noindex` line in `index.html`, change `TRUTEN`
+**Before launch:** pick a design and remove the others, the circles and `/design`, set `LAUNCHED` to true in `tools/build.js`, change `TRUTEN`
 in `js/app.js` to Truten's live address, add Google Analytics (its own property), fill in the missing Gy11 programmes (SA and TE lack
 orientations; BF, EE, FT, FS, IN, NB and RL use the shared list), and update the admission figures once a year.
 
-**Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the texts in `index.html` come twice, in `.in-sv` and `.in-en`.
-Change both. Course names are always saved in Swedish.
+**Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the pages are in `pages/sv` and `pages/en`, joined by their
+`other` line. Course names are always saved in Swedish.

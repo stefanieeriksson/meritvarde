@@ -1,43 +1,14 @@
-# netlify.toml: how Netlify publishes the site (preview: https://meritvardenu.netlify.app). Only what the page needs is published.
+# netlify.toml: how Netlify publishes the site (preview: https://preview--meritvardenu.netlify.app). tools/build.js makes dist/.
 [build]
-  command = "rm -rf dist && mkdir dist && cp -r index.html icon.svg icon-v4.svg icon-180.png css js data fonts dist/"
+  command = "node tools/build.js"
   publish = "dist"
 
-# One app: the parts of the page have their own addresses, all served by index.html (js/pages.js moves to the right part).
-[[redirects]]
-  from = "/sa-raknas-det"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/meritpoang"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/fragor"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/en"
-  to = "/index.html"
-  status = 200
-[[redirects]]
-  from = "/en/*"
-  to = "/index.html"
-  status = 200
-# /truten: the same page with the box and the footer line about Truten. Not linked from anywhere.
-[[redirects]]
-  from = "/truten"
-  to = "/index.html"
-  status = 200
+# Which file each address gets is written by the build (dist/_redirects).
+# /truten and /design are not linked from anywhere and always kept out of search engines.
 [[headers]]
   for = "/truten"
   [headers.values]
     X-Robots-Tag = "noindex"
-# /design: the calculator with the five designs to compare (circles in the header). Not linked from anywhere, and kept out of search engines.
-[[redirects]]
-  from = "/design"
-  to = "/index.html"
-  status = 200
 [[headers]]
   for = "/design"
   [headers.values]

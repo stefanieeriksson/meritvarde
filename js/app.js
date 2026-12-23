@@ -1,13 +1,13 @@
 // js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css and d8.css, switched by data-d on <html>.
+// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css, d9.css and d10.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 8: 'Listan med mer kontrast' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 9: 'Listan med färre rutor', 10: 'Listan med mörk topp' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;
@@ -158,7 +158,7 @@
       fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 5: the list (8 is the same with css/d8.css) ---------- */
+  /* ---------- 5: the list (9 and 10 are the same with css/d9.css and css/d10.css) ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
@@ -205,7 +205,7 @@
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 7: d7, 8: d5 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 9: d5, 10: d5 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };
@@ -261,6 +261,6 @@
   document.addEventListener('language', () => draw());
   draw();
   const load = f => fetch('/data/' + f + '.json').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  Promise.all([load('gy11'), load('gy25'), load('admissions'), load('en')]).then(r => { D = { gy: { 11: r[0], 25: r[1] }, adm: r[2], en: r[3] }; draw(); document.dispatchEvent(new Event('calculator-ready')); })
+  Promise.all([load('gy11'), load('gy25'), load('admissions'), load('en')]).then(r => { D = { gy: { 11: r[0], 25: r[1] }, adm: r[2], en: r[3] }; draw(); })
     .catch(e => { console.error(e); app.innerHTML = '<p class="hint">' + L('Räknaren gick inte att ladda. Kontrollera nätet och ladda om sidan.', 'The calculator could not be loaded. Check your connection and reload the page.') + '</p>'; });
 })();
