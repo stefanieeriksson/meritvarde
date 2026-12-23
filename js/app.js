@@ -182,7 +182,7 @@
 
   /* ---------- drawing and events ---------- */
   function draw(focus) {
-    document.documentElement.dataset.d = d;
+    document.documentElement.dataset.d = d; if (TRY) document.querySelector('link[rel=icon]').href = d === '4' ? '/icon-v4.svg' : '/icon.svg';
     if (TRY) document.getElementById('dots').innerHTML = Object.keys(DESIGNS).map(k => '<button type="button" data-design="' + k + '" aria-pressed="' + (d === k) + '" aria-label="Design ' + k + ': ' + DESIGNS[k] + '" title="' + DESIGNS[k] + '">' + k + '</button>').join('');
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
