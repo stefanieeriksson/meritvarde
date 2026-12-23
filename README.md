@@ -15,7 +15,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
 | `js/pages.js` | one app, an address for each part without `#` (`/sa-raknas-det`, `/en/parents` ...), and the switch between Swedish and English; also in `netlify.toml` |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
-| `css/d4.css`, `css/d6.css`, `css/d7.css` | what is special to designs 4, 6 and 7 |
+| `css/d4.css`, `css/d7.css`, `css/d8.css` | what is special to designs 4, 7 and 8 |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -25,12 +25,13 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `icon-v4.svg` | number 23, a comma as three bars: the same two places while design 4 is showing at `/design` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
-**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them, or `/design?d=6`.
+**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them, or `/design?d=7`.
 All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
-number (`need`) and the working. No dropdowns. 1 to 3 were dropped (Dec 2026) and nothing is renumbered.
-4 the worksheet: squared paper, ring your grades. 5 the list, as in Truten. 6 the sentence: you in one sentence, answers marked with a
-highlighter, big type and no boxes. 7 the ladder: tiles with programme codes, a shelf and a colour for each area, and a ladder with the
-programmes you stand between.
+number (`need`) and the working. No dropdowns. 1 to 3 and 6 were dropped (Dec 2026) and nothing is renumbered.
+4 the worksheet: squared paper, ring your grades. 5 the list, as in Truten. 7 the ladder: tiles with programme codes, a shelf and a colour for each area, and a ladder with the
+programmes you stand between. 8 is 5 with more contrast: a black result box and coloured headings.
+
+**Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
 
 **The back button** goes back through the questions (`step` in `js/app.js`): the question opens again with the answer marked.
 

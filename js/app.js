@@ -1,13 +1,13 @@
-// js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles with 4-7 only show at /design) and everything they share.
+// js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d6.css and d7.css, switched by data-d on <html>.
+// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css and d8.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Som Truten', 6: 'Meningen', 7: 'Stegen' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 8: 'Listan med mer kontrast' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;
@@ -75,7 +75,8 @@
     const xs = lifts(c); if (!xs.length) return '';
     return '<section class="lift"><h2>' + L('Det här lyfter mest', 'What would raise it most') + '</h2><ul>' + xs.map(x => '<li><span>' + E(x[0]) + '</span><em>+' + num(x[1]) + '</em></li>').join('') + '</ul></section>';
   }
-  const truten = () => '<section class="truten"><h2>' + L('Vet du inte vad du vill bli?', 'Not sure what you want to be?') + '</h2><p>' + L('I Truten kan du prova en dag på jobbet i olika yrken, och se vilka utbildningar som leder dit.', 'In Truten you can try a day at work in different jobs, and see which programmes lead there.') + '</p><a href="' + TRUTEN + '">' + L('Öppna Truten', 'Open Truten') + '</a></section>';
+  // Truten is only shown at /truten until it is out (js/pages.js adds the line in the footer).
+  const truten = () => location.pathname.replace(/\/$/, '') !== '/truten' ? '' : '<section class="truten"><h2>' + L('Vet du inte vad du vill bli?', 'Not sure what you want to be?') + '</h2><p>' + L('I Truten kan du prova en dag på jobbet i olika yrken, och se vilka utbildningar som leder dit.', 'In Truten you can try a day at work in different jobs, and see which programmes lead there.') + '</p><a href="' + TRUTEN + '">' + L('Öppna Truten', 'Open Truten') + '</a></section>';
   const saved = () => st().rows.some(r => r.g) ? '<p class="saved">' + L('Dina betyg sparas bara i den här webbläsaren.', 'Your grades are saved in this browser only.') + ' <button type="button" data-clear>' + L('Rensa allt', 'Clear everything') + '</button></p>' : '';
   const after = c => mean(c) + lift(c) + (c.pts ? truten() : '');
 
@@ -157,14 +158,14 @@
       fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 5: Truten's look ---------- */
+  /* ---------- 5: the list (8 is the same with css/d8.css) ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
     return choose() + top(c, on, true) + '<div class="cols"><div><h2>' + L('Dina betyg', 'Your grades') + '</h2>' + note() + '<ul class="rows5">' + T.rows.map((r, i) => '<li' + (isOpen(i) ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + (sub(r.s) ? E(sub(r.s)) + ', ' : '') + pt(r.p) + '</small></div>' + grades(r, i) + edit(r, i) + before(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ul>' + fillBox() + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 6 and 7: the same questions and facts as 5, drawn with less of the form and the dashboard ---------- */
+  /* ---------- 7: the same questions and facts as 5, drawn with less of the form and the dashboard ---------- */
   function options() { // the open question: [title, [[heading, [[attribute, value, text, chosen]]]]]
     const ask = asking(), T = st(), p = prog(), P = D.gy[S.y].programs, one = x => ['pb', x.id, x.n, T.prog === x.id];
     if (ask === 'y') return [L('När började du?', 'When did you start?'), [['', YEARS().map(x => ['y', x[0], x[1], !!(isSet() && S.y === x[0])])]]];
@@ -174,21 +175,6 @@
   }
   const soft = n => E(n).replace(/(\S)program/g, '$1&shy;program'); // long names break before "programmet"
   const row = (r, i) => '<li' + (isOpen(i) ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + (sub(r.s) ? E(sub(r.s)) + ', ' : '') + pt(r.p) + '</small></div>' + grades(r, i) + edit(r, i) + before(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>';
-
-  /* 6: a sentence about you, answers marked with a highlighter, and no boxes */
-  function d6() {
-    const T = st(), p = prog(), ask = asking(), c = now(), ok = ready(), on = ok && c.pts, o = options();
-    const w = (k, txt, empty, end) => '<span class="nw"><button type="button" class="w' + (txt ? '' : ' no') + '" data-ask="' + k + '" aria-expanded="' + (ask === k) + '">' + E(txt || empty) + '</button>' + (end || '') + '</span>';
-    const say = '<p class="say">' + L('Jag började gymnasiet ', 'I started gymnasium in ') + w('y', isSet() && (S.y === '11' ? L('2024 eller tidigare', '2024 or earlier') : L('2025 eller senare', '2025 or later')), L('när då?', 'when?'), isSet() ? '' : '.') +
-      (isSet() ? L(' och går ', ' and I am on ') + w('prog', p && p.n, L('vilket program?', 'which programme?'), p && p.inr ? ',' : '.') : '') + (p && p.inr ? L(' inriktning ', ' orientation ') + w('inr', T.inr, L('vilken?', 'which?'), '.') : '') + '</p>';
-    const pick = o ? '<section class="pick"><h2>' + o[0] + '</h2>' + o[1].map(g => (g[0] ? '<h3>' + g[0] + '</h3>' : '') + '<div class="opts">' + g[1].map(x => '<button type="button" data-' + x[0] + '="' + E(x[1]) + '" aria-pressed="' + x[3] + '"><span>' + E(x[2]) + '</span>' + (sub(x[2]) ? '<small>' + E(sub(x[2])) + '</small>' : '') + '</button>').join('') + '</div>').join('') + '</section>' : '';
-    if (!ok) return say + pick;
-    const it = '<section class="it"><div>' + (on ? '<h2>' + L('Det blir', 'That makes') + '</h2><b class="big"><span>' + num(c.total) + '</span></b><p class="from">' + num(c.avg) + L(' från betygen och ', ' from the grades and ') + num(c.merit, 1) + L(' i meritpoäng.', ' in merit points.') + '</p>' + count(c) : '<h2>' + L('Hur gick det?', 'How did it go?') + '</h2><p class="from">' + L('Tryck på dina betyg här nere, så växer siffran fram här.', 'Tap your grades below and the number grows here.') + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Allt blått hade du kommit in på förra hösten, om du är behörig.', 'Everything blue would have let you in last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten.', 'The grades it took last autumn.')) + '</p></div></section>' + need(c);
-    const f = on && picks(c, 4, 1), up = lifts(c);
-    const where = on ? '<section class="where"><h2>' + L('Hit hade du kommit in', 'You would have got in here') + '</h2><p class="from">' + L('Och på ', 'And into ') + ofAll(c) + L(' program sammanlagt. ', ' programmes in all. ') + iffy() + '</p><ul>' + f.under.map(x => '<li><b>' + E(x[0]) + '</b><small>' + place(x) + '</small><em>' + num(x[3]) + '</em></li>').join('') + '</ul>' + (f.over[0] ? '<p class="near"><b>' + L('Så nära: ', 'So close: ') + '</b>' + E(f.over[0][0]) + ', ' + place(f.over[0]) + '. <b class="hl">' + num(f.over[0][3] - c.total) + L(' till', ' more') + '</b></p>' : '') + '</section>' : '';
-    const higher = up.length ? '<section class="higher"><h2>' + L('Vill du högre?', 'Want to get higher?') + '</h2><ul>' + up.map(x => '<li><b class="hl">+' + num(x[1]) + '</b><span>' + E(x[0]) + '</span></li>').join('') + '</ul></section>' : '';
-    return say + pick + it + '<section class="how"><h2>' + L('Så här gick det', 'This is how it went') + '</h2>' + note() + '<ul>' + T.rows.map(row).join('') + '</ul>' + fillBox() + '</section>' + '<div class="pair">' + where + '<div>' + higher + addBox() + '</div></div>' + workBox(c) + saved() + (on ? '<aside>' + truten() + '</aside>' : '');
-  }
 
   /* 7: tiles with the programme codes, shelves with a colour for each area, and a ladder that shows which programmes you stand between */
   const AREAS = [['Språk', 'coral', /engelska|svenska|språk|modersmål|kinesiska|latin|retorik|skrivande|litteratur/i, 'Languages'], ['Matte', 'blue', /^matematik/i, 'Maths'], ['Natur och teknik', 'mint', /biologi|\bfysik|kemi|naturkunskap|naturvet|teknik|programmering|bioteknik|cad|konstruktion|webb|artificiell|energi/i, 'Science and technology'],
@@ -209,7 +195,7 @@
       const a = calc(xs.map(x => x[0]), S.y, 9, 1); return '<details class="shelf ' + col + '" data-fold="s' + k + '"' + (S['s' + k] === 0 ? '' : ' open') + '><summary><span>' + L(n, e) + '</span>' + (a.pts ? '<b>' + num(a.avg, 1) + '</b>' : '') + '</summary><ul>' + xs.map(x => row(x[0], x[1])).join('') + '</ul></details>';
     }).join('');
     const up = lifts(c), quests = up.length ? '<section class="quests"><h2>' + L('Nästa steg upp', 'Next step up') + '</h2><ul>' + up.map(x => '<li><b>+' + num(x[1]) + '</b><span>' + E(x[0]) + '</span></li>').join('') + '</ul></section>' : '';
-    return me + pick + score + '<h2 class="hd">' + L('Dina betyg', 'Your grades') + '</h2>' + note() + '<div class="shelves">' + shelves + '</div>' + fillBox() + '<div class="pair">' + addBox() + '<div>' + quests + (on ? '<aside>' + truten() + '</aside>' : '') + '</div></div>' + workBox(c) + saved();
+    return me + pick + score + '<h2 class="hd">' + L('Dina betyg', 'Your grades') + '</h2>' + note() + '<div class="shelves">' + shelves + '</div>' + fillBox() + '<div class="pair">' + addBox() + '<div>' + quests + (on && truten() ? '<aside>' + truten() + '</aside>' : '') + '</div></div>' + workBox(c) + saved();
   }
 
   /* ---------- drawing and events ---------- */
@@ -219,7 +205,7 @@
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 6: d6, 7: d7 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 8: d5 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };

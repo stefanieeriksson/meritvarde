@@ -24,6 +24,15 @@
   from = "/en/*"
   to = "/index.html"
   status = 200
+# /truten: the same page with the box and the footer line about Truten. Not linked from anywhere.
+[[redirects]]
+  from = "/truten"
+  to = "/index.html"
+  status = 200
+[[headers]]
+  for = "/truten"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 # /design: the calculator with the five designs to compare (circles in the header). Not linked from anywhere, and kept out of search engines.
 [[redirects]]
   from = "/design"
