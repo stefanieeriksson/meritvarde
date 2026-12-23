@@ -8,6 +8,8 @@ Stefanie's rules (the same as in the Truten repo, `syv`):
   ask, wait. Her OK covers what was agreed and nothing more. No background coding without her OK.
 - **Test only what is necessary**, only what the change touched. `node tools/test_rules.js` when the rules change. No tests for the
   design alternatives while they are being tried out.
+- **Push to the branch `preview` only.** Never to `main` unless Stefanie says it should go live: each push to `main` is a production deploy that
+  costs Netlify credits (15 each, Dec 2026). Branch deploys are free.
 - **Don't lie:** never say something is pushed or live without checking the remote.
 - The site is in Swedish, for students in their last year applying to university, on phones and Chromebooks. Calm and trustworthy with a
   little warmth. No gull: it lives in Truten. She reads and writes English and Swedish.
