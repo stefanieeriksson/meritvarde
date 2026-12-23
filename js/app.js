@@ -1,19 +1,19 @@
 // js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css, d9.css and d10.css, switched by data-d on <html>.
+// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css, and d9.css to d13.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 9: 'Listan med färre rutor', 10: 'Listan med mörk topp' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 9: 'Listan med färre rutor', 10: 'Listan med mörk topp', 11: 'Betygsfärger', 12: 'Horisonten', 13: 'Gult och svart' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;
   try { const o = JSON.parse(get(KEY)); if (o && o[11] && o[25]) S = Object.assign(fresh(), o); } catch (e) { /* unreadable: start fresh */ }
   const TRY = /^\/design\/?$/.test(location.pathname); // the address where the designs can be compared
-  let d = TRY && (new URLSearchParams(location.search).get('d') || get(DKEY)) || '5'; if (!DESIGNS[d]) d = '5';
+  let d = (/^\/(\d+)\/?$/.exec(location.pathname) || [])[1] || TRY && (new URLSearchParams(location.search).get('d') || get(DKEY)) || '5'; if (!DESIGNS[d]) d = '5';
 
   const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Two languages: /en is English (js/pages.js sets lang on <html>). Course and programme names stay Swedish, with English beside them (data/en.json).
@@ -144,10 +144,11 @@
     const n = Math.round((HI - LO) / BIN), bins = Array(n).fill(0); D.adm.p.forEach(x => { if (x[3]) bins[Math.max(0, Math.min(n - 1, Math.floor((x[3] - LO) / BIN)))]++; });
     const top = Math.max(...bins), W = 1000, H = 260, w = W / n, x = Math.max(0, Math.min(W, (mv - LO) / (HI - LO) * W));
     const path = 'M0 ' + H + bins.map((b, i) => 'V' + (H - b / top * (H - 10)).toFixed(1) + 'H' + ((i + 1) * w).toFixed(1)).join('') + 'V' + H + 'Z';
-    return '<figure class="land"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + L('Hur många program som hade varje antagningspoäng förra hösten', 'How many programmes had each admission score last autumn') + '"><defs><clipPath id="me"><rect x="0" y="0" width="' + x.toFixed(1) + '" height="' + H + '"/></clipPath></defs><path class="all" d="' + path + '"/><path class="mine" clip-path="url(#me)" d="' + path + '"/></svg>' + (mv ? '<i style="left:' + (x / W * 100).toFixed(2) + '%"></i>' : '') + '<div class="axis">' + [10, 12.5, 15, 17.5, 20, 22.5].map(v => '<span style="left:' + (v - LO) / (HI - LO) * 100 + '%">' + dot(v) + '</span>').join('') + '</div></figure>';
+    return '<figure class="land"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + L('Hur många program som hade varje antagningspoäng förra hösten', 'How many programmes had each admission score last autumn') + '"><defs><clipPath id="me"><rect x="0" y="0" width="' + x.toFixed(1) + '" height="' + H + '"/></clipPath><linearGradient id="ramp"><stop offset="0" stop-color="#f5c842"/><stop offset=".2" stop-color="#8ccb5e"/><stop offset=".4" stop-color="#1fae9b"/><stop offset=".6" stop-color="#2c6fe3"/><stop offset=".8" stop-color="#5a35d6"/><stop offset="1" stop-color="#3a1a9c"/></linearGradient></defs><path class="all" d="' + path + '"/><path class="mine" clip-path="url(#me)" d="' + path + '"/></svg>' + (mv ? '<i style="left:' + (x / W * 100).toFixed(2) + '%"></i>' : '') + '<div class="axis">' + [10, 12.5, 15, 17.5, 20, 22.5].map(v => '<span style="left:' + (v - LO) / (HI - LO) * 100 + '%">' + dot(v) + '</span>').join('') + '</div></figure>';
   }
+  const tone = () => ({ 11: L('Det färgade', 'The coloured part'), 12: L('Gult', 'Yellow'), 13: L('Svart', 'Black') })[d] || L('Blått', 'Blue'); // the chart's colour in each design
   function top(c, on, ok) { // the number beside the landscape
-    return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + count(c) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div>' + (on ? need(c) : '') + '</section>';
+    return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + count(c) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? tone() + L(' är program du hade kommit in på förra hösten, om du är behörig.', ' is programmes you would have got into last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div>' + (on ? need(c) : '') + '</section>';
   }
 
   /* ---------- 4: the worksheet: squared paper, ring your grades ---------- */
@@ -158,12 +159,15 @@
       fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 5: the list (9 and 10 are the same with css/d9.css and css/d10.css) ---------- */
+  /* ---------- 5: the list (9, 10, 11 and 13 are the same with their own css) ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
     return choose() + top(c, on, true) + '<div class="cols"><div><h2>' + L('Dina betyg', 'Your grades') + '</h2>' + note() + '<ul class="rows5">' + T.rows.map((r, i) => '<li' + (isOpen(i) ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + (sub(r.s) ? E(sub(r.s)) + ', ' : '') + pt(r.p) + '</small></div>' + grades(r, i) + edit(r, i) + before(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ul>' + fillBox() + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
+
+  /* ---------- 12: the list, with the answers and the number on black and the chart as a skyline across the page ---------- */
+  function d12() { const h = d5(), k = h.indexOf('<div class="cols">'); return '<div class="stage">' + (k < 0 ? h : h.slice(0, k)) + '</div>' + (k < 0 ? '' : h.slice(k)); }
 
   /* ---------- 7: the same questions and facts as 5, drawn with less of the form and the dashboard ---------- */
   function options() { // the open question: [title, [[heading, [[attribute, value, text, chosen]]]]]
@@ -200,12 +204,12 @@
 
   /* ---------- drawing and events ---------- */
   function draw(focus) {
-    document.documentElement.dataset.d = d; if (TRY) document.querySelector('link[rel=icon]').href = document.querySelector('.mark img').src = d === '4' ? '/icon-v4.svg' : '/icon.svg';
+    document.documentElement.dataset.d = d; if (TRY || d === '4') document.querySelector('link[rel=icon]').href = document.querySelector('.mark img').src = d === '4' ? '/icon-v4.svg' : '/icon.svg';
     if (TRY) document.getElementById('dots').innerHTML = Object.keys(DESIGNS).map(k => '<button type="button" data-design="' + k + '" aria-pressed="' + (d === k) + '" aria-label="Design ' + k + ': ' + DESIGNS[k] + '" title="' + DESIGNS[k] + '">' + k + '</button>').join('');
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 7: d7, 9: d5, 10: d5 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 9: d5, 10: d5, 11: d5, 12: d12, 13: d5 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };

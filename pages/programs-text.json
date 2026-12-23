@@ -1,0 +1,17 @@
+[
+{"address": "/lakarprogrammet", "name": "läkarprogrammet", "match": "^läkarprogram", "text": "Läkarprogrammet är ett av de svåraste att komma in på. Här skiljer hundradelar, och då kan meritpoängen avgöra allt."},
+{"address": "/juristprogrammet", "name": "juristprogrammet", "match": "^juristprogram", "text": "Alla juristprogram leder till samma juristexamen, men det är stor skillnad på vad som krävs. Kolla fler städer än den du tänkte på först."},
+{"address": "/psykologprogrammet", "name": "psykologprogrammet", "match": "^psykologprogram", "text": "Psykologprogrammet finns på fler ställen än många tror, och det skiljer nästan två hela poäng mellan dem."},
+{"address": "/tandlakarprogrammet", "name": "tandläkarprogrammet", "match": "^tandläkar", "text": "Det går bara att bli tandläkare på några få ställen i Sverige, så gränserna ligger nära varandra."},
+{"address": "/veterinarprogrammet", "name": "veterinärprogrammet", "match": "^veterinärprogram", "text": "Det finns bara ett veterinärprogram i Sverige. Alla som vill bli veterinär här söker alltså till samma ställe."},
+{"address": "/socionomprogrammet", "name": "socionomprogrammet", "match": "^socionom", "text": "Socionomprogrammet finns över hela landet, och det kan skilja flera poäng mellan två städer."},
+{"address": "/sjukskoterskeprogrammet", "name": "sjuksköterskeprogrammet", "match": "^sjuksköterske", "text": "Sjuksköterska kan man läsa till på väldigt många ställen. På några av dem kom alla behöriga in."},
+{"address": "/fysioterapeutprogrammet", "name": "fysioterapeutprogrammet", "match": "^fysioterapeut", "text": "Fysioterapeut hette förut sjukgymnast. Var du söker spelar stor roll för vad som krävs."},
+{"address": "/logopedprogrammet", "name": "logopedprogrammet", "match": "^logopedprogram", "text": "Logopeder jobbar med tal, språk, röst och sväljning. Utbildningen finns bara på några få ställen."},
+{"address": "/civilekonomprogrammet", "name": "civilekonomprogrammet", "match": "^civilekonom", "text": "Civilekonom är en fyraårig utbildning. Vill du plugga ekonomi finns det också treåriga ekonomprogram, som inte är med i listan."},
+{"address": "/civilingenjor", "name": "civilingenjör", "match": "^civilingenjör", "text": "Civilingenjör är många olika program, från de allra svåraste till sådana där alla behöriga kom in. Inriktningen spelar lika stor roll som staden."},
+{"address": "/hogskoleingenjor", "name": "högskoleingenjör", "match": "^högskoleingenjör", "text": "Högskoleingenjör är tre år, två kortare än civilingenjör. Till många av programmen kom alla behöriga in."},
+{"address": "/arkitektprogrammet", "name": "arkitektprogrammet", "match": "^arkitekt(ur$|utbildning|programmet)", "text": "Arkitekt kan man läsa till på några få ställen. En del av platserna går till sökande som gjort arkitektprovet, så betygen är inte enda vägen in."},
+{"address": "/kriminologi", "name": "kriminologi", "match": "kriminolog", "text": "Kriminologi är populärt, och utbildningarna ser olika ut. Läs om dem innan du väljer efter siffran."},
+{"address": "/forskollararprogrammet", "name": "förskollärarprogrammet", "match": "^förskollär", "text": "Förra hösten kom alla behöriga som sökte med betyg in, på alla ställen. Här är det alltså behörigheten du ska kolla, mer än meritvärdet."}
+]

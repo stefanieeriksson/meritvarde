@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const root = document.documentElement, $ = (q, d) => (d || document).querySelector(q), docs = {};
-  const path = () => location.pathname.replace(/(.)\/$/, '$1'), stay = ['/design', '/truten'].includes(path()); // at these the address stays, and with it the circles or Truten
+  const path = () => location.pathname.replace(/(.)\/$/, '$1'), stay = /^\/(design|truten|\d+)$/.test(path()); // at these the address stays, and with it the circles, the design or Truten
   const isPage = a => /^\/[a-z0-9/-]*$/.test(a.getAttribute('href') || '') && !a.target;
   let turn = 0;
   function load(p) { return docs[p] || (docs[p] = fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.text(); }).then(t => new DOMParser().parseFromString(t, 'text/html')).catch(e => { delete docs[p]; throw e; })); }

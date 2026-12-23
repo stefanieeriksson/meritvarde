@@ -3,17 +3,8 @@
   command = "node tools/build.js"
   publish = "dist"
 
-# Which file each address gets is written by the build (dist/_redirects).
-# /truten and /design are not linked from anywhere and always kept out of search engines.
-[[headers]]
-  for = "/truten"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-[[headers]]
-  for = "/design"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-
+# Which file each address gets is written by the build (dist/_redirects), and
+# dist/_headers keeps /truten, /design and /11 (one per design) out of search engines.
 [[headers]]
   for = "/*"
   [headers.values]
