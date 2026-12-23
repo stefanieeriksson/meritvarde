@@ -20,8 +20,8 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
 | `tools/serve.py` | runs the site locally with Netlify's addresses |
 | `tools/test_rules.js` | checks the rules: `node tools/test_rules.js` |
-| `icon.svg`, `icon-180.png` | the icon in the header, the browser tab and on a phone's home screen (number 24: an M that runs into a V as a data line) |
-| `icon-v4.svg` | the same two places while design 4 is showing at `/design` |
+| `icon.svg`, `icon-180.png` | the icon in the header, the browser tab and on a phone's home screen (number 23: a comma as three bars) |
+| `icon-v4.svg` | number 24, an M that runs into a V as a data line: the same two places while design 4 is showing at `/design` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
 **The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles 1 to 5 in the header switch between them, or `/design?d=1`. All share Truten's look (`css/look.css`), the questions that fold
