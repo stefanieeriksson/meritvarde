@@ -1,4 +1,4 @@
-// js/app.js: the calculator on the page: what is saved, the designs (1-5, the circles in the header) and everything they share.
+// js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles with 1-5 only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
 // The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d1.css to css/d4.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}, step, brush}; the design in 'meritvarde.d'.
@@ -12,7 +12,8 @@
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), step: 0, brush: 'C' });
   let S = fresh(), D = null, lastTotal = 0;
   try { const o = JSON.parse(get(KEY)); if (o && o[11] && o[25]) S = Object.assign(fresh(), o); } catch (e) { /* unreadable: start fresh */ }
-  let d = (new URLSearchParams(location.search).get('d') || get(DKEY) || '5'); if (!DESIGNS[d]) d = '5';
+  const TRY = /^\/design\/?$/.test(location.pathname); // the address where the designs can be compared
+  let d = TRY && (new URLSearchParams(location.search).get('d') || get(DKEY)) || '5'; if (!DESIGNS[d]) d = '5';
 
   const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (v, n) => v.toFixed(n == null ? 2 : n).replace('.', ','), int = v => String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
@@ -87,7 +88,6 @@
     return '<div class="more">' + (LANGS[S.y].includes(r.s) ? '<p>Vilket steg läser du?</p><div class="chips">' + LANGS[S.y].map(x => chip('data-setl="' + i + ':' + E(x) + '"', x === r.s, x.replace('Moderna språk – ', ''))).join('') + '</div>' : '') + '<p>Hur många poäng?</p><div class="chips">' + P.map(x => chip('data-setp="' + i + ':' + x + '"', x === r.p, x)).join('') + '<button type="button" class="rm" data-x="' + i + '">Ta bort ' + (S.y === '11' ? 'kursen' : 'ämnet') + '</button></div></div>';
   }
   const isOpen = i => S.ed === i, edit = (r, i, label) => '<button type="button" class="edit" data-ed="' + i + '" aria-expanded="' + isOpen(i) + '" aria-label="Ändra ' + E(r.s) + ', ' + r.p + ' poäng">' + (label || 'Ändra') + '</button>';
-  function up(r, i, c) { const k = G.indexOf(r.g); if (!r.g || k < 1) return ''; const v = calc(st().rows.map((q, n) => n === i ? { ...q, g: G[k - 1] } : q), S.y, st().ma, st().sp).total - c.total; return v > 0 ? '+' + num(v) + ' med ' + G[k - 1] : ''; }
   const fold = (key, title, inner) => '<details class="panel fold" data-fold="' + key + '"' + (S[key] ? ' open' : '') + '><summary>' + title + '</summary>' + inner + '</details>';
   function addBox() {
     const left = prog().total - st().rows.reduce((x, r) => x + r.p, 0);
@@ -147,26 +147,25 @@
       '<div class="cols"><div>' + fold('change', 'Ändra poäng och språk, eller ta bort ' + words(), '<p class="hint">Tryck på det du vill ändra.</p><div class="chips">' + T.rows.map((r, i) => chip('data-ed="' + i + '"', isOpen(i), r.s + ', ' + r.p + ' p')).join('') + '</div>' + (o ? more(o, S.ed) : '')) + addBox() + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 4: the worksheet, with every step of the sum ---------- */
+  /* ---------- 4: the worksheet: squared paper, ring your grades ---------- */
   function d4() {
     const c = now(), T = st();
-    if (!ready()) return choose() + '<div class="sheet"><p class="wait">Här skriver vi upp dina ' + words() + '. Sen ringar du in betygen.</p></div>';
-    const m = [['engelska', c.en], ['matte', c.m], ['språk', c.la]].filter(x => x[1]).map(x => x[0] + ' ' + num(x[1], 1)).join(', ');
-    return choose() + note() + '<div class="sheet"><ol class="calc"><li class="th" aria-hidden="true"><span>' + (S.y === '11' ? 'Kurs' : 'Ämne') + '</span><span>Ringa in ditt betyg</span><span>Betyg × poäng</span></li>' + T.rows.map((r, i) => '<li><span class="nm">' + E(r.s) + '</span>' + grades(r, i) + '<span class="sum">' + (r.g ? num(V[r.g], 1) + ' × ' : '') + edit(r, i, r.p + (r.g ? '' : ' p')) + '<b>' + (r.g ? int(V[r.g] * r.p) : '') + '</b></span>' + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ol>' +
-      (c.pts ? '<div class="work"><p><span>Summan av allt</span><b>' + int(c.sum) + '</b></p><p><span>Delat med poängen, ' + int(c.sum) + ' / ' + int(c.pts) + '</span><b>' + num(c.avg) + '</b></p><p><span>Meritpoäng' + (m ? ': ' + m : '') + '</span><b>+ ' + num(c.merit, 1) + '</b></p><p class="ans"><span>Ditt meritvärde</span><b class="big">' + num(c.total) + '</b></p>' + count(c) + '</div>' : '') + '</div>' + fillBox() + '<div class="cols"><div>' + addBox() + reqBox() + saved() + '</div><aside>' + after(c) + '</aside></div>';
+    if (!ready()) return choose() + top(c, false, false);
+    return choose() + top(c, c.pts, true) + note() + '<div class="sheet"><ol class="calc"><li class="th" aria-hidden="true"><span>' + (S.y === '11' ? 'Kurs' : 'Ämne') + '</span><span>Ringa in ditt betyg</span></li>' + T.rows.map((r, i) => '<li><div class="nm"><b>' + E(r.s) + '</b><small>' + r.p + ' poäng</small></div>' + grades(r, i) + edit(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ol></div>' +
+      fillBox() + '<div class="cols"><div>' + addBox() + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
   /* ---------- 5: Truten's look ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
-    return choose() + top(c, on, true) + '<div class="cols"><div><h2>Dina betyg</h2>' + note() + '<ul class="rows5">' + T.rows.map((r, i) => '<li' + (isOpen(i) ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + r.p + ' poäng</small></div>' + grades(r, i) + '<small class="up">' + up(r, i, c) + '</small>' + edit(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ul>' + fillBox() + addBox() + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
+    return choose() + top(c, on, true) + '<div class="cols"><div><h2>Dina betyg</h2>' + note() + '<ul class="rows5">' + T.rows.map((r, i) => '<li' + (isOpen(i) ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + r.p + ' poäng</small></div>' + grades(r, i) + edit(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ul>' + fillBox() + addBox() + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
   /* ---------- drawing and events ---------- */
   function draw(focus) {
     document.documentElement.dataset.d = d;
-    document.getElementById('dots').innerHTML = Object.keys(DESIGNS).map(k => '<button type="button" data-design="' + k + '" aria-pressed="' + (d === k) + '" aria-label="Design ' + k + ': ' + DESIGNS[k] + '" title="' + DESIGNS[k] + '">' + k + '</button>').join('');
+    if (TRY) document.getElementById('dots').innerHTML = Object.keys(DESIGNS).map(k => '<button type="button" data-design="' + k + '" aria-pressed="' + (d === k) + '" aria-label="Design ' + k + ': ' + DESIGNS[k] + '" title="' + DESIGNS[k] + '">' + k + '</button>').join('');
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
@@ -209,7 +208,6 @@
     else if (q.brush) { S.brush = q.brush; done(); }
     else if (q.x) { T.rows.splice(+q.x, 1); S.ed = -1; done(); if (d === '1') move(0); }
     else if ('clear' in q) { app.innerHTML = ''; S = fresh(); lastTotal = 0; done(); window.scrollTo(0, 0); }
-    else if ('dock' in q) { e.preventDefault(); document.getElementById('res').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   });
   document.addEventListener('input', e => { if (e.target.matches('[data-more]')) document.getElementById('sug').innerHTML = sug(e.target.value); });
   app.addEventListener('toggle', e => { if (e.target.dataset.fold) { S[e.target.dataset.fold] = e.target.open ? 1 : 0; save(); } }, true);
@@ -224,7 +222,7 @@
   });
 
   draw();
-  const load = f => fetch('data/' + f + '.json').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
+  const load = f => fetch('/data/' + f + '.json').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   Promise.all([load('gy11'), load('gy25'), load('admissions')]).then(r => { D = { gy: { 11: r[0], 25: r[1] }, adm: r[2] }; draw(); })
     .catch(e => { console.error(e); app.innerHTML = '<p class="hint">Räknaren gick inte att ladda. Kontrollera nätet och ladda om sidan.</p>'; });
 })();
