@@ -4,8 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class H(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         p = path.split('?')[0]
-        if p.rstrip('/') == '/design': p = '/index.html'
-        elif p != '/' and '.' not in p: p = p.rstrip('/') + '.html'
+        if p.rstrip('/') in ('/design', '/sa-raknas-det', '/meritpoang', '/fragor'): p = '/index.html'
         return super().translate_path(p)
 if __name__ == '__main__':
     http.server.ThreadingHTTPServer(('127.0.0.1', 8130), lambda *a: H(*a, directory=ROOT)).serve_forever()

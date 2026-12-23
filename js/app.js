@@ -223,6 +223,6 @@
 
   draw();
   const load = f => fetch('/data/' + f + '.json').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  Promise.all([load('gy11'), load('gy25'), load('admissions')]).then(r => { D = { gy: { 11: r[0], 25: r[1] }, adm: r[2] }; draw(); })
+  Promise.all([load('gy11'), load('gy25'), load('admissions')]).then(r => { D = { gy: { 11: r[0], 25: r[1] }, adm: r[2] }; draw(); document.dispatchEvent(new Event('calculator-ready')); })
     .catch(e => { console.error(e); app.innerHTML = '<p class="hint">Räknaren gick inte att ladda. Kontrollera nätet och ladda om sidan.</p>'; });
 })();

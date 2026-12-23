@@ -8,10 +8,10 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 
 | File | What it holds |
 |---|---|
-| `index.html` | the calculator page (`/`, and `/design`): title, description, header, short texts |
-| `sa-raknas-det.html`, `meritpoang.html`, `fragor.html` | pages to read, each with its own address without `.html` or `#` (same header and footer as `index.html`: change all four) |
+| `index.html` | the whole app: title, description, header, the calculator's place, and the texts to read |
 | `js/rules.js` | the rules for the calculation. The original; Truten (repo `syv`, `js/merit.js`) has the same rules |
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
+| `js/pages.js` | one app, an address for each part without `#` (`/sa-raknas-det`, `/meritpoang`, `/fragor`); also in `netlify.toml` |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
 | `css/d1.css` to `css/d4.css` | what is special to designs 1 to 4 |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
@@ -28,6 +28,6 @@ grades. 5 the list, as in Truten.
 
 **Saved in the browser only** (localStorage): grades in `meritvarde.v1`, the design in `meritvarde.d`. No cookies.
 
-**Before launch:** pick a design and remove the others, the circles and `/design`, take away the `noindex` line in all four pages, change `TRUTEN`
+**Before launch:** pick a design and remove the others, the circles and `/design`, take away the `noindex` line in `index.html`, change `TRUTEN`
 in `js/app.js` to Truten's live address, add Google Analytics (its own property), fill in the missing Gy11 programmes (SA and TE lack
 orientations; BF, EE, FT, FS, IN, NB and RL use the shared list), and update the admission figures once a year.
