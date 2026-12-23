@@ -11,14 +11,15 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | File | What it holds |
 |---|---|
 | `index.html` | the frame around every page: header, the calculator's place, footer |
-| `pages/sv/`, `pages/en/` | the texts, one file per address, with title and description for search engines |
+| `pages/sv/`, `pages/en/` | the calculator page (`index.html`) and the text pages, with title and description for search engines |
+| `pages/sections.json` | the parts of the calculator page (`/meritpoang`, `/en/parents` ...): address, menu word and title |
 | `pages/programs-text.json`, `pages/programs.json` | the programme pages (`/juristprogrammet` ...): the words, and the figures, which `tools/build_programs.py` makes from Truten's data |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
 | `js/rules.js` | the rules for the calculation. The original; Truten (repo `syv`, `js/merit.js`) has the same rules |
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
-| `js/pages.js` | one app: a link swaps the texts around the calculator with no reload, and changes the address, title and language |
+| `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
-| `css/d4.css`, `css/d7.css`, `css/d9.css` to `css/d13.css` | what is special to each design |
+| `css/d4.css`, `css/d7.css`, `css/d9.css`, `css/d10.css`, `css/d14.css` | what is special to each design |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -28,16 +29,17 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `icon-v4.svg` | number 23, a comma as three bars: the same two places while design 4 is showing at `/design` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
-**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them; `/11` is design 11 on its own,
+**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them; `/9` is design 9 on its own,
 without circles.
 All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
-number (`need`) and the working. No dropdowns. 1 to 3, 6 and 8 were dropped (Dec 2026) and nothing is renumbered.
+number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 and 11 to 13 were dropped (Dec 2026) and nothing is renumbered.
 4 the worksheet: squared paper, ring your grades. 5 the list, as in Truten. 7 the ladder: tiles with programme codes, a shelf and a colour for each area, and a ladder with the
 programmes you stand between. 9 is 5 with fewer boxes and bigger headings. 10 is 5 with the black header
-going on behind the heading. 11 gives every grade a colour, and the chart the same scale. 12 has the answers and the number on black, and the
-chart as a lit skyline across the page. 13 is black and yellow with drawn outlines.
+going on behind the heading. 14 is 5 with the headings on black, and nothing else changed.
 
 **Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
+
+**Stefanie wants small changes to 5, not new concepts** (24 Dec 2026). Never put a text above the calculator.
 
 **The back button** goes back through the questions (`step` in `js/app.js`): the question opens again with the answer marked.
 

@@ -1,0 +1,5 @@
+/* css/d14.css: design 14, the list (5) with the headings of the boxes on black, like the header. Nothing else is changed. */
+[data-d="14"] :is(.q,.add5,aside section,.info section)>h2,[data-d="14"] .top5 h2,[data-d="14"] .cols>div>h2{background:#121318;color:#fff;font-size:20px;line-height:1.25;padding:12px 24px 13px}
+[data-d="14"] :is(.q,.add5,.info section)>h2{margin:-22px -24px 18px;border-radius:12px 12px 0 0}[data-d="14"] aside section>h2{margin:-20px -22px 14px;padding-inline:22px;border-radius:12px 12px 0 0}[data-d="14"] .cols>div>h2{border-radius:12px}
+[data-d="14"] .top5{position:relative;padding-top:76px}[data-d="14"] .top5 h2{position:absolute;top:0;left:0;right:0;border-radius:12px 12px 0 0}
+@media(max-width:620px){[data-d="14"] :is(.q,.add5,.info section)>h2{margin:-18px -16px 16px;padding-inline:16px}[data-d="14"] .info section>h2{margin:-22px -24px 18px;padding-inline:24px}[data-d="14"] .top5 h2,[data-d="14"] .cols>div>h2{padding-inline:16px}[data-d="14"] .top5{padding-top:68px}}
