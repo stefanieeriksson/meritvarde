@@ -1,0 +1,620 @@
+{
+ "source": "Skolverket, programstrukturerna för Gy11; reglerna: UHR, faktablad gymnasieexamen Gy11",
+ "fetched": "2026-12-23",
+ "programs": [
+  {
+   "id": "EK",
+   "n": "Ekonomiprogrammet",
+   "total": 2400,
+   "s": {
+    "Engelska 5": 100,
+    "Engelska 6": 100,
+    "Historia 1b": 100,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1b": 100,
+    "Matematik 2b": 100,
+    "Naturkunskap 1b": 100,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1b": 100,
+    "Samhällskunskap 2": 100,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Företagsekonomi 1": 100,
+    "Privatjuridik": 100,
+    "Moderna språk 3": 100,
+    "Psykologi 1": 50
+   },
+   "inr": [
+    {
+     "n": "Ekonomi",
+     "s": {
+      "Företagsekonomi 2": 100,
+      "Entreprenörskap och företagande": 100,
+      "Matematik 3b": 100
+     }
+    },
+    {
+     "n": "Juridik",
+     "s": {
+      "Filosofi 1": 50,
+      "Affärsjuridik": 100,
+      "Rätten och samhället": 100,
+      "Psykologi 2a": 50
+     }
+    }
+   ]
+  },
+  {
+   "id": "ES",
+   "n": "Estetiska programmet",
+   "total": 2400,
+   "s": {
+    "Engelska 5": 100,
+    "Engelska 6": 100,
+    "Historia 1b": 100,
+    "Historia 2b – kultur": 100,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1b": 100,
+    "Naturkunskap 1b": 100,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1b": 100,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Estetisk kommunikation 1": 100,
+    "Konstarterna och samhället": 50
+   },
+   "inr": [
+    {
+     "n": "Bild och formgivning",
+     "s": {
+      "Bild och form 1b": 100,
+      "Bild": 100,
+      "Form": 100,
+      "Bildteori": 100
+     }
+    },
+    {
+     "n": "Dans",
+     "s": {
+      "Dansgestaltning 1": 100,
+      "Dansteknik 1": 100,
+      "Dansteknik 2": 100,
+      "Dansteori": 100
+     }
+    },
+    {
+     "n": "Estetik och media",
+     "s": {
+      "Digitalt skapande 1": 100,
+      "Medieproduktion 1": 100,
+      "Medieproduktion 2": 100,
+      "Medier, samhälle och kommunikation 1": 100
+     }
+    },
+    {
+     "n": "Musik",
+     "s": {
+      "Ensemble med körsång": 200,
+      "Instrument eller sång 1": 100,
+      "Gehörs- och musiklära 1": 100
+     }
+    },
+    {
+     "n": "Teater",
+     "s": {
+      "Scenisk gestaltning 1": 100,
+      "Scenisk gestaltning 2": 100,
+      "Scenisk gestaltning 3": 100,
+      "Teaterteori": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "HU",
+   "n": "Humanistiska programmet",
+   "total": 2400,
+   "s": {
+    "Engelska 5": 100,
+    "Engelska 6": 100,
+    "Historia 1b": 100,
+    "Historia 2b – kultur": 100,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1b": 100,
+    "Naturkunskap 1b": 100,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1b": 100,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Filosofi 1": 50,
+    "Moderna språk 3": 100,
+    "Moderna språk 4": 100,
+    "Människans språk 1": 100
+   },
+   "inr": [
+    {
+     "n": "Kultur",
+     "s": {
+      "Filosofi 2": 50,
+      "Kultur- och idéhistoria": 100,
+      "Samtida kulturuttryck": 100,
+      "Psykologi 1": 50,
+      "Litteratur": 100
+     }
+    },
+    {
+     "n": "Språk",
+     "s": {
+      "Latin – språk och kultur 1": 100,
+      "Språk (kurserna du valt)": 300
+     }
+    }
+   ]
+  },
+  {
+   "id": "NA",
+   "n": "Naturvetenskapsprogrammet",
+   "total": 2400,
+   "s": {
+    "Engelska 5": 100,
+    "Engelska 6": 100,
+    "Historia 1b": 100,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1c": 100,
+    "Matematik 2c": 100,
+    "Matematik 3c": 100,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1b": 100,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Biologi 1": 100,
+    "Fysik 1a": 150,
+    "Kemi 1": 100,
+    "Moderna språk 3": 100
+   },
+   "inr": [
+    {
+     "n": "Naturvetenskap",
+     "s": {
+      "Biologi 2": 100,
+      "Fysik 2": 100,
+      "Kemi 2": 100,
+      "Matematik 4": 100
+     }
+    },
+    {
+     "n": "Naturvetenskap och samhälle",
+     "s": {
+      "Naturvetenskapligt ämne (det du valt)": 100,
+      "Geografi 1": 100,
+      "Samhällskunskap 2": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "SA",
+   "n": "Samhällsvetenskapsprogrammet",
+   "total": 2400,
+   "s": {
+    "Engelska 5": 100,
+    "Engelska 6": 100,
+    "Historia 1b": 100,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1b": 100,
+    "Matematik 2b": 100,
+    "Naturkunskap 1b": 100,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1b": 100,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Filosofi 1": 50,
+    "Moderna språk 3": 100,
+    "Moderna språk 4": 100,
+    "Psykologi 1": 50
+   },
+   "part": 1
+  },
+  {
+   "id": "TE",
+   "n": "Teknikprogrammet",
+   "total": 2400,
+   "s": {
+    "Engelska 5": 100,
+    "Engelska 6": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1c": 100,
+    "Matematik 2c": 100,
+    "Matematik 3c": 100,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1b": 100,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Fysik 1a": 150,
+    "Kemi 1": 100,
+    "Teknik 1": 150
+   },
+   "part": 1
+  },
+  {
+   "id": "BA",
+   "n": "Bygg- och anläggningsprogrammet",
+   "total": 2700,
+   "s": {
+    "Engelska 5": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1a": 100,
+    "Naturkunskap 1a1": 50,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1a1": 50,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Engelska 6": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Bygg och anläggning 1": 200,
+    "Bygg och anläggning 2": 200
+   },
+   "voc": 1,
+   "inr": [
+    {
+     "n": "Anläggningsfordon",
+     "s": {
+      "Anläggningsförare 1": 200,
+      "Anläggningsförare 2": 200,
+      "Anläggningsförare 3": 200,
+      "Anläggningsförare 4": 200,
+      "Anläggningsförare – process": 100
+     }
+    },
+    {
+     "n": "Husbyggnad",
+     "s": {
+      "Husbyggnadsprocessen": 200,
+      "Husbyggnad 1": 100,
+      "Husbyggnad 2": 200,
+      "Husbyggnad 3 – ombyggnad": 200
+     }
+    },
+    {
+     "n": "Mark och anläggning",
+     "s": {
+      "Anläggningsprocessen": 200,
+      "Anläggning 1": 100,
+      "Anläggning 2": 200
+     }
+    },
+    {
+     "n": "Måleri",
+     "s": {
+      "Måleriprocessen": 200,
+      "Måleri 1": 200
+     }
+    },
+    {
+     "n": "Plåtslageri",
+     "s": {
+      "Plåtslageriprocessen": 200,
+      "Plåtslageri – grunder": 100,
+      "Ventilationsplåtslageri 1": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "HA",
+   "n": "Handels- och administrationsprogrammet",
+   "total": 2400,
+   "s": {
+    "Engelska 5": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1a": 100,
+    "Naturkunskap 1a1": 50,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1a1": 50,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Entreprenörskap": 100,
+    "Försäljning och kundservice": 100,
+    "Handel": 100,
+    "Information och kommunikation 1": 100
+   },
+   "voc": 1,
+   "inr": [
+    {
+     "n": "Administrativ service",
+     "s": {
+      "Administration 1": 100,
+      "Affärskommunikation": 100,
+      "Information och kommunikation 2": 100,
+      "Intern och extern kommunikation": 100,
+      "Ledarskap och organisation": 100
+     }
+    },
+    {
+     "n": "Handel och service",
+     "s": {
+      "Personlig försäljning 1": 100,
+      "Praktisk marknadsföring 1": 100,
+      "Affärsutveckling och ledarskap": 100,
+      "Inköp 1": 100,
+      "Näthandel 1": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "HV",
+   "n": "Hantverksprogrammet",
+   "total": 2700,
+   "s": {
+    "Engelska 5": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1a": 100,
+    "Naturkunskap 1a1": 50,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1a1": 50,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Engelska 6": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Entreprenörskap": 100,
+    "Hantverk – introduktion": 200,
+    "Tradition och utveckling": 100
+   },
+   "voc": 1,
+   "inr": [
+    {
+     "n": "Finsnickeri",
+     "s": {
+      "Finsnickeri 1": 200,
+      "Finsnickeri 2": 200,
+      "Material och miljö": 100
+     }
+    },
+    {
+     "n": "Florist",
+     "s": {
+      "Florist 1": 200,
+      "Florist 2": 200,
+      "Material och miljö": 100
+     }
+    },
+    {
+     "n": "Frisör, barberare, hår- och makeupstylist",
+     "s": {
+      "Frisör 1": 200,
+      "Material och miljö": 100
+     }
+    },
+    {
+     "n": "Textil design",
+     "s": {
+      "Textil design 1": 200,
+      "Textil design 2": 200,
+      "Material och miljö": 100
+     }
+    },
+    {
+     "n": "Övriga hantverk",
+     "s": {
+      "Hantverksteknik 1": 200,
+      "Hantverksteknik 2": 200,
+      "Material och miljö": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "HT",
+   "n": "Hotell- och turismprogrammet",
+   "total": 2600,
+   "s": {
+    "Engelska 5": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1a": 100,
+    "Naturkunskap 1a1": 50,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1a1": 50,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Engelska 6": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Besöksnäringen": 100,
+    "Entreprenörskap": 100,
+    "Konferens och evenemang": 100,
+    "Logi": 100,
+    "Hållbar turism": 100,
+    "Resmål och resvägar": 100,
+    "Service och bemötande 1": 100
+   },
+   "voc": 1
+  },
+  {
+   "id": "VF",
+   "n": "VVS- och fastighetsprogrammet",
+   "total": 2700,
+   "s": {
+    "Engelska 5": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1a": 100,
+    "Naturkunskap 1a1": 50,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1a1": 50,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Engelska 6": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Elkraftteknik": 100,
+    "Systemuppbyggnad": 100,
+    "Värmelära": 100,
+    "Verktygs- och materialhantering": 100
+   },
+   "voc": 1,
+   "inr": [
+    {
+     "n": "Fastighet",
+     "s": {
+      "Praktisk ellära": 100,
+      "Fastighetsförvaltning": 100,
+      "Fastighetsservice – byggnader": 100
+     }
+    },
+    {
+     "n": "Kyl- och värmepumpsteknik",
+     "s": {
+      "Praktisk ellära": 100,
+      "Kyl- och värmepumpsteknik – grund": 100,
+      "Kyl- och värmepumpsteknik – miljö och säkerhet": 100
+     }
+    },
+    {
+     "n": "VVS",
+     "s": {
+      "Entreprenadteknik": 100,
+      "Sanitetsteknik 1": 100,
+      "Värmeteknik 1": 100
+     }
+    },
+    {
+     "n": "Ventilation",
+     "s": {
+      "Ventilationsisolering": 100,
+      "Ventilationsmontering 1": 100,
+      "Ventilationsmontering 2": 200,
+      "Ventilationsservice": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "VO",
+   "n": "Vård- och omsorgsprogrammet",
+   "total": 2600,
+   "s": {
+    "Engelska 5": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1a": 100,
+    "Naturkunskap 1a1": 50,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1a1": 50,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Engelska 6": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100,
+    "Anatomi och fysiologi 1": 50,
+    "Anatomi och fysiologi 2": 50,
+    "Funktionsförmåga och funktionsnedsättning 1": 100,
+    "Funktionsförmåga och funktionsnedsättning 2": 100,
+    "Gerontologi och geriatrik": 100,
+    "Hälso- och sjukvård 1": 100,
+    "Hälso- och sjukvård 2": 100,
+    "Omvårdnad 1": 100,
+    "Omvårdnad 2": 100,
+    "Psykiatri 1": 100,
+    "Psykiatri 2": 100,
+    "Psykologi 1": 50,
+    "Samhällskunskap 1a2": 50,
+    "Social omsorg 1": 100,
+    "Social omsorg 2": 100
+   },
+   "voc": 1
+  },
+  {
+   "id": "Y23",
+   "n": "Annat yrkesprogram, började 2023 eller 2024",
+   "total": 2700,
+   "s": {
+    "Engelska 5": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1a": 100,
+    "Naturkunskap 1a1": 50,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1a1": 50,
+    "Svenska eller svenska som andraspråk 1": 100,
+    "Engelska 6": 100,
+    "Svenska eller svenska som andraspråk 2": 100,
+    "Svenska eller svenska som andraspråk 3": 100
+   },
+   "part": 1,
+   "voc": 1
+  },
+  {
+   "id": "Y11",
+   "n": "Annat yrkesprogram, började 2022 eller tidigare",
+   "total": 2400,
+   "s": {
+    "Engelska 5": 100,
+    "Historia 1a1": 50,
+    "Idrott och hälsa 1": 100,
+    "Matematik 1a": 100,
+    "Naturkunskap 1a1": 50,
+    "Religionskunskap 1": 50,
+    "Samhällskunskap 1a1": 50,
+    "Svenska eller svenska som andraspråk 1": 100
+   },
+   "part": 1,
+   "voc": 1
+  }
+ ],
+ "add": [
+  "Bild och form 1a1",
+  "Biologi 1",
+  "Biologi 2",
+  "Bioteknik",
+  "Cad 1",
+  "Engelska 7",
+  "Entreprenörskap",
+  "Filosofi 1",
+  "Filosofi 2",
+  "Fysik 2",
+  "Fysik 3",
+  "Företagsekonomi 2",
+  "Geografi 1",
+  "Geografi 2",
+  "Historia 2a",
+  "Historia 3",
+  "Idrott och hälsa 2",
+  "Internationell ekonomi",
+  "Internationella relationer",
+  "Kemi 2",
+  "Ledarskap och organisation",
+  "Marknadsföring",
+  "Matematik 2a",
+  "Matematik 2b",
+  "Matematik 2c",
+  "Matematik 3b",
+  "Matematik 3c",
+  "Matematik 4",
+  "Matematik 5",
+  "Matematik – specialisering",
+  "Naturkunskap 1a2",
+  "Naturkunskap 2",
+  "Programmering 1",
+  "Programmering 2",
+  "Psykologi 1",
+  "Psykologi 2a",
+  "Psykologi 2b",
+  "Redovisning 1",
+  "Religionskunskap 2",
+  "Retorik",
+  "Samhällskunskap 1a2",
+  "Samhällskunskap 2",
+  "Samhällskunskap 3",
+  "Sociologi",
+  "Teknik 2",
+  "Webbutveckling 1"
+ ]
+}

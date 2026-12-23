@@ -1,0 +1,13 @@
+# netlify.toml: how Netlify publishes the site (preview: https://meritvardenu.netlify.app). Only what the page needs is published.
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r index.html css js data fonts dist/"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
