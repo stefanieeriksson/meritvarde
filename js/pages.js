@@ -17,10 +17,10 @@
   };
   const path = () => location.pathname.replace(/(.)\/$/, '$1'), known = () => PAGES[path()] ? path() : /^\/en\//.test(path()) ? '/en' : '/';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, design = path() === '/design'; // at /design the address stays, so the circles do too
-  let moved = false; // the visitor has scrolled: don't pull the page back when the calculator has loaded
+  let cur = '', moved = false; // the visitor has scrolled: don't pull the page back when the calculator has loaded
   function mark(p) {
     const [lang, , title, other] = PAGES[p], b = document.querySelector('header .lang'), change = root.lang !== lang;
-    root.lang = lang; document.title = title; document.querySelector('header .mark').setAttribute('href', lang === 'en' ? '/en' : '/');
+    cur = p; root.lang = lang; document.title = title; document.querySelector('header .mark').setAttribute('href', lang === 'en' ? '/en' : '/');
     b.textContent = lang === 'en' ? 'Svenska' : 'English'; b.lang = b.hreflang = lang === 'en' ? 'sv' : 'en'; b.setAttribute('href', other);
     document.querySelectorAll('header nav a').forEach(a => { if (a.getAttribute('href') === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (change) document.dispatchEvent(new Event('language'));
@@ -38,8 +38,8 @@
     const a = e.target.closest('a[href]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !PAGES[a.getAttribute('href')]) return;
     e.preventDefault(); go(a.getAttribute('href'), !a.matches('.lang'));
   });
-  history.scrollRestoration = 'manual'; window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); // back and forward go to the right part; a reload keeps its place
-  window.addEventListener('popstate', () => { if (!design) { mark(known()); show(known()); } });
+  history.scrollRestoration = 'manual'; window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); // back and forward go to the right part (within the questions: js/app.js); a reload keeps its place
+  window.addEventListener('popstate', () => { if (!design && known() !== cur) { mark(known()); show(known()); } });
   ['wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, () => { moved = true; }, { passive: true }));
   const start = known(); mark(start);
   if (PAGES[start][1]) { show(start); document.addEventListener('calculator-ready', () => { if (!moved && known() === start) show(start); }); }

@@ -15,7 +15,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
 | `js/pages.js` | one app, an address for each part without `#` (`/sa-raknas-det`, `/en/parents` ...), and the switch between Swedish and English; also in `netlify.toml` |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
-| `css/d1.css` to `css/d4.css` | what is special to designs 1 to 4 |
+| `css/d4.css`, `css/d6.css`, `css/d7.css` | what is special to designs 4, 6 and 7 |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -25,11 +25,14 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `icon-v4.svg` | number 23, a comma as three bars: the same two places while design 4 is showing at `/design` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
-**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles 1 to 5 in the header switch between them, or `/design?d=1`. All share Truten's look (`css/look.css`), the questions that fold
-away once answered, and the boxes for adding courses, requirements and the working; there are no dropdowns.
-1 one course at a time, big grade buttons, moves on by itself. 2 all on one page in subject areas, a colour and an average each. 3 where do
-you land: last autumn's figures as a landscape; pick a grade, tap the courses. 4 the worksheet: squared paper, ring your
-grades. 5 the list, as in Truten.
+**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them, or `/design?d=6`.
+All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
+number (`need`) and the working. No dropdowns. 1 to 3 were dropped (Dec 2026) and nothing is renumbered.
+4 the worksheet: squared paper, ring your grades. 5 the list, as in Truten. 6 the sentence: you in one sentence, answers marked with a
+highlighter, big type and no boxes. 7 the ladder: tiles with programme codes, a shelf and a colour for each area, and a ladder with the
+programmes you stand between.
+
+**The back button** goes back through the questions (`step` in `js/app.js`): the question opens again with the answer marked.
 
 **Saved in the browser only** (localStorage): grades in `meritvarde.v1`, the design in `meritvarde.d`. No cookies.
 

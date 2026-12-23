@@ -1,16 +1,16 @@
-// js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles with 1-5 only show at /design) and everything they share.
+// js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles with 4-7 only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d1.css to css/d4.css, switched by data-d on <html>.
-// Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}, step, brush}; the design in 'meritvarde.d'.
+// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d6.css and d7.css, switched by data-d on <html>.
+// Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 1: 'En i taget', 2: 'Allt på en sida', 3: 'Var hamnar du?', 4: 'Räkneblad', 5: 'Som Truten' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Som Truten', 6: 'Meningen', 7: 'Stegen' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
-  const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), step: 0, brush: 'C', fo: -1 });
-  let S = fresh(), D = null, lastTotal = 0;
+  const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
+  let S = fresh(), D = null;
   try { const o = JSON.parse(get(KEY)); if (o && o[11] && o[25]) S = Object.assign(fresh(), o); } catch (e) { /* unreadable: start fresh */ }
   const TRY = /^\/design\/?$/.test(location.pathname); // the address where the designs can be compared
   let d = TRY && (new URLSearchParams(location.search).get('d') || get(DKEY)) || '5'; if (!DESIGNS[d]) d = '5';
@@ -46,16 +46,20 @@
   const count = c => c.pts ? '<p class="count">' + int(c.pts) + L(' av ', ' of ') + int(prog().total) + L(' poäng har betyg', ' points have a grade') + (c.pts < prog().total ? L(', så siffran kan ändras.', ', so the number can still change.') : '.') + '</p>' : '';
   // What the number would have meant last autumn. P rows: [name, school, town, lowest merit rating; 0 = every eligible applicant].
   const reach = mv => D.adm.p.filter(x => x[3] <= mv).length;
-  function mean(c) {
-    if (!c.pts) return '';
-    const mv = c.total, seen = new Set(), pickOne = x => { const k = x[0].toLowerCase().split(/[ ,-]/)[0]; if (seen.has(k) || seen.has(x[1])) return false; seen.add(k); seen.add(x[1]); return true; };
-    const under = D.adm.p.filter(x => x[3] && x[3] <= mv).sort((a, b) => b[3] - a[3]).filter(pickOne).slice(0, 3), over = D.adm.p.filter(x => x[3] > mv).sort((a, b) => a[3] - b[3])[0];
-    const li = (x, up) => '<li' + (up ? ' class="over"' : '') + '><span><b>' + E(x[0]) + '</b><small>' + E(x[1]) + (x[2] && x[2] !== 'Distans' ? ', ' + E(x[2]) : x[2] ? L(', distans', ', distance') : '') + '</small></span><em>' + (up ? num(x[3] - mv) + L(' till', ' more') : num(x[3])) + '</em></li>';
-    return '<section class="mean"><h2>' + L('Med ', 'With ') + num(mv) + L(' hade du kommit in på ', ' you would have got into ') + int(reach(mv)) + L(' av ', ' of ') + int(D.adm.p.length) + L(' program förra hösten', ' university programmes last autumn') + '</h2><p class="hint">' + L('Om du är behörig, i urvalet på betyg.', 'If you are eligible, and by grades. Programme names are in Swedish, as on antagning.se.') + '</p>' +
-      (under.length ? '<h3>' + L('Några du hade klarat', 'Some you would have made') + '</h3><ul>' + under.map(x => li(x)).join('') + '</ul>' : '') + (over ? '<h3>' + L('Precis utom räckhåll', 'Just out of reach') + '</h3><ul>' + li(over, true) + '</ul>' : '') + '</section>';
+  function picks(c, nu, no) { // programmes just under and just over the number, from different schools and of different kinds
+    const mixed = () => { const seen = new Set(); return x => { const k = x[0].toLowerCase().split(/[ ,-]/)[0]; if (seen.has(k) || seen.has(x[1])) return false; seen.add(k); seen.add(x[1]); return true; }; }, P = D.adm.p, mv = c.total;
+    return { under: P.filter(x => x[3] && x[3] <= mv).sort((a, b) => b[3] - a[3]).filter(mixed()).slice(0, nu), over: P.filter(x => x[3] > mv).sort((a, b) => a[3] - b[3]).filter(mixed()).slice(0, no) };
   }
-  function lift(c) { // what would raise the number most: try each change and compare
-    if (!c.pts) return '';
+  const place = x => E(x[1]) + (x[2] && x[2] !== 'Distans' ? (x[1].includes(x[2]) ? '' : ', ' + E(x[2])) : x[2] ? L(', distans', ', distance') : '');
+  const ofAll = c => int(reach(c.total)) + L(' av ', ' of ') + int(D.adm.p.length), iffy = () => L('Om du är behörig, i urvalet på betyg.', 'If you are eligible, and by grades. Programme names are in Swedish, as on antagning.se.');
+  function mean(c) {
+    if (!c.pts) return ''; const { under, over } = picks(c, 3, 1);
+    const li = (x, up) => '<li' + (up ? ' class="over"' : '') + '><span><b>' + E(x[0]) + '</b><small>' + place(x) + '</small></span><em>' + (up ? num(x[3] - c.total) + L(' till', ' more') : num(x[3])) + '</em></li>';
+    return '<section class="mean"><h2>' + L('Med ', 'With ') + num(c.total) + L(' hade du kommit in på ', ' you would have got into ') + ofAll(c) + L(' program förra hösten', ' university programmes last autumn') + '</h2><p class="hint">' + iffy() + '</p>' +
+      (under.length ? '<h3>' + L('Några du hade klarat', 'Some you would have made') + '</h3><ul>' + under.map(x => li(x)).join('') + '</ul>' : '') + (over.length ? '<h3>' + L('Precis utom räckhåll', 'Just out of reach') + '</h3><ul>' + li(over[0], true) + '</ul>' : '') + '</section>';
+  }
+  function lifts(c) { // what would raise the number most: try each change and compare. [[text, gain]]
+    if (!c.pts) return [];
     const T = st(), out = [], mid = G.find(g => g !== 'F' && V[g] <= c.avg) || 'E';
     const test = rows => calc(rows, S.y, T.ma, T.sp).total - c.total;
     LEVELS[S.y].forEach(([s, p, label]) => {
@@ -65,8 +69,11 @@
     });
     const best = out.filter(x => x[0] > .02).sort((a, b) => b[0] - a[0]).slice(0, 3);
     const step = T.rows.map((r, i) => r.g && r.g !== 'A' ? [test(T.rows.map((q, k) => k === i ? { ...q, g: G[G.indexOf(q.g) - 1] } : q)), both(r.s) + L(' från ', ' from ') + r.g + L(' till ', ' to ') + G[G.indexOf(r.g) - 1]] : null).filter(Boolean).sort((a, b) => b[0] - a[0])[0];
-    if (!best.length && !step) return '';
-    return '<section class="lift"><h2>' + L('Det här lyfter mest', 'What would raise it most') + '</h2><ul>' + best.map(x => '<li><span>' + E(x[1]) + '</span><em>+' + num(x[0]) + '</em></li>').join('') + (step ? '<li><span>' + E(step[1]) + '</span><em>+' + num(step[0]) + '</em></li>' : '') + '</ul></section>';
+    return best.map(x => [x[1], x[0]]).concat(step && step[0] > 0 ? [[step[1], step[0]]] : []);
+  }
+  function lift(c) {
+    const xs = lifts(c); if (!xs.length) return '';
+    return '<section class="lift"><h2>' + L('Det här lyfter mest', 'What would raise it most') + '</h2><ul>' + xs.map(x => '<li><span>' + E(x[0]) + '</span><em>+' + num(x[1]) + '</em></li>').join('') + '</ul></section>';
   }
   const truten = () => '<section class="truten"><h2>' + L('Vet du inte vad du vill bli?', 'Not sure what you want to be?') + '</h2><p>' + L('I Truten kan du prova en dag på jobbet i olika yrken, och se vilka utbildningar som leder dit.', 'In Truten you can try a day at work in different jobs, and see which programmes lead there.') + '</p><a href="' + TRUTEN + '">' + L('Öppna Truten', 'Open Truten') + '</a></section>';
   const saved = () => st().rows.some(r => r.g) ? '<p class="saved">' + L('Dina betyg sparas bara i den här webbläsaren.', 'Your grades are saved in this browser only.') + ' <button type="button" data-clear>' + L('Rensa allt', 'Clear everything') + '</button></p>' : '';
@@ -82,8 +89,13 @@
     const at = n => { const k = n.toLowerCase().indexOf(low); return k < 0 ? sub(n).toLowerCase().indexOf(low) : k; };
     return all.sort((a, b) => at(a) - at(b) || a.localeCompare(b, 'sv')).slice(0, 10).map(n => '<button type="button" class="chip" data-addc="' + E(n) + '">' + duo(n) + '</button>').join('') || '<p class="hint">' + L('Finns inte i vår lista. Tryck på Lägg till, så tar vi med den ändå.', 'Not in our list. Press Add and we will include it anyway.') + '</p>';
   }
+  const isSet = () => S.yset || st().prog;
+  function asking() { // the question that is open: the one asked for, or the first without an answer
+    const T = st(), p = prog(); if (S.ask && (S.ask !== 'inr' || (p && p.inr))) return S.ask;
+    return !isSet() ? 'y' : !p ? 'prog' : p.inr && !T.inr ? 'inr' : '';
+  }
   function choose() {
-    const T = st(), p = prog(), set = S.yset || T.prog, need = !set ? 'y' : !p ? 'prog' : p.inr && !T.inr ? 'inr' : '', ask = S.ask && (S.ask !== 'inr' || (p && p.inr)) ? S.ask : need;
+    const T = st(), p = prog(), set = isSet(), ask = asking();
     const done1 = [set && ['y', L('Började', 'Started'), S.y === '11' ? L('2024 eller tidigare', '2024 or earlier') : L('2025 eller senare', '2025 or later')], p && ['prog', L('Program', 'Programme'), p.n], p && p.inr && T.inr && ['inr', L('Inriktning', 'Orientation'), T.inr]].filter(Boolean);
     let h = done1.length ? '<div class="chosen">' + done1.map(x => '<button type="button" data-ask="' + x[0] + '" aria-expanded="' + (ask === x[0]) + '"><small>' + x[1] + '</small><b>' + E(x[2]) + '</b><span>' + L('Ändra', 'Change') + '</span></button>').join('') + '</div>' : '';
     const list = (xs, key, cur) => '<div class="chips">' + xs.map(x => chip('data-' + key + '="' + E(x[0]) + '"', cur === x[0], x[1], x[1])).join('') + '</div>';
@@ -111,9 +123,18 @@
     const left = prog().total - st().rows.reduce((x, r) => x + r.p, 0);
     return '<section class="panel add5"><h2>' + L('Har du läst något mer?', 'Have you taken anything more?') + '</h2><p class="hint">' + (left > 0 ? int(left) + L(' poäng kvar till ', ' points left to ') + int(prog().total) + '. ' : '') + L('De här kan ge meritpoäng. Sök efter andra ', 'These can give merit points. Search for other ') + words() + '.</p><form data-addform><input name="s" data-more="1" aria-label="' + L('Sök ', 'Search ') + word() + '" placeholder="' + L('Sök ', 'Search ') + word() + '" autocomplete="off"><button type="submit">' + L('Lägg till', 'Add') + '</button></form><div class="chips" id="sug">' + sug('') + '</div></section>';
   }
-  function reqBox() {
-    const a = S.y === '11', T = st(), no = L('Inget särskilt', 'Nothing special'), M = a ? [no, 'Matematik 2', 'Matematik 3', 'Matematik 4'] : [no, 'Nivå 2', 'Fortsättning nivå 1', 'Fortsättning nivå 2'];
-    return fold('fine', L('Vad kräver utbildningen du vill till?', 'What does the programme you want require?'), '<p class="hint">' + (a ? L('Kurser', 'Courses') : L('Nivåer', 'Levels')) + L(' som krävs ger inga meritpoäng. Vet du inte än kan du hoppa över det här.', ' that are required give no merit points. If you do not know yet, skip this.') + '</p><h3>' + L('Matte', 'Maths') + '</h3><div class="chips">' + M.map((x, k) => chip('data-setr="ma:' + k + '"', T.ma === k, x, x)).join('') + '</div><h3>' + L('Språk', 'Languages') + '</h3><div class="chips">' + [no, a ? 'Moderna språk 3' : 'Fortsättning nivå 1'].map((x, k) => chip('data-setr="sp:' + k + '"', T.sp === k, x, x)).join('') + '</div>');
+  // A course that a programme requires gives no merit points there. A line by the number, shown only when it would change the number.
+  function need(c) {
+    const T = st(), a = S.y === '11', plain = calc(T.rows, S.y, 0, 0); if (!c.pts || plain.total === calc(T.rows, S.y, 3, 1).total) return '';
+    const M = a ? ['', 'Matematik 2', 'Matematik 3', 'Matematik 4'] : ['', 'Matematik nivå 2', 'Matematik – fortsättning nivå 1', 'Matematik – fortsättning nivå 2'], sp = a ? 'Moderna språk 3' : 'Moderna språk – fortsättning nivå 1';
+    if (!S.nd) {
+      const what = [M[T.ma], T.sp && sp].filter(Boolean).map(both).join(L(' och ', ' and ')), btn = '<button type="button" class="edit" data-nd="1">' + (what ? L('Ändra', 'Change') : L('Räkna om', 'Recalculate')) + '</button>';
+      return '<div class="need"><p>' + (what ? (plain.total === c.total ? '<b>' + L('Samma siffra', 'The same number') + '</b>' : '<b>' + num(c.total) + L(' i stället för ', ' instead of ') + num(plain.total) + '</b>') + L(' när utbildningen kräver ', ' when the programme requires ') + E(what) + '.'
+        : '<b>' + L('Kräver utbildningen du vill till matte eller språk?', 'Does the programme you want require maths or languages?') + '</b> ' + L('Då ger de kurserna inga meritpoäng dit, och din siffra blir lägre.', 'Then those courses give no merit points there, and your number is lower.')) + ' ' + btn + '</p></div>';
+    }
+    const J = [L('Inget av det här', 'None of these'), L('Sjuksköterska, fysioterapeut', 'Nurse, physiotherapist'), L('Civilekonom, högskoleingenjör', 'Business (civilekonom), engineer (3 years)'), L('Civilingenjör, läkare', 'Engineer (5 years), doctor')];
+    return '<div class="need open"><h3>' + L('Vad vill du läsa?', 'What do you want to study?') + '</h3><div class="chips">' + J.map((x, k) => '<button type="button" class="chip" data-setr="ma:' + k + '" aria-pressed="' + (T.ma === k) + '">' + x + '<small>' + (k ? L('kräver ', 'requires ') + E(both(M[k])) : L('ingen särskild matte', 'no special maths')) + '</small></button>').join('') + '</div>' +
+      '<div class="chips"><button type="button" class="chip" data-setr="sp:' + (T.sp ? 0 : 1) + '" aria-pressed="' + !!T.sp + '">' + L('Kräver språk också', 'Requires a language too') + '<small>' + E(both(sp)) + '</small></button></div><p class="hint">' + L('Så brukar det se ut. Står det något annat på utbildningens sida är det det som gäller.', 'This is how it usually is. If the programme\'s own page says something else, go by that.') + '</p><button type="button" class="done" data-nd="0">' + L('Klar', 'Done') + '</button></div>';
   }
   const workBox = c => c.pts ? fold('work', L('Visa uträkningen', 'Show the calculation'), '<table><tbody>' + split(st().rows, S.y).filter(r => r.g).map(r => '<tr><td>' + E(r.s) + (r.last ? L(', nivån med F', ', the level with the F') : '') + '</td><td>' + num(V[r.g], 1) + ' × ' + r.p + '</td><td>' + int(V[r.g] * r.p) + '</td></tr>').join('') + '</tbody><tfoot><tr><td colspan="2">' + L('Summan av allt', 'Everything added up') + '</td><td>' + int(c.sum) + '</td></tr><tr><td colspan="2">' + L('Delat med ', 'Divided by ') + int(c.pts) + L(' poäng', ' points') + '</td><td>' + num(c.avg) + '</td></tr><tr><td colspan="2">' + L('Meritpoäng', 'Merit points') + '</td><td>+' + num(c.merit, 1) + '</td></tr><tr><td colspan="2">' + L('Ditt meritvärde', 'Your meritvärde') + '</td><td>' + num(c.total) + '</td></tr></tfoot></table>') : '';
   const fillBox = () => st().rows.some(r => !r.g) ? '<div class="chips fill"><span>' + L('Fyll resten med', 'Fill the rest with') + '</span>' + ['A', 'B', 'C', 'D', 'E'].map(g => '<button type="button" class="chip" data-fill="' + g + '">' + g + '</button>').join('') + '</div>' : '';
@@ -125,44 +146,7 @@
     return '<figure class="land"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + L('Hur många program som hade varje antagningspoäng förra hösten', 'How many programmes had each admission score last autumn') + '"><defs><clipPath id="me"><rect x="0" y="0" width="' + x.toFixed(1) + '" height="' + H + '"/></clipPath></defs><path class="all" d="' + path + '"/><path class="mine" clip-path="url(#me)" d="' + path + '"/></svg>' + (mv ? '<i style="left:' + (x / W * 100).toFixed(2) + '%"></i>' : '') + '<div class="axis">' + [10, 12.5, 15, 17.5, 20, 22.5].map(v => '<span style="left:' + (v - LO) / (HI - LO) * 100 + '%">' + dot(v) + '</span>').join('') + '</div></figure>';
   }
   function top(c, on, ok) { // the number beside the landscape
-    return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + count(c) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div></section>';
-  }
-
-  /* ---------- 1: one course at a time ---------- */
-  function d1() {
-    if (!ready() || S.ask) return choose() + (ready() ? '' : top(now(), false, false));
-    const T = st(), n = T.rows.length, c = now(); S.step = Math.max(0, Math.min(S.step, n + 1)); const k = S.step, r = T.rows[k];
-    const bar = '<div class="steps" aria-hidden="true">' + T.rows.map((x, i) => '<i class="' + (i === k ? 'me' : x.g ? 'ok' : '') + '"></i>').join('') + '</div>';
-    const nav = next => '<div class="stepnav">' + (k ? '<button type="button" class="chip" data-step="-1">' + L('Tillbaka', 'Back') + '</button>' : '<span></span>') + next + '</div>';
-    if (k > n) return choose() + top(c, c.pts, true) + '<div class="cols"><div>' + '<h2>' + L('Dina betyg', 'Your grades') + '</h2><div class="mini">' + T.rows.map((x, i) => '<button type="button" data-goto="' + i + '"><span>' + E(x.s) + '</span><b class="' + (x.g ? '' : 'no') + '">' + (x.g || '?') + '</b></button>').join('') + '</div>' + '<div class="chips again"><button type="button" class="chip" data-goto="' + n + '">' + L('Lägg till ', 'Add ') + word() + '</button></div>' + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
-    if (k === n) return choose() + '<div class="card">' + bar + note() + addBox() + nav('<button type="button" class="go" data-step="1">' + L('Visa mitt meritvärde', 'Show my meritvärde') + '</button>') + '</div>';
-    return choose() + '<div class="card panel">' + bar + '<p class="lead">' + (S.y === '11' ? L('Kurs ', 'Course ') : L('Ämne ', 'Subject ')) + (k + 1) + L(' av ', ' of ') + n + '</p><h2>' + E(r.s) + '</h2><p class="pt">' + (sub(r.s) ? E(sub(r.s)) + ', ' : '') + pt(r.p) + ' ' + edit(r, k) + '</p>' + (isOpen(k) ? more(r, k) : '') + grades(r, k) + before(r, k) +
-      nav((c.pts ? '<p class="sofar">' + L('Hittills', 'So far') + ' <b>' + num(c.total) + '</b></p>' : '') + '<button type="button" class="chip" data-step="1">' + (r.g ? L('Nästa', 'Next') : L('Inget betyg än', 'No grade yet')) + '</button>') + '</div>' + saved();
-  }
-
-  /* ---------- 2: everything on one page, sorted into subject areas with a colour each ---------- */
-  const AREAS = [['Språk', 'coral', /engelska|svenska|språk|modersmål|kinesiska|latin|retorik|skrivande|litteratur/i, 'Languages'], ['Matte', 'blue', /^matematik/i, 'Maths'], ['Natur och teknik', 'mint', /biologi|\bfysik|kemi|naturkunskap|naturvet|teknik|programmering|bioteknik|cad|konstruktion|webb|artificiell|energi/i, 'Science and technology'],
-    ['Samhälle och ekonomi', 'yel', /historia|samhäll|religion|geografi|filosofi|psykologi|sociologi|juridik|rätten|ekonomi|entrepren|ledarskap|politik|internationell|marknad|redovisning/i, 'Society and business'], ['Resten', 'grape', /./, 'The rest']];
-  function d2() {
-    if (!ready()) return choose() + top(now(), false, false);
-    const T = st(), c = now(), used = new Set();
-    const boxes = AREAS.map(([n, col, re, e]) => {
-      const xs = T.rows.map((r, i) => [r, i]).filter(x => !used.has(x[1]) && re.test(x[0].s)); xs.forEach(x => used.add(x[1])); if (!xs.length) return '';
-      const a = calc(xs.map(x => x[0]), S.y, 9, 1);
-      return '<section class="area ' + col + '"><h2>' + L(n, e) + '<b>' + (a.pts ? num(a.avg, 1) : '') + '</b></h2><ul>' + xs.map(([r, i]) => '<li><div class="nm"><b>' + E(r.s) + '</b>' + edit(r, i, (sub(r.s) ? E(sub(r.s)) + ', ' : '') + r.p + ' p') + '</div>' + grades(r, i) + before(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ul></section>';
-    }).join('');
-    const sum = '<section class="sumup"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2><b class="big">' + (c.pts ? num(c.total) : '?') + '</b></div><div>' + (c.pts ? parts(c) + count(c) : '<p class="wait">' + L('Sätt dina betyg i rutorna, så räknar vi direkt.', 'Set your grades and we count straight away.') + '</p>') + '</div>' + (c.pts ? '<div class="of"><b>' + int(reach(c.total)) + '</b><p>' + L('av ', 'of ') + int(D.adm.p.length) + L(' program hade du kommit in på förra hösten, om du är behörig', ' programmes would have let you in last autumn, if you are eligible') + '</p></div>' : '') + '</section>';
-    return choose() + sum + note() + '<div class="areas">' + boxes + '</div>' + fillBox() + '<div class="cols"><div>' + addBox() + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
-  }
-
-  /* ---------- 3: where do you land? ---------- */
-  function d3() {
-    const c = now(), T = st(), ok = ready(), on = ok && c.pts, all = D.adm.p.filter(x => !x[3]).length;
-    const hero = '<section class="hero"><div class="nr">' + (on ? '<b class="big" data-total="' + c.total + '">' + num(c.total) + '</b>' + parts(c) : '<p class="ask">' + L('Var hamnar du?', 'Where do you land?') + '</p>') + '</div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you are eligible.') : L('Varje stapel är program på högskolan, efter hur höga betyg som krävdes förra hösten.', 'Each bar is university programmes, by the grades it took last autumn.')) + L(' På ' + all + ' program till kom alla behöriga in.', ' Another ' + all + ' programmes took everyone who was eligible.') + '</p></section>';
-    if (!ok) return choose() + hero;
-    const o = T.rows[S.ed];
-    return choose() + hero + '<section class="paint"><h2>' + L('Välj ett betyg och tryck på alla ', 'Pick a grade and tap all the ') + words() + L(' där du har det', ' where you have it') + '</h2>' + note() + '<div class="canvas"><div class="tiles">' + T.rows.map((r, i) => '<button type="button" data-tile="' + i + '" class="' + (r.g ? 'on' : '') + '" style="--w:' + r.p + '" aria-label="' + E(r.s) + ', ' + pt(r.p) + ', ' + (r.g ? L('betyg ', 'grade ') + r.g : L('inget betyg', 'no grade')) + '"><span>' + duo(r.s) + '</span><b>' + (r.g || '') + '</b></button>').join('') + '</div><div class="brush" role="group" aria-label="' + L('Betyg att sätta', 'Grade to set') + '">' + G.map(g => '<button type="button" data-brush="' + g + '" aria-pressed="' + (S.brush === g) + '">' + g + '</button>').join('') + '</div></div>' + (T.rows.some(canSplit) ? '<div class="panel">' + T.rows.map((r, i) => before(r, i, true)).join('') + '</div>' : '') + '</section>' +
-      '<div class="cols"><div>' + fold('change', L('Ändra poäng och språk, eller ta bort ', 'Change points and languages, or remove ') + words(), '<p class="hint">' + L('Tryck på det du vill ändra.', 'Tap what you want to change.') + '</p><div class="chips">' + T.rows.map((r, i) => chip('data-ed="' + i + '"', isOpen(i), r.s + ', ' + r.p + ' p')).join('') + '</div>' + (o ? more(o, S.ed) : '')) + addBox() + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
+    return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + count(c) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div>' + (on ? need(c) : '') + '</section>';
   }
 
   /* ---------- 4: the worksheet: squared paper, ring your grades ---------- */
@@ -170,14 +154,61 @@
     const c = now(), T = st();
     if (!ready()) return choose() + top(c, false, false);
     return choose() + top(c, c.pts, true) + note() + '<div class="sheet"><ol class="calc"><li class="th" aria-hidden="true"><span>' + (S.y === '11' ? L('Kurs', 'Course') : L('Ämne', 'Subject')) + '</span><span>' + L('Ringa in ditt betyg', 'Ring your grade') + '</span></li>' + T.rows.map((r, i) => '<li><div class="nm"><b>' + E(r.s) + '</b><small>' + (sub(r.s) ? E(sub(r.s)) + ', ' : '') + pt(r.p) + '</small></div>' + grades(r, i) + edit(r, i) + before(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ol></div>' +
-      fillBox() + '<div class="cols"><div>' + addBox() + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
+      fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
   /* ---------- 5: Truten's look ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
-    return choose() + top(c, on, true) + '<div class="cols"><div><h2>' + L('Dina betyg', 'Your grades') + '</h2>' + note() + '<ul class="rows5">' + T.rows.map((r, i) => '<li' + (isOpen(i) ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + (sub(r.s) ? E(sub(r.s)) + ', ' : '') + pt(r.p) + '</small></div>' + grades(r, i) + edit(r, i) + before(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ul>' + fillBox() + addBox() + reqBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
+    return choose() + top(c, on, true) + '<div class="cols"><div><h2>' + L('Dina betyg', 'Your grades') + '</h2>' + note() + '<ul class="rows5">' + T.rows.map((r, i) => '<li' + (isOpen(i) ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + (sub(r.s) ? E(sub(r.s)) + ', ' : '') + pt(r.p) + '</small></div>' + grades(r, i) + edit(r, i) + before(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>').join('') + '</ul>' + fillBox() + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
+  }
+
+  /* ---------- 6 and 7: the same questions and facts as 5, drawn with less of the form and the dashboard ---------- */
+  function options() { // the open question: [title, [[heading, [[attribute, value, text, chosen]]]]]
+    const ask = asking(), T = st(), p = prog(), P = D.gy[S.y].programs, one = x => ['pb', x.id, x.n, T.prog === x.id];
+    if (ask === 'y') return [L('När började du?', 'When did you start?'), [['', YEARS().map(x => ['y', x[0], x[1], !!(isSet() && S.y === x[0])])]]];
+    if (ask === 'prog') return [L('Vad går du?', 'What are you taking?'), [[L('Mot högskolan', 'Towards university'), P.filter(x => !x.voc).map(one)], [L('Mot ett yrke', 'Towards a trade'), P.filter(x => x.voc).map(one)]]];
+    if (ask === 'inr') return [L('Vilken inriktning?', 'Which orientation?'), [['', p.inr.map(x => ['ib', x.n, x.n, T.inr === x.n])]]];
+    return null;
+  }
+  const row = (r, i) => '<li' + (isOpen(i) ? ' class="open"' : '') + '><div class="nm"><b>' + E(r.s) + '</b><small>' + (sub(r.s) ? E(sub(r.s)) + ', ' : '') + pt(r.p) + '</small></div>' + grades(r, i) + edit(r, i) + before(r, i) + (isOpen(i) ? more(r, i) : '') + '</li>';
+
+  /* 6: a sentence about you, answers marked with a highlighter, and no boxes */
+  function d6() {
+    const T = st(), p = prog(), ask = asking(), c = now(), ok = ready(), on = ok && c.pts, o = options();
+    const w = (k, txt, empty, end) => '<span class="nw"><button type="button" class="w' + (txt ? '' : ' no') + '" data-ask="' + k + '" aria-expanded="' + (ask === k) + '">' + E(txt || empty) + '</button>' + (end || '') + '</span>';
+    const say = '<p class="say">' + L('Jag började gymnasiet ', 'I started gymnasium in ') + w('y', isSet() && (S.y === '11' ? L('2024 eller tidigare', '2024 or earlier') : L('2025 eller senare', '2025 or later')), L('när då?', 'when?'), isSet() ? '' : '.') +
+      (isSet() ? L(' och går ', ' and I am on ') + w('prog', p && p.n, L('vilket program?', 'which programme?'), p && p.inr ? ',' : '.') : '') + (p && p.inr ? L(' inriktning ', ' orientation ') + w('inr', T.inr, L('vilken?', 'which?'), '.') : '') + '</p>';
+    const pick = o ? '<section class="pick"><h2>' + o[0] + '</h2>' + o[1].map(g => (g[0] ? '<h3>' + g[0] + '</h3>' : '') + '<div class="opts">' + g[1].map(x => '<button type="button" data-' + x[0] + '="' + E(x[1]) + '" aria-pressed="' + x[3] + '"><span>' + E(x[2]) + '</span>' + (sub(x[2]) ? '<small>' + E(sub(x[2])) + '</small>' : '') + '</button>').join('') + '</div>').join('') + '</section>' : '';
+    if (!ok) return say + pick;
+    const it = '<section class="it"><div>' + (on ? '<h2>' + L('Det blir', 'That makes') + '</h2><b class="big"><span>' + num(c.total) + '</span></b><p class="from">' + num(c.avg) + L(' från betygen och ', ' from the grades and ') + num(c.merit, 1) + L(' i meritpoäng.', ' in merit points.') + '</p>' + count(c) : '<h2>' + L('Hur gick det?', 'How did it go?') + '</h2><p class="from">' + L('Tryck på dina betyg här nere, så växer siffran fram här.', 'Tap your grades below and the number grows here.') + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Allt blått hade du kommit in på förra hösten, om du är behörig.', 'Everything blue would have let you in last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten.', 'The grades it took last autumn.')) + '</p></div></section>' + need(c);
+    const f = on && picks(c, 4, 1), up = lifts(c);
+    const where = on ? '<section class="where"><h2>' + L('Hit hade du kommit in', 'You would have got in here') + '</h2><p class="from">' + L('Och på ', 'And into ') + ofAll(c) + L(' program sammanlagt. ', ' programmes in all. ') + iffy() + '</p><ul>' + f.under.map(x => '<li><b>' + E(x[0]) + '</b><small>' + place(x) + '</small><em>' + num(x[3]) + '</em></li>').join('') + '</ul>' + (f.over[0] ? '<p class="near"><b>' + L('Så nära: ', 'So close: ') + '</b>' + E(f.over[0][0]) + ', ' + place(f.over[0]) + '. <b class="hl">' + num(f.over[0][3] - c.total) + L(' till', ' more') + '</b></p>' : '') + '</section>' : '';
+    const higher = up.length ? '<section class="higher"><h2>' + L('Vill du högre?', 'Want to get higher?') + '</h2><ul>' + up.map(x => '<li><b class="hl">+' + num(x[1]) + '</b><span>' + E(x[0]) + '</span></li>').join('') + '</ul></section>' : '';
+    return say + pick + it + '<section class="how"><h2>' + L('Så här gick det', 'This is how it went') + '</h2>' + note() + '<ul>' + T.rows.map(row).join('') + '</ul>' + fillBox() + '</section>' + '<div class="pair">' + where + '<div>' + higher + addBox() + '</div></div>' + workBox(c) + saved() + (on ? '<aside>' + truten() + '</aside>' : '');
+  }
+
+  /* 7: tiles with the programme codes, shelves with a colour for each area, and a ladder that shows which programmes you stand between */
+  const AREAS = [['Språk', 'coral', /engelska|svenska|språk|modersmål|kinesiska|latin|retorik|skrivande|litteratur/i, 'Languages'], ['Matte', 'blue', /^matematik/i, 'Maths'], ['Natur och teknik', 'mint', /biologi|\bfysik|kemi|naturkunskap|naturvet|teknik|programmering|bioteknik|cad|konstruktion|webb|artificiell|energi/i, 'Science and technology'],
+    ['Samhälle och ekonomi', 'yel', /historia|samhäll|religion|geografi|filosofi|psykologi|sociologi|juridik|rätten|ekonomi|entrepren|ledarskap|politik|internationell|marknad|redovisning/i, 'Society and business'], ['Resten', 'grape', /./, 'The rest']];
+  const COLS = ['blue', 'coral', 'mint', 'yel', 'grape'], code = p => /^[A-Z]{2}$/.test(p.id) ? p.id : '+', colOf = id => COLS[Math.max(0, D.gy[S.y].programs.findIndex(x => x.id === id)) % 5];
+  function d7() {
+    const T = st(), p = prog(), c = now(), ok = ready(), on = ok && c.pts, o = options(), used = new Set();
+    const tile = x => { const P = x[0] === 'pb' && D.gy[S.y].programs.find(q => q.id === x[1]), big = P ? code(P) : x[0] === 'y' ? (x[1] === '11' ? '2024' : '2025') : '', txt = x[0] === 'y' ? (x[1] === '11' ? L('eller tidigare. Du har kursbetyg.', 'or earlier. You have course grades.') : L('eller senare. Du har ämnesbetyg.', 'or later. You have subject grades.')) : E(x[2]).replace(/(\S)programmet/, '$1&shy;programmet');
+      return '<button type="button" class="tile ' + (P ? colOf(P.id) : 'blue') + '" data-' + x[0] + '="' + E(x[1]) + '" aria-pressed="' + x[3] + '">' + (big ? '<b>' + big + '</b>' : '') + '<span>' + txt + (x[0] !== 'y' && sub(x[2]) ? '<small>' + E(sub(x[2])) + '</small>' : '') + '</span></button>'; };
+    const me = isSet() ? '<div class="me">' + (p ? '<b class="badge ' + colOf(p.id) + '">' + code(p) + '</b>' : '') + '<ul>' + [p && ['prog', p.n], p && p.inr && T.inr && ['inr', T.inr], ['y', L('Började ', 'Started ') + (S.y === '11' ? L('2024 eller tidigare', '2024 or earlier') : L('2025 eller senare', '2025 or later'))]].filter(Boolean).map(x => '<li><button type="button" data-ask="' + x[0] + '" aria-expanded="' + (asking() === x[0]) + '">' + E(x[1]) + '</button></li>').join('') + '</ul></div>' : '';
+    const pick = o ? '<section class="pick"><h2>' + o[0] + '</h2>' + o[1].map(g => (g[0] ? '<h3>' + g[0] + '</h3>' : '') + '<div class="tiles7' + (asking() === 'prog' ? '' : ' few') + '">' + g[1].map(tile).join('') + '</div>').join('') + '</section>' : '';
+    if (!ok) return me + pick;
+    const f = on && picks(c, 4, 3), rung = (x, up) => '<li class="' + (up ? 'over' : '') + '"><em>' + num(x[3]) + '</em><span><b>' + E(x[0]) + '</b><small>' + place(x) + '</small></span>' + (up ? '<i>+' + num(x[3] - c.total) + '</i>' : '') + '</li>';
+    const score = '<section class="score"><div class="num">' + (on ? '<h2>' + L('Du är här', 'You are here') + '</h2><b class="big">' + num(c.total) + '</b><p class="sum"><span><b>' + num(c.avg) + '</b> ' + L('betyg', 'grades') + '</span><span><b>+' + num(c.merit, 1) + '</b> ' + L('meritpoäng', 'merit points') + '</span></p>' + count(c) + '<p class="all"><b>' + ofAll(c) + '</b> ' + L('program hade släppt in dig förra hösten.', 'programmes would have let you in last autumn.') + '</p>' + need(c) : '<h2>' + L('Var hamnar du?', 'Where do you land?') + '</h2><p class="from">' + L('Sätt ditt första betyg, så ställer vi dig på stegen.', 'Set your first grade and we put you on the ladder.') + '</p>') + '</div>' +
+      (on ? '<div><ol class="ladder">' + f.over.slice().reverse().map(x => rung(x, true)).join('') + '<li class="you"><em>' + num(c.total) + '</em><b>' + L('Du', 'You') + '</b></li>' + f.under.map(x => rung(x)).join('') + '</ol><p class="hint">' + iffy() + '</p></div>' : land(0)) + '</section>';
+    const shelves = AREAS.map(([n, col, re, e], k) => {
+      const xs = T.rows.map((r, i) => [r, i]).filter(x => !used.has(x[1]) && re.test(x[0].s)); xs.forEach(x => used.add(x[1])); if (!xs.length) return '';
+      const a = calc(xs.map(x => x[0]), S.y, 9, 1); return '<details class="shelf ' + col + '" data-fold="s' + k + '"' + (S['s' + k] === 0 ? '' : ' open') + '><summary><span>' + L(n, e) + '</span>' + (a.pts ? '<b>' + num(a.avg, 1) + '</b>' : '') + '</summary><ul>' + xs.map(x => row(x[0], x[1])).join('') + '</ul></details>';
+    }).join('');
+    const up = lifts(c), quests = up.length ? '<section class="quests"><h2>' + L('Nästa steg upp', 'Next step up') + '</h2><ul>' + up.map(x => '<li><b>+' + num(x[1]) + '</b><span>' + E(x[0]) + '</span></li>').join('') + '</ul></section>' : '';
+    return me + pick + score + '<h2 class="hd">' + L('Dina betyg', 'Your grades') + '</h2>' + note() + '<div class="shelves">' + shelves + '</div>' + fillBox() + '<div class="pair">' + addBox() + '<div>' + quests + (on ? '<aside>' + truten() + '</aside>' : '') + '</div></div>' + workBox(c) + saved();
   }
 
   /* ---------- drawing and events ---------- */
@@ -187,32 +218,34 @@
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 1: d1, 2: d2, 3: d3, 4: d4, 5: d5 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 6: d6, 7: d7 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
-    const b = app.querySelector('[data-total]'); if (b) { const w = v => Math.max(50, Math.min(150, 50 + (v - 10) / 12.5 * 100)); b.style.fontStretch = w(lastTotal || +b.dataset.total) + '%'; const v = +b.dataset.total; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.fontStretch = w(v) + '%'; })); lastTotal = v; }
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };
-  const move = n => { S.step += n; done(); const card = app.querySelector('.card'); if (card) card.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); const h = app.querySelector('.card h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
-  const next = () => { S.ask = ''; S.ed = -1; S.step = 0; done(); };
+  // The browser's back button: every answered question is a step back to, with the question open again and your answer marked.
+  function step(change) { history.replaceState({ q: asking() }, ''); change(); S.ed = -1; history.pushState({ q: asking() }, ''); done(); }
+  window.addEventListener('popstate', e => {
+    if (!D || !e.state || e.state.q == null) return; S.ask = e.state.q; S.ed = -1; done();
+    if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ block: 'start' });
+  });
   function addCourse(n, p) { // Gy25: one grade covers the whole subject, so more of a subject is more points in its row
     const T = st(), all = D.gy[S.y].add.concat(LEVELS[S.y].map(x => x[0]), LANGS[S.y]), s = all.find(x => x.toLowerCase() === n.toLowerCase() || sub(x).toLowerCase() === n.toLowerCase()) || n, r = S.y === '25' && T.rows.find(x => x.s === s);
     if (r) r.p += p; else T.rows.push({ s, p, g: '' });
   }
-  function added() { const R = st().rows, last = R.length - 1; if (d === '1' && !R[last].g) { S.step = last; move(0); } else done('[data-more]'); } // design 1 asks for the new course's grade right away
   function setTo(r, g) { r.g = g; if (g !== 'F') { delete r.e; delete r.f; } }
   function setGrade(i, g, viaKey) {
     const r = st().rows[i]; if (!r) return; setTo(r, r.g === g && !viaKey ? '' : g); if (canSplit(r)) S.fo = i;
-    if (d === '1') { save(); draw(); if (r.g && !canSplit(r)) setTimeout(() => { if (d === '1') move(1); }, 260); return; }
     done(viaKey ? '[data-g="' + Math.min(i + 1, st().rows.length - 1) + ':' + g + '"]' : null); // typing a letter goes on to the next row
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('button, a'); if (!b) return; const q = b.dataset, T = st();
     if (q.design) { d = q.design; put(DKEY, d); draw(); window.scrollTo(0, 0); return; }
     if (!D || !app.contains(b)) return;
-    if (q.y) { S.y = q.y; S.yset = 1; S.ask = ''; S.step = 0; S.ed = -1; done(); }
-    else if (q.pb) { T.prog = q.pb; T.inr = ''; fillRows(); next(); }
-    else if (q.ib) { T.inr = q.ib; fillRows(); next(); }
-    else if (q.ask) { S.ask = S.ask === q.ask ? '' : q.ask; done(); }
+    if (q.y) step(() => { S.y = q.y; S.yset = 1; S.ask = ''; });
+    else if (q.pb) step(() => { if (T.prog !== q.pb) { T.prog = q.pb; T.inr = ''; fillRows(); } S.ask = ''; });
+    else if (q.ib) step(() => { if (T.inr !== q.ib) { T.inr = q.ib; fillRows(); } S.ask = ''; });
+    else if (q.ask) step(() => { S.ask = asking() === q.ask ? '' : q.ask; });
+    else if (q.nd) { S.nd = +q.nd; done(); }
     else if (q.ed) { S.ed = S.ed === +q.ed ? -1 : +q.ed; done(); }
     else if (q.setp) { const [i, v] = q.setp.split(':'); T.rows[+i].p = +v; if (T.rows[+i].f >= +v) delete T.rows[+i].f; done(); }
     else if (q.setl) { const i = q.setl.indexOf(':'); T.rows[+q.setl.slice(0, i)].s = q.setl.slice(i + 1); done(); }
@@ -221,26 +254,21 @@
     else if (q.fp) { const [i, v] = q.fp.split(':'); T.rows[+i].f = +v; S.fo = +i; done(); }
     else if (q.fo) { S.fo = +q.fo; done(); }
     else if (q.fill) { T.rows.forEach(r => { if (!r.g) r.g = q.fill; }); done(); }
-    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); added(); }
-    else if (q.addc) { addCourse(q.addc, 100); added(); }
-    else if (q.step) { S.ed = -1; move(+q.step); }
-    else if (q.goto) { S.step = +q.goto; S.ed = -1; move(0); }
+    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); done('[data-more]'); }
+    else if (q.addc) { addCourse(q.addc, 100); done('[data-more]'); }
     else if (q.g) { const [i, g] = q.g.split(':'); setGrade(+i, g); }
-    else if (q.tile) { const r = T.rows[+q.tile]; setTo(r, r.g === S.brush ? '' : S.brush); done(); }
-    else if (q.brush) { S.brush = q.brush; done(); }
-    else if (q.x) { T.rows.splice(+q.x, 1); S.ed = -1; done(); if (d === '1') move(0); }
-    else if ('clear' in q) { app.innerHTML = ''; S = fresh(); lastTotal = 0; done(); window.scrollTo(0, 0); }
+    else if (q.x) { T.rows.splice(+q.x, 1); S.ed = -1; done(); }
+    else if ('clear' in q) { app.innerHTML = ''; S = fresh(); done(); window.scrollTo(0, 0); }
   });
   document.addEventListener('input', e => { if (e.target.matches('[data-more]')) document.getElementById('sug').innerHTML = sug(e.target.value); });
   app.addEventListener('toggle', e => { if (e.target.dataset.fold) { S[e.target.dataset.fold] = e.target.open ? 1 : 0; save(); } }, true);
   document.addEventListener('submit', e => {
-    if (e.target.matches('[data-addform]')) { e.preventDefault(); const v = e.target.elements.s.value.trim().slice(0, 80); if (v) { addCourse(v, 100); added(); } }
+    if (e.target.matches('[data-addform]')) { e.preventDefault(); const v = e.target.elements.s.value.trim().slice(0, 80); if (v) { addCourse(v, 100); done('[data-more]'); } }
   });
-  // Chromebook: with a course in focus, type A to F. In design 3 the letter picks the grade to paint with.
+  // Chromebook: with a course in focus, type A to F.
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || !/^[a-f]$/i.test(e.key) || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || !D) return; const g = e.key.toUpperCase();
-    if (d === '3') { S.brush = g; done(); return; }
-    const b = d === '1' ? app.querySelector('.card [data-g]') : e.target.closest && e.target.closest('[data-g]'); if (b) { e.preventDefault(); setGrade(+b.dataset.g.split(':')[0], g, true); }
+    const b = e.target.closest && e.target.closest('[data-g]'); if (b) { e.preventDefault(); setGrade(+b.dataset.g.split(':')[0], g, true); }
   });
 
   document.addEventListener('language', () => draw());
