@@ -1,7 +1,0 @@
-/* css/d17.css: design 17, the list (5) with black headings on the boxes and coloured scores. */
-[data-d="17"]{--hd:#121318;--ht:#fff}
-[data-d="17"] :is(.q,.add5,aside section)>h2,[data-d="17"] .top5 h2,[data-d="17"] .cols>div>h2{background:var(--hd);color:var(--ht);font-size:20px;line-height:1.25;padding:12px 24px 13px}
-[data-d="17"] :is(.q,.add5)>h2{margin:-22px -24px 18px;border-radius:12px 12px 0 0}[data-d="17"] aside section>h2{margin:-20px -22px 14px;padding-inline:22px;border-radius:12px 12px 0 0}[data-d="17"] .cols>div>h2{border-radius:12px}
-[data-d="17"] .top5{position:relative;padding-top:76px}[data-d="17"] .top5 h2{position:absolute;top:0;left:0;right:0;border-radius:12px 12px 0 0}
-@media(max-width:620px){[data-d="17"] :is(.q,.add5)>h2{margin:-18px -16px 16px;padding-inline:16px}[data-d="17"] .top5 h2,[data-d="17"] .cols>div>h2{padding-inline:16px}[data-d="17"] .top5{padding-top:68px}}
-[data-d="17"] :is(.mean,.lift) em{align-self:start;padding:3px 9px;border-radius:8px;background:#dce6ff;color:#1a45c9;white-space:nowrap}[data-d="17"] .mean .over em{background:#ffd75a;color:#4a3500}[data-d="17"] .lift em{background:#d3f2e3;color:#07593a}

@@ -12,6 +12,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 |---|---|
 | `index.html` | the frame around every page: header, the calculator's place, footer |
 | `pages/sv/`, `pages/en/` | the calculator page (`index.html`) and the text pages, with title and description for search engines |
+| `pages/new/` | what comes under the calculator in design 20 and 21 |
 | `pages/sections.json` | the parts of the calculator page (`/meritpoang`, `/en/parents` ...): address, menu word and title |
 | `pages/programs-text.json`, `pages/programs.json` | the programme pages (`/juristprogrammet` ...): the words, and the figures, which `tools/build_programs.py` makes from Truten's data |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
@@ -19,7 +20,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
 | `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
-| `css/d4.css`, `css/d7.css`, `css/d17.css`, `css/d19.css`, `css/d20.css` | what is special to each design |
+| `css/d4.css`, `css/d7.css`, `css/d19.css`, `css/d20.css`, `css/d21.css` | what is special to each design |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -29,14 +30,17 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `icon-v4.svg` | number 23, a comma as three bars: the same two places while design 4 is showing at `/design` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
-**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them; `/17` is design 17 on its own,
+**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them; `/21` is design 21 on its own,
 without circles.
 All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
-number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 to 16 and 18 were dropped (Dec 2026) and nothing is renumbered.
+number (`need`) and the working. No dropdowns. 1 to 3, 6 and 8 to 18 were dropped (Dec 2026) and nothing is renumbered.
 4 the worksheet: squared paper, ring your grades. 5 the list, as in Truten. 7 the ladder: tiles with programme codes, a shelf and a colour for each area, and a ladder with the
 programmes you stand between.
-17 is 5 with black headings on the boxes and coloured scores. 19: only the results have a strip (light grey with the
-header's yellow line) and coloured scores, the grades are one box, the choices are filled with colour (yellow for vocational programmes), the rest is plain. 20 is 19 with the details worked through (thin edges, no fake depth, one control per row, a flag on the chart).
+19: only the results have a strip (light grey with the
+header's yellow line) and coloured scores, the grades are one box, the choices are filled with colour (yellow for vocational programmes), the rest is plain. 20 is 19 with the details worked through (thin edges, no fake depth, one control per row, a flag on the chart). 21 is 20 with the grades in groups and its own look for the
+text and programme pages.
+**A change goes in the newest design only** (Stefanie, 24 Dec 2026): the older ones must stay as they were, so she can compare. Texts for some designs only
+go in a `<template data-for="20 21">` before the element they replace (`dress` in `js/app.js`).
 
 **Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
 

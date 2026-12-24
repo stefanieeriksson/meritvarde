@@ -11,7 +11,7 @@
   function put(doc) {
     const was = root.lang; ['#intro', '#below'].forEach(q => { $(q).innerHTML = $(q, doc).innerHTML; }); $('#app').hidden = $('#app', doc).hidden;
     $('header nav').replaceWith(document.importNode($('header nav', doc), true)); $('header .mark').setAttribute('href', $('header .mark', doc).getAttribute('href'));
-    root.lang = doc.documentElement.lang; root.dataset.page = doc.documentElement.dataset.page; foot();
+    root.lang = doc.documentElement.lang; root.dataset.page = doc.documentElement.dataset.page; foot(); document.dispatchEvent(new Event('page'));
     if (was !== root.lang) document.dispatchEvent(new Event('language'));
   }
   function set(p, doc) { // address, title, menu and the language link
@@ -24,13 +24,15 @@
     if (!el) { window.scrollTo({ top: 0, behavior }); return; }
     el.scrollIntoView({ block: 'start', behavior }); const h = $('h2', el); h.tabIndex = -1; h.focus({ preventScroll: true });
   }
-  async function go(p, push, keep) {
+  // Every click is a step for the back button. A step remembers its page (p), how far down you were (y) and, in the calculator, the open question (q, js/app.js).
+  function mark(p) { history.replaceState({ ...history.state, p: cur, y: Math.round(scrollY) }, ''); history.pushState({ p }, '', stay ? location.href : p); }
+  async function go(p, push, keep, y) { // y: coming back, so go to where you were
     const mine = ++turn, same = view(p) === root.dataset.page;
-    if (same) { if (push && !stay && path() !== p) history.pushState(null, '', p); set(p); show(p, push); }
+    if (same) { if (push && p !== cur) mark(p); set(p); if (y == null) show(p, push); else window.scrollTo({ top: y, behavior: 'instant' }); }
     let doc; try { doc = await load(p); } catch (e) { if (!same) location.href = p; return; }
     if (mine !== turn) return; // another link was clicked meanwhile
-    if (!same) { if (push && !stay && path() !== p) history.pushState(null, '', p); put(doc); }
-    set(p, doc); if (!same && !keep) show(p);
+    if (!same) { if (push) mark(p); put(doc); }
+    set(p, doc); if (!same && y != null) window.scrollTo({ top: y, behavior: 'instant' }); else if (!same && !keep) show(p);
   }
   function foot() { if (path() === '/truten') $('footer.site').innerHTML = '<p>' + (root.lang === 'en' ? 'A calculator from Truten.' : 'En räknare från Truten.') + '</p>'; }
   document.addEventListener('click', e => {
@@ -39,7 +41,7 @@
   });
   document.addEventListener('pointerover', e => { const a = e.target.closest && e.target.closest('a[href]'), p = a && a.getAttribute('href'); if (PAGES[p]) load(p).catch(() => {}); }); // ready before the click
   history.scrollRestoration = 'manual'; window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); // a reload keeps its place
-  window.addEventListener('popstate', () => { const p = path(); if (!stay && PAGES[p] && p !== cur) go(p); }); // back within the questions: js/app.js
+  window.addEventListener('popstate', e => { const t = e.state || {}, p = t.p || (stay ? '/' : path()); if (PAGES[p] && p !== cur) go(p, false, false, t.y); }); // back within the questions: js/app.js
   ['wheel', 'touchmove', 'keydown', 'click'].forEach(t => window.addEventListener(t, () => { moved = true; }, { passive: true }));
   if (PAGES[cur] && PAGES[cur][2]) { const start = cur; show(start); document.addEventListener('calculator-ready', () => { if (!moved && cur === start) show(start); }); }
   foot();
