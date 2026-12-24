@@ -37,7 +37,7 @@
   function foot() { if (path() === '/truten') $('footer.site').innerHTML = '<p>' + (root.lang === 'en' ? 'A calculator from Truten.' : 'En räknare från Truten.') + '</p>'; }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'), p = a && a.getAttribute('href'); if (!PAGES[p] || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); go(p, true, a.matches('.lang') && !PAGES[p][2] && !PAGES[cur][2]); // switching language keeps your place
+    e.preventDefault(); go(p, true, a.matches('.lang') && !PAGES[p][2] && !PAGES[cur][2] && !PAGES[p][1] === !PAGES[cur][1]); // switching language keeps your place
   });
   document.addEventListener('pointerover', e => { const a = e.target.closest && e.target.closest('a[href]'), p = a && a.getAttribute('href'); if (PAGES[p]) load(p).catch(() => {}); }); // ready before the click
   history.scrollRestoration = 'manual'; window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); // a reload keeps its place

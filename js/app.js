@@ -1,13 +1,13 @@
 // js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css and d22.css to d27.css, switched by data-d on <html>.
+// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css and d22.css to d28.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 22: 'Vit bakgrund', 25: 'Vit med understrukna grupper', 26: 'Vit med skuggade och understrukna grupper', 27: 'Lite av varje' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 22: 'Vit bakgrund', 25: 'Vit med understrukna grupper', 26: 'Vit med skuggade och understrukna grupper', 27: 'Lite av varje', 28: 'Utbildningarna först' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;
@@ -120,7 +120,8 @@
     return '<div class="more was"><p>' + who + L('Vad hade du för betyg på nivån innan?', 'What grade did you have on the level before?') + '</p><div class="chips">' + ['A', 'B', 'C', 'D', 'E'].map(g => chip('data-was="' + i + ':' + g + '"', r.e === g, g)).join('') + chip('data-was="' + i + ':-"', r.e === '-', L('Inget godkänt', 'Not passed')) + '</div><p class="hint">' + L('Det betyget gäller fortfarande. F räknas bara för nivån du fick det på.', 'That grade still counts. The F only counts for the level you got it on.') + '</p>' +
       (P.length > 1 ? '<p>' + L('Hur många poäng är nivån med F?', 'How many points is the level with the F?') + '</p><div class="chips">' + P.map(x => chip('data-fp="' + i + ':' + x + '"', x === f, x)).join('') + '</div>' : '') + '</div>';
   }
-  const isOpen = i => S.ed === i, edit = (r, i, label) => '<button type="button" class="edit" data-ed="' + i + '" aria-expanded="' + isOpen(i) + '" aria-label="' + L('Ändra ', 'Change ') + E(r.s) + ', ' + pt(r.p) + '">' + (label || L('Ändra', 'Change')) + '</button>';
+  const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM13.5 7.5l3 3"/></svg>';
+  const isOpen = i => S.ed === i, edit = (r, i, label) => '<button type="button" class="edit" data-ed="' + i + '" aria-expanded="' + isOpen(i) + '" aria-label="' + L('Ändra ', 'Change ') + E(r.s) + ', ' + pt(r.p) + '">' + (label || (d === '28' ? PEN : L('Ändra', 'Change'))) + '</button>';
   const fold = (key, title, inner) => '<details class="panel fold" data-fold="' + key + '"' + (S[key] ? ' open' : '') + '><summary>' + title + '</summary>' + inner + '</details>';
   function addBox() {
     const left = prog().total - st().rows.reduce((x, r) => x + r.p, 0);
@@ -160,7 +161,7 @@
       fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 5: the list (22 and 25 to 27 are the same with their own css) ---------- */
+  /* ---------- 5: the list (22 and 25 to 28 are the same with their own css) ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
@@ -206,10 +207,10 @@
     document.querySelectorAll('template[data-new]').forEach(t => {
       const cur = t.nextElementSibling; if (!t.old) { t.old = cur; t.fresh = [...document.importNode(t.content, true).children]; }
       const want = t.fresh.find(x => x.dataset.for.split(' ').includes(d)) || t.old; if (cur !== want) cur.replaceWith(want);
-      if (d === '27') want.querySelectorAll('details[name]').forEach(x => x.removeAttribute('name')); // several questions can be open
+      if (d >= 27) want.querySelectorAll('details[name]').forEach(x => x.removeAttribute('name')); // several questions can be open
     });
   }
-  document.addEventListener('page', dress);
+  document.addEventListener('page', () => { dress(); mine(); });
   // 21: the grades in groups, in one box: [name, which subjects, English]. Each group shows its own average.
   const GROUPS = () => AREAS.map(([n, , re, e]) => n === 'Resten' ? ['Övrigt', re, 'Other'] : [n, re, e]);
   function grouped(T) {
@@ -219,13 +220,24 @@
       const a = calc(xs.map(x => x[0]), S.y, 9, 1); return '<section><h3>' + L(n, e) + (a.pts ? '<small>' + L('Snitt ', 'Average ') + '<b>' + num(a.avg) + '</b></small>' : '') + '</h3><ul class="rows5">' + xs.map(x => row(x[0], x[1])).join('') + '</ul></section>';
     }).join('') + '</div>';
   }
+  // 28: what your number would have reached in every programme in the list under the calculator. data-took has last autumn's limits, 0 where everyone got in.
+  function mine() {
+    if (d !== '28' || !D) return;
+    const c = ready() ? now() : null, mv = c && c.pts ? c.total : 0, say = document.querySelector('.yours'); if (say) say.textContent = mv ? L('Med ' + num(mv) + ' ser det ut så här, om du är behörig.', 'With ' + num(mv) + ' it looks like this, if you are eligible.') : '';
+    document.querySelectorAll('[data-took]').forEach(a => {
+      const t = a.dataset.took.split(',').map(Number), n = t.filter(x => x <= mv).length, gap = Math.min(...t) - mv; let e = a.querySelector('em'); if (!mv) { if (e) e.remove(); return; }
+      if (!e) { e = document.createElement('em'); a.append(e); }
+      e.className = n === t.length ? 'all' : n ? 'some' : gap <= 1 ? 'near' : 'far';
+      e.textContent = !n ? num(gap) + L(' till', ' to go') : t.length === 1 ? L('du når den', 'you reach it') : n === t.length ? L('du når alla ', 'you reach all ') + n : L('du når ', 'you reach ') + n + L(' av ', ' of ') + t.length;
+    });
+  }
   function draw(focus) {
     document.documentElement.dataset.d = d; if (TRY || d === '4') document.querySelector('link[rel=icon]').href = document.querySelector('.mark img').src = d === '4' ? '/icon-v4.svg' : '/icon.svg';
     if (TRY) document.getElementById('dots').innerHTML = Object.keys(DESIGNS).map(k => '<button type="button" data-design="' + k + '" aria-pressed="' + (d === k) + '" aria-label="Design ' + k + ': ' + DESIGNS[k] + '" title="' + DESIGNS[k] + '">' + k + '</button>').join('');
     dress(); if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 7: d7, 22: d5, 25: d5, 26: d5, 27: d5 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 22: d5, 25: d5, 26: d5, 27: d5, 28: d5 }[d](); mine();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };
