@@ -52,7 +52,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 **Saved in the browser only** (localStorage): the grades, in `meritvarde.v1`. No cookies.
 
 **Before launch:** set `LAUNCHED` to true in `tools/build.js`, change `TRUTEN`
-in `js/app.js` to Truten's live address, turn the statistics on (`tracking/README.md`), and update the admission figures once a year.
+in `js/app.js` to Truten's live address, write the text about the statistics (`tracking/README.md`), and update the admission figures once a year.
 
 **Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the pages are in `pages/sv` and `pages/en`, joined by their
 `other` line. Course names are always saved in Swedish.

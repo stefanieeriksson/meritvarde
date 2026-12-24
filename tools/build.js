@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const LAUNCHED = false; // set to true at launch: until then every page tells search engines to stay away
-const TRACK = process.env.TRACK_URL || ''; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent
+const TRACK = process.env.TRACK_URL || 'https://meritvarde-tracking-jaembrmgcq-ew.a.run.app'; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent
 const SITE = 'https://meritvarde.nu', NAME = ' | Meritvärde.nu', root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const open = LAUNCHED && process.env.CONTEXT === 'production'; // Netlify says which build it is: previews are never for search engines
 const { facts, cap } = require('./figures.js'), programs = require('./programs.js'), tongues = require('./tongues.js')();
