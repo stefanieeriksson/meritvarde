@@ -7,7 +7,7 @@
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 19: 'Listan, resultatet först', 20: 'Listan, finslipad', 21: 'Listan i grupper', 22: 'Vit bakgrund', 23: 'Ljusare bakgrund', 24: 'Tydligare grupper', 25: 'Vit med understrukna grupper', 26: 'Vit med skuggade och understrukna grupper' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 19: 'Listan, resultatet först', 20: 'Listan, finslipad', 21: 'Listan i grupper', 22: 'Vit bakgrund', 23: 'Ljusare bakgrund', 24: 'Vit med tydligare grupper', 25: 'Vit med understrukna grupper', 26: 'Vit med skuggade och understrukna grupper' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;

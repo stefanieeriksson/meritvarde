@@ -38,7 +38,7 @@ number (`need`) and the working. No dropdowns. 1 to 3, 6 and 8 to 18 were droppe
 programmes you stand between.
 19: only the results have a strip (light grey with the
 header's yellow line) and coloured scores, the grades are one box, the choices are filled with colour (yellow for vocational programmes), the rest is plain. 20 is 19 with the details worked through (thin edges, no fake depth, one control per row, a flag on the chart). 21 is 20 with the grades in groups and its own look for the
-text and programme pages. 22 is 21 on white, 23 on a lighter grey, 24 is 21 with group headings that stand out a little more.
+text and programme pages. 22 is 21 on white, 23 on a lighter grey, 24 is 22 with group headings that stand out a little more and the grade buttons of 25.
 25 is 22 with a dark blue line under the group names and separate, filled grade buttons. 26 is 25 with the group names on a light blue strip as well.
 **A change goes in the newest design only** (Stefanie, 24 Dec 2026): the older ones must stay as they were, so she can compare. Texts for some designs only
 go in a `<template data-for="20 21">` before the element they replace (`dress` in `js/app.js`).
