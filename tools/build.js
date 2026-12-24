@@ -4,9 +4,10 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const LAUNCHED = false; // set to true at launch: until then every page tells search engines to stay away
-const TRACK = process.env.TRACK_URL || 'https://meritvarde-tracking-jaembrmgcq-ew.a.run.app'; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent
+const LIVE = process.env.CONTEXT === 'production'; // Netlify says which build it is: meritvarde.nu, or the preview
+const TRACK = LIVE ? '' : process.env.TRACK_URL || 'https://meritvarde-tracking-jaembrmgcq-ew.a.run.app'; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent. Off on meritvarde.nu until the site has a text about them
 const SITE = 'https://meritvarde.nu', NAME = ' | Meritvärde.nu', root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
-const open = LAUNCHED && process.env.CONTEXT === 'production'; // Netlify says which build it is: previews are never for search engines
+const open = LAUNCHED && LIVE; // previews are never for search engines
 const { facts, cap } = require('./figures.js'), programs = require('./programs.js'), tongues = require('./tongues.js')();
 const fail = m => { console.error('build: ' + m); process.exit(1); }, attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
@@ -58,8 +59,8 @@ function links(p, sib) { // for search engines. A section is the same page as th
 const MAP = JSON.stringify(Object.fromEntries(pages.map(p => [p.address, isHome(p) ? [p.title, HOME[p.lang], p.section || ''] : [p.title]]))).replace(/</g, '\\u003c'); // for js/pages.js
 const BUTTONS = JSON.stringify(Object.fromEntries(tongues.map(x => [x.code, [x.button, x.dir]]))); // for js/tongues.js
 
-// What shows when someone shares the link (in WhatsApp, Messenger, Teams ...). The picture is made by tools/share.py. Until launch both links point to the Netlify address.
-const HERE = open ? SITE : process.env.DEPLOY_PRIME_URL || SITE;
+// What shows when someone shares the link (in WhatsApp, Messenger, Teams ...). The picture is made by tools/share.py. The preview points to its own address.
+const HERE = LIVE ? SITE : process.env.DEPLOY_PRIME_URL || SITE;
 const share = p => [['title', p.title], ['description', p.description], ['url', HERE + p.address], ['image', `${HERE}/share/${p.lang === 'sv' ? 'sv' : 'en'}.png`], ['image:width', '1200'], ['image:height', '630'], ['type', 'website'], ['site_name', 'Meritvärde.nu']]
   .map(([k, v]) => `<meta property="og:${k}" content="${attr(v)}">`).join('\n') + '\n<meta name="twitter:card" content="summary_large_image">';
 

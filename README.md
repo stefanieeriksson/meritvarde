@@ -3,7 +3,7 @@
 A calculator for the Swedish merit rating (meritvärde) for university applications: Gy11 course grades and Gy25 subject grades, with
 merit points worked out, what the number would have got you into last autumn, and what would raise it. A site of its own that leads on
 to Truten. In Swedish, with an English version at `/en` that has more for parents.
-Preview: https://preview--meritvardenu.netlify.app (branch `preview`, free). `main` is the live site, https://meritvardenu.netlify.app: every push
+Preview: https://preview--meritvardenu.netlify.app (branch `preview`, free). `main` is the live site, https://meritvarde.nu: every push
 there is a Netlify production deploy and costs credits.
 
 Plain files, no framework. A small build puts texts and figures together into one HTML file per address. Run it locally with `python3 tools/serve.py`.
