@@ -30,6 +30,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `tools/serve.py` | runs the site locally with Netlify's addresses |
 | `tools/test_rules.js` | checks the rules: `node tools/test_rules.js` |
 | `icon.svg`, `icon-180.png` | the icon in the header, the browser tab and on a phone's home screen (an M that runs into a V as a data line) |
+| `share/`, `tools/share.py` | the picture that shows when someone shares a link, one per language, and the script that makes it. The words beside it are the page's own title and description |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
 **One design** since 24 Dec 2026 (it was number 29). The others, the circles and `/design` were removed that day; they are in Git, last in commit `6a9225f`.
