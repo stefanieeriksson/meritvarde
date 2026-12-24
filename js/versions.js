@@ -1,15 +1,15 @@
 // js/versions.js: versions of a single page while we are choosing. At /design each such page has circles at the top right, for that page only.
-// Everywhere else the page shows its last version. On <html>: data-pick is the version, data-pv the layout and data-style the look (css/parents.css, css/grades.css,
+// Everywhere else the page shows its last version, or the one named in show. On <html>: data-pick is the version, data-pv the layout and data-style the look (css/parents.css, css/grades.css,
 // css/fail.css, css/styles.css). tools/build.js writes the same into the pages. An element with class v0, v1 or v2 shows in that layout only.
 (function () {
   'use strict';
   const PAGES = { // the versions, and for each the layout and the look
-    '/en/parents': { key: 'meritvarde.p', v: ['6', '9', '10', '11', '12', '13'], as: { 6: ['6'], 9: ['6', 'band'], 10: ['6', 'mix'], 11: ['6', 'mix'], 12: ['6', 'mix'], 13: ['6', 'mix'] } },
+    '/en/parents': { key: 'meritvarde.p', show: '12', v: ['6', '9', '10', '11', '12', '13'], as: { 6: ['6'], 9: ['6', 'band'], 10: ['6', 'mix'], 11: ['6', 'mix'], 12: ['6', 'mix'], 13: ['6', 'mix'] } },
     '/en/grades-needed': { key: 'meritvarde.p2', v: ['2', '4'], as: { 2: ['1'], 4: ['1', 'mix'] } },
     '/en/failed-course': { key: 'meritvarde.p3', v: ['0', '1', '2', '3'], as: { 0: ['0'], 1: ['1'], 2: ['2'], 3: ['2', 'mix'] } }
   };
   PAGES['/vilka-betyg-kravs'] = PAGES['/en/grades-needed']; // the same page in Swedish
-  const root = document.documentElement, TRY = /^\/design\/?$/.test(location.pathname), last = p => p.v[p.v.length - 1];
+  const root = document.documentElement, TRY = /^\/design\/?$/.test(location.pathname), last = p => p.show || p.v[p.v.length - 1];
   for (const p of Object.values(PAGES)) { try { p.now = TRY && localStorage.getItem(p.key); } catch (e) {} if (!p.v.includes(p.now)) p.now = last(p); }
   function draw() {
     const p = PAGES[root.dataset.page], [layout, look] = p ? p.as[p.now] : document.querySelector('main .prog21') ? ['0', root.dataset.d === '29' || document.querySelector('main .prog21:not(.text)') ? 'mix' : ''] : [];
