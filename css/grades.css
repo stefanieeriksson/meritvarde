@@ -14,3 +14,9 @@
 .score dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:14px 26px 18px;background:#f1f5ff}.score dt{color:var(--mute);font-size:14.5px;font-weight:600}.score dd{margin:0;font-size:14.5px;line-height:1.35}.score dd b{display:block;margin:1px 0;font:750 21px/1.25 var(--head);letter-spacing:-.01em;white-space:nowrap}
 @media(max-width:980px){[data-pv="1"][data-d] .text .how .score{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.score>div{display:block}.score>div>b{display:block}.score>div+div{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:620px){.score>div>:is(h2,b,p),.score dl{padding-inline:18px}.score>div>b{font-size:27px}}
+/* version 2: smaller scorecards, one figure and one short line each */
+[data-pick="2"] .score,:root:not([data-pick="2"]) .score2{display:none!important}
+[data-pv="1"][data-d] .text .how .score2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;border:1px solid var(--line);border-top:3px solid var(--yel);border-radius:12px}.score2>div{padding:16px 26px 18px}.score2>div+div{border-left:1px solid var(--line)}[data-pv="1"][data-d] .text .how .score2 h2{margin:0;font-size:18px;line-height:1.3}.score2 b{display:block;margin:2px 0;color:var(--acc);font:750 40px/1.1 var(--head);letter-spacing:-.025em;white-space:nowrap}.score2>div>span{color:var(--mute);line-height:1.35}[data-pv="1"][data-d] .text .how .score2 p{margin:8px 0 0;line-height:1.4}
+[data-pick="2"] .text .lede{text-wrap:pretty}
+@media(max-width:760px){[data-pv="1"][data-d] .text .how .score2{grid-template-columns:minmax(0,1fr)}.score2>div{padding:14px 18px 16px}.score2>div+div{border-left:0;border-top:1px solid var(--line)}.score2 b{font-size:36px}}
+@media(min-width:761px) and (max-width:1000px){.score2>div{padding-inline:20px}.score2 b{font-size:31px}}

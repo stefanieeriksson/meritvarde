@@ -22,7 +22,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
 | `css/d4.css`, `css/d7.css`, `css/d22.css` (25 to 29 build on it), `css/d25.css`, `css/d26.css`, `css/d27.css`, `css/d28.css`, `css/d29.css` | what is special to each design |
-| `js/versions.js`, `css/parents.css`, `css/grades.css` | versions of two pages, the guide for parents (0, 1, 2) and /en/grades-needed (0, 1), with circles on that page only. Both pages look like design 29 everywhere. Before launch: keep one version of each, remove the circles. The words in version 1 of the grades page ("Almost A in everything", "No minimum grades") are written by hand: check them when the figures are updated |
+| `js/versions.js`, `css/parents.css`, `css/grades.css` | versions of two pages, the guide for parents (0, 1, 2) and /en/grades-needed (0, 1, 2), with circles on that page only. Both pages look like design 29 everywhere. Before launch: keep one version of each, remove the circles. The words in version 1 of the grades page ("Almost A in everything", "No minimum grades") are written by hand: check them when the figures are updated |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
