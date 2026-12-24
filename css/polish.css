@@ -1,0 +1,62 @@
+/* css/polish.css: today's look, tidied up, at /polish, on the preview only. Same layout and words. The rules:
+   Ink (navy) is for text, figures, the header and the banner. Blue is what you can press, have chosen or can reach. Yellow is you: your number, and the way to it.
+   A box is always white with a hairline and a soft shadow, on a light grey page. Headings in boxes have a hairline under them, never a coloured line.
+   Corners: 14 for boxes, 10 for what you press, 6 for tags. Text: 14, 15, 17, 19, 22, 28 and the big ones. */
+:root[data-skin=polish]{--ink:#141a3c;--mute:#5a6284;--mute2:#8389a5;--mute3:#3c4468;--acc:#2856dc;--blue:#2149c2;--blue2:#1d42b3;--deep:#141a3c;--yel:#f7c948;--on-yel:#141a3c;--focus:#2856dc;
+  --bg:#f5f6fa;--field:#fff;--soft:#fff;--pale:#fafbfd;--band:#f5f6fa;--hd:#fff;--key:#f1f3f8;--key2:#f1f3f8;--key3:#e4e7f0;--mid:#edf1fc;--mid2:#edf1fc;--mid3:#e2e9fb;--mid4:#e2e9fb;--mid5:#d5dff9;--mid6:#b9c8f4;--mid7:#8fa5ea;--tint:#e4ebfc;
+  --line:#e3e6ef;--line2:#d3d7e4;--line3:#e3e6ef;--line4:#d3d7e4;--line5:#e3e6ef;--line6:#9aa1bb;--line7:#c3cbe0;--line8:#e2e9fb;--rest:#dde1ec;--shade:transparent;
+  --bar:#141a3c;--bar2:#232a52;--bar3:#2e3663;--bar-ink:#bcc2da;--bar-hi:#fff;--bar-line:#444c78;
+  --butter:#fdf5da;--butter2:#fbe39b;--butter3:#f9d976;--butter4:#fbe7a6;--butter5:#fffbee;--butter-line:#f1e2b0;--butter-line2:#e6d6a3;--gold:#c99a1c;--on-butter:#5a4205;--on-butter2:#141a3c;--on-butter3:#80590a;
+  --good:#0c5c42;--good2:#0f6b4d;--good-bg:#d2efe2;--good-line:#a5d9c3;--bad:#b0281f;--bad2:#a4241b;--bad3:#8f1d15;--bad-bg:#fbe3e0;
+  --box:0 1px 2px rgba(20,26,60,.04),0 6px 20px -8px rgba(20,26,60,.10)}
+:root[data-skin=polish] body{background:var(--bg);-webkit-font-smoothing:antialiased}
+:root[data-skin=polish] .fold td{font-variant-numeric:tabular-nums}
+:root[data-skin=polish] :is(h1,h2,h3){letter-spacing:-.02em}
+:root[data-skin=polish] h1{letter-spacing:-.035em}
+/* the header: the same navy as the text, and yellow only for the name and your number */
+:root[data-skin=polish] .mark img{object-position:-99px 0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M8 47L18 18l10 20 10-20 9 29' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/><path d='M47 47l9-31' fill='none' stroke='%23f7c948' stroke-width='6' stroke-linecap='round'/><circle cx='56' cy='15' r='5' fill='%23f7c948'/></svg>") 0 0/100% 100%}
+:root[data-skin=polish] header nav a:hover,:root[data-skin=polish] .lang:hover{background:var(--bar2)}
+:root[data-skin=polish] :is(.my,.lang){border-radius:10px}
+/* boxes */
+:root[data-skin=polish] :is(.panel,aside section,.groups,.rows5.most,.either>div,.faq details,.give>div,.sums,.cards a,.facts,.prog21 .tbl,.years,.chosen,.levels li,.set,.fold,.score2,.moves li,.steps li){border-radius:14px}
+:root[data-skin=polish] :is(.panel,aside section,.groups,.rows5.most,.either>div,.faq details,.give>div,.sums,.cards a,.facts,.prog21 .tbl,.years,.chosen){background-color:#fff;border:1px solid var(--line);box-shadow:var(--box)}
+:root[data-skin=polish] :is(.top5 h2,.mean h2,.lift h2){background:none;border-bottom:1px solid var(--line);border-radius:0}
+:root[data-skin=polish] .groups h3{background:var(--pale)!important;border-bottom:1px solid var(--line)!important}
+:root[data-skin=polish] .groups .rows5 li+li{border-top-color:#eceef4}
+/* the number: ink, so that the chart may be blue */
+:root[data-skin=polish] :is(.big,.got b,.facts b,.sums b,.score2 b,.levels b,.either b,.line b){color:var(--ink)}
+:root[data-skin=polish] .big{width:fit-content;padding-right:.08em;background:linear-gradient(transparent 60%,#fde28a 60% 90%,transparent 90%) no-repeat}
+:root[data-skin=polish] .land i{width:2px;margin-left:-1px}
+:root[data-skin=polish] .land i::after{border-radius:8px;box-shadow:0 2px 6px rgba(20,26,60,.18)}
+:root[data-skin=polish] .axis{border-top-width:1.5px;border-color:var(--line2)}
+:root[data-skin=polish] .axis span{color:var(--mute);font-weight:600}
+/* the grades: quiet until chosen */
+:root[data-skin=polish] .g button:not([aria-pressed=true]){background:var(--key);color:var(--mute3);font-weight:600}
+:root[data-skin=polish] .g button:not([aria-pressed=true]):hover{background:var(--mid3);color:var(--blue2)}
+:root[data-skin=polish] .g button,:root[data-skin=polish] .g button:is(:first-child,:last-child){border-radius:10px}
+:root[data-skin=polish] .g [aria-pressed=true]{background:var(--acc);box-shadow:0 1px 2px rgba(20,26,60,.25)}
+:root[data-skin=polish] .most .nm b{font-family:var(--head);font-size:19px;letter-spacing:-.015em}
+:root[data-skin=polish] .edit svg{stroke:var(--mute2)}
+:root[data-skin=polish] .edit:is(:hover,[aria-expanded=true]) svg{stroke:var(--ink)}
+/* what you press */
+:root[data-skin=polish] :is(.chip,.year button,.q button,.tongues a,.go a,.wipe button,.add5 input){border-radius:10px;box-shadow:none}
+:root[data-skin=polish] .year button:not([aria-pressed=true]),:root[data-skin=polish] .q .chip:not([aria-pressed=true]),:root[data-skin=polish] .add5 .chip{background:#fff;border:1px solid var(--line2)}
+:root[data-skin=polish] :is(.year button,.q .chip,.add5 .chip,.cards a,.go a,.tongues a):not([aria-pressed=true]):hover{background:#fff;border-color:var(--acc);color:var(--ink)}
+:root[data-skin=polish] :is(.cta,.done,.add5 form button,.lede a[href^="/en/parents"]){border-radius:10px;box-shadow:0 1px 2px rgba(20,26,60,.2)}
+:root[data-skin=polish] :is(.cta,.lede a[href^="/en/parents"]):hover{background-color:#ffd65f}
+/* tags: one size, one corner */
+:root[data-skin=polish] :is(.mean em,.lift em,.give em,.areas em,.tbl em){border-radius:6px;font-weight:650}
+:root[data-skin=polish] .pts{border-radius:6px}
+/* the texts: hairlines instead of navy lines */
+:root[data-skin=polish] :is(.areas h3,.give h3,.give>div>h3){border-bottom:1px solid var(--line2)!important}
+:root[data-skin=polish] .faq details[open]{border-color:var(--mid6)}
+:root[data-skin=polish] .next{background:var(--ink);border-radius:14px}
+/* no coloured edges on top of boxes: a box has the same line all the way round */
+:root[data-skin=polish] .how .either>div,:root[data-skin=polish].page .text .how .either>div{border-top:1px solid var(--line)}
+:root[data-skin=polish] .how .score2{border:1px solid var(--line)!important;box-shadow:var(--box)}
+:root[data-skin=polish].parents .text .how .s-new .either>div{border-color:transparent;background:var(--ink)}
+:root[data-skin=polish] .rank li:not([class]){background:#fff}
+:root[data-skin=polish] .q h3{border-top:1px solid var(--line)}
+:root[data-skin=polish] .how .steps li,:root[data-skin=polish] .facts{border:1px solid var(--line);background:#fff}
+:root[data-skin=polish] :is(.s-same,.s-elig){border-top:1px solid var(--line2)!important}
+:root[data-skin=polish] .scale{border-bottom:1.5px solid var(--line2)}
