@@ -70,6 +70,8 @@ Yerlerin en az üçte biri. Bizim hesapladığımız puan budur.
 Ulusal sınavla
 Yerlerin en az üçte biri. {Högskoleprovet} isteğe bağlıdır ve yılda iki kez yapılır.
 İkisi birden kullanılabilir ve biri diğerine asla zarar vermez. Zayıf bir sınav sonucu notlarla girme şansını azaltmaz, düşük notlar da sınavla girme şansını azaltmaz. Yeter ki istenen dersler geçilmiş olsun.
+Gereken puan neden her yıl değişir?
+Yerler, bölüm dolana kadar önce en yüksek puanlara verilir. Sonradan gördüğünüz sınır, giren son kişinin puanıdır. Ertesi yıl yüksek notlu daha çok kişi başvurursa sınır yükselir. Daha az kişi başvurursa düşer. Yani geçen yılın sınırı bir ipucudur, söz değildir.
 İki kişinin puanı aynıysa ne olur?
 O zaman yer genellikle kurayla belirlenir: {lottning}. Bu tamamen şanstır ve kimse etkileyemez. Bazı bölümler önce ulusal sınavın sonucuna bakar, örneğin Göteborg'da tıp. Bu da, en yüksek notlarla bile sınava girmek için bir neden daha.
 Yüksek puan her zaman yetmez
