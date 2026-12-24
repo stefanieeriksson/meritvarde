@@ -25,7 +25,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `css/base.css`, `css/look.css`, `css/pages.css` | fonts and the plain structure; the look and the calculator; what only the text pages have |
 | `css/kawaii.css` | the site in a kawaii style, at `/kawaii`: new values for the colours in `css/look.css`, other letters, hearts and bunny ears. Never sizes, spacing or words |
 | `css/raiders.css` | the same in the style of an old adventure film, at `/raiders`: map, leather, brass, a torch at the number. |
-| `css/polish.css` | today's look with one set of rules for colours, lines, boxes and corners, at `/polish`, to compare with |
+| `css/polish.css` | the look of the site since 25 Dec 2026, on top of `css/look.css`: one set of rules for colours, lines, boxes and corners. Without it the site looks as before, at `/v1` |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
 | `tools/programs.js`, `tools/figures.js`, `tools/tongues.js` | parts of the build: the programme pages, the figures in the texts (`{{all}}` ...), the guide for parents in more languages |
 | `js/track.js`, `tracking/` | the visitor statistics, without cookies: the script on the page, and the endpoint on Google Cloud that passes the events on. Which events there are and how it is set up: `tracking/README.md` |
@@ -53,7 +53,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 
 **Saved in the browser only** (localStorage): the grades, in `meritvarde.v1`. No cookies.
 
-**Open to search engines** since 24 Dec 2026 (`LAUNCHED` in `tools/build.js`), but never the preview, `/kawaii`, `/raiders`, `/polish`, `/truten` or `/subject`. Later: change `TRUTEN`
+**Open to search engines** since 24 Dec 2026 (`LAUNCHED` in `tools/build.js`), but never the preview, `/kawaii`, `/raiders`, `/polish`, `/v1`, `/truten` or `/subject`. Later: change `TRUTEN`
 in `js/app.js` to Truten's live address, write the text about the statistics (`tracking/README.md`), and update the admission figures once a year.
 
 **Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the pages are in `pages/sv` and `pages/en`, joined by their
