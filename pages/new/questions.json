@@ -1,0 +1,58 @@
+{
+ "_": "Which group each question under the calculator goes in, in design 24 to 26. A question is found by its first words; one that is not here is left out there.",
+ "sv": [
+  [
+   "Meritvärdet",
+   [
+    "Hur högt kan",
+    "Vad är skillnaden",
+    "Är meritpoäng",
+    "Vad behöver man",
+    "Gäller det här"
+   ]
+  ],
+  [
+   "Meritpoäng",
+   [
+    "Vilka kurser",
+    "Varför får jag",
+    "Kan jag ha olika"
+   ]
+  ],
+  [
+   "Dina betyg",
+   [
+    "Räknas ett F",
+    "Hur räknas extra",
+    "Sparar ni"
+   ]
+  ]
+ ],
+ "en": [
+  [
+   "The number",
+   [
+    "How high",
+    "Are merit points",
+    "What number",
+    "Is this the same"
+   ]
+  ],
+  [
+   "Merit points",
+   [
+    "Which courses",
+    "Why do I get",
+    "Can I have different"
+   ]
+  ],
+  [
+   "The grades",
+   [
+    "Does an F",
+    "My child has",
+    "Do you save"
+   ]
+  ]
+ ]
+}

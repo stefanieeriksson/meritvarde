@@ -12,7 +12,8 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 |---|---|
 | `index.html` | the frame around every page: header, the calculator's place, footer |
 | `pages/sv/`, `pages/en/` | the calculator page (`index.html`) and the text pages, with title and description for search engines |
-| `pages/new/` | what comes under the calculator in design 20 and 21 |
+| `pages/new/` | what comes under the calculator from design 20 (`sv.html`, `en.html`), how its questions are grouped (`questions.json`), and the text pages as 24 to 26 show them (`sv/`, `en/`) |
+| `css/pages24.css` | the questions, the links and the text pages in design 24 (tiles), 25 (lines) and 26 (boxes) |
 | `pages/sections.json` | the parts of the calculator page (`/meritpoang`, `/en/parents` ...): address, menu word and title |
 | `pages/programs-text.json`, `pages/programs.json` | the programme pages (`/juristprogrammet` ...): the words, and the figures, which `tools/build_programs.py` makes from Truten's data |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
@@ -41,7 +42,7 @@ header's yellow line) and coloured scores, the grades are one box, the choices a
 text and programme pages. 22 is 21 on white, 23 on a lighter grey, 24 is 22 with group headings that stand out a little more and the grade buttons of 25.
 25 is 22 with a dark blue line under the group names and separate, filled grade buttons. 26 is 25 with the group names on a light blue strip as well.
 **A change goes in the newest design only** (Stefanie, 24 Dec 2026): the older ones must stay as they were, so she can compare. Texts for some designs only
-go in a `<template data-for="20 21">` before the element they replace (`dress` in `js/app.js`).
+go in a `<template data-new>` before the element they replace (`dress` in `js/app.js`).
 
 **Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
 

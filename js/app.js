@@ -201,11 +201,11 @@
   }
 
   /* ---------- drawing and events ---------- */
-  // Texts that belong to some designs only: <template data-for="20 21"> holds the one to show there instead of the element after it.
+  // Texts that belong to some designs only: a <template data-new> holds them, each with data-for="24 25", to show there instead of the element after it.
   function dress() {
-    document.querySelectorAll('template[data-for]').forEach(t => {
-      const cur = t.nextElementSibling; if (!t.old) { t.old = cur; t.fresh = document.importNode(t.content, true).firstElementChild; }
-      const want = t.dataset.for.split(' ').includes(d) ? t.fresh : t.old; if (cur !== want) cur.replaceWith(want);
+    document.querySelectorAll('template[data-new]').forEach(t => {
+      const cur = t.nextElementSibling; if (!t.old) { t.old = cur; t.fresh = [...document.importNode(t.content, true).children]; }
+      const want = t.fresh.find(x => x.dataset.for.split(' ').includes(d)) || t.old; if (cur !== want) cur.replaceWith(want);
     });
   }
   document.addEventListener('page', dress);
