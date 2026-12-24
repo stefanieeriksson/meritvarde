@@ -23,6 +23,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |
 | `js/tongues.js` | the yellow button for parents in the visitor's language, when the browser has one of ours |
 | `css/base.css`, `css/look.css`, `css/pages.css` | fonts and the plain structure; the look and the calculator; what only the text pages have |
+| `css/kawaii.css` | the site in a kawaii style, at `/kawaii`: new values for the colours in `css/look.css`, other letters, hearts and bunny ears. Never sizes, spacing or words |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
 | `tools/programs.js`, `tools/figures.js`, `tools/tongues.js` | parts of the build: the programme pages, the figures in the texts (`{{all}}` ...), the guide for parents in more languages |
 | `js/track.js`, `tracking/` | the visitor statistics, without cookies: the script on the page, and the endpoint on Google Cloud that passes the events on. Which events there are and how it is set up: `tracking/README.md` |
@@ -34,14 +35,14 @@ Plain files, no framework. A small build puts texts and figures together into on
 **One design** since 24 Dec 2026 (it was number 29). The others, the circles and `/design` were removed that day; they are in Git, last in commit `6a9225f`.
 
 **The courses** are grouped as on a study plan: gymnasiegemensamma, programgemensamma, inriktning, and what the student has added. By subject only at `/subject`
-(not linked from anywhere).
+(not linked from anywhere). `/kawaii` is not linked either: the address stays while you click around.
 
 **The guide for parents:** check its dates and CSN figures every year. When its text changes, change the same line in every file in `pages/parents/`
 (`node tools/tongues.js` lists the English lines). The build stops if a line is missing, or a figure or Swedish word differs. No translation is read by a native speaker yet.
 
 **The grades page** (`/en/grades-needed`, `/vilka-betyg-kravs`): "almost A in everything" and "All E's were enough" are written by hand. Check them when the figures are updated.
 
-**Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
+**Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere). `/kawaii` is not linked either: the address stays while you click around.
 
 **Never put a text above the calculator** (Stefanie, 24 Dec 2026).
 

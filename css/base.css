@@ -24,7 +24,7 @@ header.site{display:flex;justify-content:space-between;align-items:center;gap:16
 #dots button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 header nav,.lede{display:none}
 main{max-width:1160px;margin:0 auto;padding:8px 20px 40px}
-.hint,.count,.saved{color:var(--mute);font-size:15.5px;max-width:62ch}
+.hint,.count,.saved{color:var(--mute);font-size:15.5px;max-width:39.866em}
 .saved{margin-top:20px}
 .saved button{padding:0;border:0;background:none;text-decoration:underline;font-weight:700;min-height:32px}
 .when legend{padding:0;font-weight:700;margin-bottom:6px}
@@ -43,9 +43,9 @@ main{max-width:1160px;margin:0 auto;padding:8px 20px 40px}
 .mean h3{margin-top:18px;font-size:16px}
 .mean h2,.lift h2,.truten h2{font-size:23px}
 .mean .hint{margin-top:6px}
-.truten p{margin:8px 0 14px;max-width:48ch}
+.truten p{margin:8px 0 14px;max-width:30.864em}
 .truten a{display:inline-block;padding:12px 20px;border-radius:var(--r);background:var(--acc);color:var(--acct);font-weight:700;text-decoration:none}
-.info{max-width:68ch;margin-top:72px}
+.info{max-width:43.724em;margin-top:72px}
 .info h2{font-size:25px;margin:36px 0 8px}
 .info p{margin:0 0 12px}
 .info details{border-top:1px solid var(--line);padding:10px 0}

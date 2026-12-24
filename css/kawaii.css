@@ -1,0 +1,41 @@
+/* css/kawaii.css: a kawaii style at /kawaii: pink, lavender and butter, round letters, hearts and a pair of bunny ears. Only the look: no sizes, spacing or words.
+   It gives the colours in css/look.css new values. size-adjust makes these letters as wide as the normal ones, so that lines break in the same places. */
+@font-face{font-family:Kawaii;src:url(../fonts/fredoka-latin-wght-normal.woff2) format('woff2');font-weight:300 700;font-display:swap;size-adjust:106%}
+@font-face{font-family:Kawaii;src:url(../fonts/fredoka-latin-ext-wght-normal.woff2) format('woff2');font-weight:300 700;font-display:swap;size-adjust:106%;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:KawaiiText;src:url(../fonts/nunito-latin-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap;size-adjust:98.5%}
+@font-face{font-family:KawaiiText;src:url(../fonts/nunito-latin-ext-wght-normal.woff2) format('woff2');font-weight:200 1000;font-display:swap;size-adjust:98.5%;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+:root[data-skin=kawaii]{--font:KawaiiText,sans-serif;--head:Kawaii,sans-serif;--bg:#fffafc;--ink:#5b2b4a;--mute:#865673;--mute2:#b07f9c;--mute3:#714460;--acc:#cf3a78;--blue:#b82b68;--blue2:#b82b68;--deep:#7a4bb0;--yel:#ffd97a;--on-yel:#5b2b4a;--focus:#8b5cf6;
+  --soft:#fff1f7;--mid:#ffe0ec;--mid2:#ffe0ec;--mid3:#ffd3e4;--mid4:#ffd9e8;--mid5:#ffcfe2;--mid6:#fbbcd6;--mid7:#e58ab2;--band:#ffe6f1;--key:#fbe8f3;--key2:#f7e0ee;--key3:#f3d5e6;--pale:#fff5fa;
+  --line:#f6cfe0;--rest:#f0dcf5;--line2:#eebfd5;--line3:#f3d2e2;--line4:#e9b9d2;--line5:#f3d2e2;--line6:#c98bab;--line7:#efa9c8;--line8:#fbc6dc;
+  --bar:#ffc4dc;--bar2:#ffe9f2;--bar3:#fff;--bar-ink:#7d4465;--bar-hi:#5b2b4a;--bar-line:#d982a9;
+  --butter:#fff3cd;--butter2:#ffe59b;--butter3:#ffdc85;--butter4:#ffeab5;--butter5:#fff9e6;--butter-line:#f6dda0;--butter-line2:#eccb85;--gold:#e0a83c;--on-butter:#66431a;--on-butter2:#5b2b4a;--on-butter3:#855a16;
+  --good:#0d5f49;--good2:#0f7257;--good-bg:#cff4e5;--good-line:#8fdcc0;--bad:#b3264a;--bad2:#a81f46;--bad3:#8f1a3c;--bad-bg:#ffdbe3}
+:root[data-skin=kawaii] body{background:var(--bg) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'><path transform='translate(38 44) rotate(-14) scale(1.7)' fill='%23ffdbe8' d='M0 4C-6 0-5-5-2.5-5C-1-5 0-4 0-3C0-4 1-5 2.5-5C5-5 6 0 0 4'/><path transform='translate(182 30) rotate(12) scale(1.5)' fill='%23fff0bf' stroke='%23fff0bf' stroke-width='2' stroke-linejoin='round' d='M0-5L1.5-1.6L5-1.4L2.3 1L3.1 4.6L0 2.6L-3.1 4.6L-2.3 1L-5-1.4L-1.5-1.6Z'/><circle cx='112' cy='92' r='4' fill='%23e9ddff'/><path transform='translate(214 132) rotate(16) scale(1.3)' fill='%23eadfff' d='M0 4C-6 0-5-5-2.5-5C-1-5 0-4 0-3C0-4 1-5 2.5-5C5-5 6 0 0 4'/><path transform='translate(60 168) rotate(-10) scale(1.3)' fill='%23ffe1ec' stroke='%23ffe1ec' stroke-width='2' stroke-linejoin='round' d='M0-5L1.5-1.6L5-1.4L2.3 1L3.1 4.6L0 2.6L-3.1 4.6L-2.3 1L-5-1.4L-1.5-1.6Z'/><circle cx='150' cy='190' r='4' fill='%23d5f3e6'/><path transform='translate(118 238) rotate(8) scale(1.4)' fill='%23fff0bf' d='M0 4C-6 0-5-5-2.5-5C-1-5 0-4 0-3C0-4 1-5 2.5-5C5-5 6 0 0 4'/><circle cx='236' cy='222' r='3.5' fill='%23ffdbe8'/></svg>") 0 0/260px}
+:root[data-skin=kawaii] main{position:relative}
+/* the header: pink, with a scalloped edge */
+:root[data-skin=kawaii] header.site{border-bottom-color:#ff9dc0}
+:root[data-skin=kawaii] header.site::after{content:'';position:absolute;left:0;right:0;top:calc(100% + 2px);height:9px;background:radial-gradient(circle at 9px 0,#ff9dc0 8.5px,transparent 9px) 0 0/18px 9px repeat-x;pointer-events:none}
+:root[data-skin=kawaii] :is(.mark,.my b){color:#b82b68}
+:root[data-skin=kawaii] .mark img{object-position:-99px 0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='22' fill='%23fff' stroke='%235b2b4a' stroke-width='3'/><path d='M13 45L22 23l9 16 9-16 7 22' fill='none' stroke='%23cf3a78' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/><path transform='translate(50 18) rotate(0) scale(1.7)' fill='%23ffb52e' d='M0 4C-6 0-5-5-2.5-5C-1-5 0-4 0-3C0-4 1-5 2.5-5C5-5 6 0 0 4'/></svg>") 0 0/100% 100%}
+:root[data-skin=kawaii] header nav a:hover{background:rgba(255,255,255,.55)}
+:root[data-skin=kawaii] header .lang{background:#fff}
+@media(max-width:800px){:root[data-skin=kawaii] header.site{position:relative}}
+/* cards like stickers */
+:root[data-skin=kawaii] :is(.panel,aside section,.either>div,.faq details,.tongues a,.next,.set,.facts){border-radius:20px}
+:root[data-skin=kawaii] :is(.top5 h2,.mean h2,.lift h2){border-radius:19px 19px 0 0;border-bottom-color:var(--mid6)}
+:root[data-skin=kawaii] :is(.panel,aside section){box-shadow:0 0 0 3px #fff,0 5px 0 3px var(--mid3)}
+:root[data-skin=kawaii] .next{box-shadow:inset 0 0 0 3px #a981d6}
+:root[data-skin=kawaii] :is(.cta,.lede a[href^="/en/parents"],.go a,.wipe button,.chip,.pts,.my,.tongues a){border-radius:99px!important}
+:root[data-skin=kawaii] :is(.cta,.lede a[href^="/en/parents"]){box-shadow:0 4px 0 var(--butter-line2)}
+:root[data-skin=kawaii] :is(.q button,.sug button,.year button,.words button){border-radius:18px}
+/* the grades: round keys, and a heart on the one that is chosen */
+:root[data-skin=kawaii] .g button{border-radius:16px!important}
+:root[data-skin=kawaii] .g [aria-pressed=true]{position:relative}
+:root[data-skin=kawaii] .g [aria-pressed=true]::after{content:'';position:absolute;top:-5px;right:-4px;width:17px;height:17px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path transform='translate(6 6.4) rotate(0) scale(1.05)' fill='%23ffd97a' d='M0 4C-6 0-5-5-2.5-5C-1-5 0-4 0-3C0-4 1-5 2.5-5C5-5 6 0 0 4'/></svg>") 0 0/100%;filter:drop-shadow(0 0 1px #5b2b4a);pointer-events:none}
+/* the number in the chart is a bunny. The chart stays blue, because the text under it says so */
+:root[data-skin=kawaii] .land .mine{fill:#7f9cf5}
+:root[data-skin=kawaii] .land i::after{border-radius:12px;box-shadow:0 0 0 1.5px var(--ink)}
+:root[data-skin=kawaii] .land i::before{content:'';position:absolute;top:-46px;left:0;width:58px;height:22px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 22'><g stroke='%235b2b4a' stroke-width='1.6'><path fill='%23ffd97a' d='M17 24C9 15 9 3 15 2C21 1 25 13 25 24'/><path fill='%23ffd97a' d='M41 24C49 15 49 3 43 2C37 1 33 13 33 24'/></g><path fill='%23ff9dc0' d='M18.500 22C14 15 13.500 7 15.800 6.200C18.500 6 21 14 21.500 22M39.500 22C44 15 44.500 7 42.200 6.200C39.500 6 37 14 36.500 22'/></svg>") 0 0/100% 100% no-repeat;transform:translateX(calc(var(--x)*-1))}
+@media(prefers-reduced-motion:no-preference){:root[data-skin=kawaii] .land i::before{transform-origin:bottom;animation:ears 5s 1.500s infinite}:root[data-skin=kawaii] .cta:hover{animation:bob .5s}}
+@keyframes ears{0%,92%,100%{rotate:0deg}94%{rotate:-5deg}96%{rotate:5deg}98%{rotate:-3deg}}
+@keyframes bob{40%{translate:0 -4px}70%{translate:0 1px}}

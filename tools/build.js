@@ -80,9 +80,10 @@ for (const p of pages) for (const [, a] of (p.top + p.text).matchAll(/href="(\/[
 fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['icon.svg', 'icon-180.png', 'css', 'js', 'data', 'fonts']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
-// /truten and /subject are the calculator with something extra (js/app.js)
-const extra = ['/truten', '/subject'];
-fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => a + ' /index.html 200')).join('\n') + '\n');
+// /truten and /subject are the calculator with something extra (js/app.js), and /kawaii is the whole site in another style (css/kawaii.css)
+const extra = ['/truten', '/subject', '/kawaii'];
+fs.writeFileSync(path.join(dist, 'kawaii.html'), html(by['/']).replace('<html ', '<html data-skin="kawaii" ').replace('</head>', '<link rel="stylesheet" href="/css/kawaii.css">\n</head>'));
+fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${a === '/kawaii' ? 'kawaii' : 'index'}.html 200`)).join('\n') + '\n');
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);
 if (open) fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + texts.map(p => `<url><loc>${SITE}${p.address}</loc></url>`).join('\n') + '\n</urlset>\n');
