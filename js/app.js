@@ -131,11 +131,11 @@
   const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM13.5 7.5l3 3"/></svg>';
   const isOpen = i => S.ed === i, edit = (r, i, label) => '<button type="button" class="edit" data-ed="' + i + '" aria-expanded="' + isOpen(i) + '" aria-label="' + L('Ändra ', 'Change ') + E(r.s) + ', ' + pt(r.p) + '">' + (label || (d >= 28 ? PEN : L('Ändra', 'Change'))) + '</button>';
   const fold = (key, title, inner) => '<details class="panel fold" data-fold="' + key + '"' + (S[key] ? ' open' : '') + '><summary>' + title + '</summary>' + inner + '</details>';
-  // 29: are all the points of the programme in the list? Missing, exactly right or too many. Shown by the number and where courses are added.
+  // 29: what is left to do: a pill for courses that are missing (or too many) and one for grades not set. When nothing is left, one green pill.
   const missing = () => prog().total - st().rows.reduce((x, r) => x + r.p, 0);
   function pill() {
-    if (d !== '29' || !ready()) return ''; const n = missing();
-    return '<span class="pts ' + (n > 0 ? 'less' : n ? 'over' : 'all') + '">' + (n > 0 ? int(n) + L(' poäng saknas', ' points missing') : n ? int(-n) + L(' poäng för mycket', ' points too many') : L('Alla ' + int(prog().total) + ' poäng är med', 'All ' + int(prog().total) + ' points are in')) + '</span>';
+    if (d !== '29' || !ready()) return ''; const n = missing(), g = st().rows.reduce((x, r) => x + (r.g ? 0 : r.p), 0), one = (c, t) => '<span class="pts ' + c + '">' + t + '</span>', pts = x => int(x) + L(' poäng', ' points');
+    return '<div class="todo">' + ((n > 0 ? one('less', L('Kurser saknas: ', 'Courses missing: ') + pts(n)) : n ? one('over', L('Kurser för mycket: ', 'Too many courses: ') + pts(-n)) : '') + (g ? one('less', L('Betyg saknas: ', 'Grades missing: ') + pts(g)) : '') || one('all', L('Alla kurser och betyg är med', 'All courses and grades are in'))) + '</div>';
   }
   function addBox() {
     const left = missing(), whole = d === '29' ? L('Programmet är på ', 'The programme is ') + int(prog().total) + L(' poäng. ', ' points. ') + (left < 0 ? L('Kurser utöver det räknas bara om de krävs eller ger meritpoäng, så ta bort de andra. ', 'Courses on top of that only count if they are required or give merit points, so remove the others. ') : '') : '';
