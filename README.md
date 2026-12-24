@@ -17,7 +17,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `pages/programs-text.json`, `pages/programs.json` | the programme pages (`/juristprogrammet` ...): the words, and the figures, which `tools/build_programs.py` makes from Truten's data |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket: `api.skolverket.se/syllabus/v1/programs/SA`). Gy11 is as for those who started in autumn 2023 or 2024. `"old"` hides a programme from the list but keeps it for grades that are already saved |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
-| `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
+| `data/admissions.json` | last autumn's admission figures (UHR) and what every programme requires (Skolverket), made by `tools/build_admissions.py` from Truten's data. `tools/requirements.py` turns the schools' texts into codes (`En6 Ma3 Sh1`); a text it can't read for certain has to be read by hand there |
 | `js/rules.js` | the rules for the calculation. The original; Truten (repo `syv`, `js/merit.js`) has the same rules |
 | `js/app.js` | the calculator: what is saved, what is drawn, what happens on a click |
 | `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |

@@ -38,6 +38,55 @@
     const avg = pts ? round2(sum / pts) : 0, merit = Math.min(2.5, en + m + la);
     return { pts, sum, avg, en, m, la, merit, total: round2(avg + merit) };
   }
-  root.RULES = { V, G: Object.keys(V), LEVELS, LANGS, same, split, calc, round2 };
+  /* ---------- entry requirements ----------
+     has: how far a student has come in each subject, in Gy11's steps (.5 = the first half, 1a1). A course without a grade counts as passed, an F doesn't.
+     Sources: UHRFS 2024:5 and antagning.se's tables of what Gy25's levels correspond to. c: the programme's maths is the c track (NA, TE), which only Gy25 needs told. */
+  const SUB = [['Ma', /^Matematik (\d)/], ['En', /^Engelska (\d)/], ['Sv', /^Svenska.* (\d)$/], ['Bi', /^Biologi (\d)$/], ['Ke', /^Kemi (\d)$/], ['Fy', /^Fysik (\d)/], ['Nk', /^Naturkunskap (\d)/], ['Sh', /^Samhällskunskap (\d)/], ['Hi', /^Historia (\d)/], ['Id', /^Idrott och hälsa (\d)$/], ['La', /^Moderna språk (\d)$/]];
+  const HALF = { Fy: ['1b1', '1b2'], Nk: ['1a1', '1a2'], Sh: ['1a1', '1a2'], Hi: ['1a1', '1a2'] };
+  const P25 = { Biologi: 'Bi', Kemi: 'Ke', Naturkunskap: 'Nk', Samhällskunskap: 'Sh', Historia: 'Hi', 'Idrott och hälsa': 'Id' };
+  function has(rows, y, c) {
+    const h = { Ma: 0, En: 0, Sv: 0, Bi: 0, Ke: 0, Fy: 0, Nk: 0, Sh: 0, Hi: 0, Id: 0, La: 0, c: false, sv: '' }, up = (k, n) => { h[k] = Math.max(h[k], n); }, on = split(rows, y).filter(r => r.g !== 'F');
+    if (y === '11') {
+      for (const r of on) for (const [k, rx] of SUB) {
+        const m = rx.exec(r.s); if (!m) continue; const n = +m[1], half = HALF[k] && HALF[k].findIndex(x => r.s.includes(' ' + x));
+        if (half === 0) { up(k, .5); if (on.some(o => o.s === r.s.replace(HALF[k][0], HALF[k][1]))) up(k, 1); } else if (half !== 1) up(k, n);
+        if (r.s === 'Matematik 3c') h.c = true; if (k === 'Sv' && n === 3) h.sv = r.g;
+      }
+    } else {
+      const p = n => on.filter(r => r.s === n).reduce((a, r) => a + r.p, 0), f = p(MF), fy = p('Fysik'), sv = rows.find(r => /^Svenska/.test(r.s));
+      up('Ma', Math.min(2, Math.floor(p('Matematik') / 100))); if (f >= 100) { up('Ma', f >= 200 ? 4 : 3); h.c = !!c; } if (p(MD) >= 100) up('Ma', 5);
+      up('En', p('Engelska') >= 100 ? 4 + Math.floor(p('Engelska') / 100) : 0); if (sv) { up('Sv', Math.floor(p(sv.s) / 100)); h.sv = sv.g; }
+      up('Fy', fy >= 250 ? 2 : fy >= 150 ? 1 : fy >= 100 ? .5 : 0); for (const k in P25) up(P25[k], p(k) >= 100 ? Math.floor(p(k) / 100) : HALF[P25[k]] && p(k) >= 50 ? .5 : 0);
+      up('La', p(LD) >= 100 ? 5 : p(LF) >= 200 ? 4 : p(LF) >= 100 ? 3 : 0);
+    }
+    if (h.Ma >= 4) h.c = true; return h;
+  }
+  const FULL = { Ma: 'Matematik', En: 'Engelska', Sv: 'Svenska', Bi: 'Biologi', Ke: 'Kemi', Fy: 'Fysik', Nk: 'Naturkunskap', Sh: 'Samhällskunskap', Hi: 'Historia', Id: 'Idrott och hälsa' };
+  function step(k, n, y, from) { // what the course that takes you to level n is called
+    if (y === '11') return FULL[k] + ' ' + (k === 'Fy' && n === 1 ? (from ? '1b2' : '1a') : HALF[k] && n <= 1 ? (n < 1 ? '1a1' : from ? '1a2' : '1b') : k === 'Ma' && n === 3.1 ? '3c' : n);
+    if (k === 'Ma' && n > 2) return n === 5 ? MD + ' nivå 1' : MF + ' nivå ' + (n === 4 ? 2 : n === 3.1 ? '1c' : 1);
+    return FULL[k] + ' nivå ' + (k === 'En' ? n - 4 : HALF[k] && n <= 1 ? (n < 1 ? '1a1' : from ? '1a2' : '1b') : n);
+  }
+  function lack(code, h, y) { // the courses between the student and one requirement
+    const m = /^([A-Z][a-z])(\.5|\d)(c?)([CD]?)$/.exec(code), k = m[1], n = +m[2], out = []; let at = h[k];
+    if (k === 'Ma' && m[3] && n === 3 && at === 3 && !h.c) return [step('Ma', 3.1, y)];
+    while (at < n) { const next = at < 1 && n >= 1 && HALF[k] ? 1 : at < 1 && HALF[k] ? n : k === 'En' && at < 5 ? 5 : at + 1; out.push(step(k, k === 'Ma' && next === 3 && m[3] ? 3.1 : next, y, at === .5)); at = next; }
+    if (!out.length && m[4] && h.sv && V[h.sv] < V[m[4]]) out.push(m[4] + ' i Svenska' + (y === '11' ? ' 3' : ''));
+    return out;
+  }
+  // What a programme's codes (tools/requirements.py) mean for a student. miss: the courses that are missing. known: false when we can't tell. more: it also wants something
+  // that is not a course. ma, sp: for calc, since a course that is required gives no merit points.
+  function meets(codes, h, y) {
+    if (codes === '?') return { known: false, miss: [], more: false, ma: 0, sp: 0 };
+    const all = codes.split(' ').filter(x => x && x !== '*'), miss = [], short = (a, b) => a.length <= b.length ? a : b; let known = true, ma = 0, sp = 0;
+    for (const x of ['Ma1', 'En6', 'Sv3'].concat(all)) { // the first three are in every gymnasieexamen that opens for higher education
+      if (/^(Sp|Fr|Ty|La)3$/.test(x)) { sp = 1; if (h.La < 3) miss.push(...['', '', ''].map(() => 'Moderna språk')); else if (x !== 'La3') known = false; continue; } // which language it is we don't ask
+      if (/^Ma[234]/.test(x)) ma = Math.max(ma, +x[2] - 1);
+      const ways = x.split('|').map(w => [].concat(...w.split('+').map(c => lack(c, h, y)))); if (/(^|\|)Nk[12]/.test(x)) ways.push([].concat(...['Bi1', 'Fy1', 'Ke1'].map(c => lack(c, h, y)))); // together they replace naturkunskap
+      ways.reduce(short).forEach(c => { if (!miss.includes(c)) miss.push(c); });
+    }
+    return { known, miss, more: codes.includes('*'), ma, sp };
+  }
+  root.RULES = { V, G: Object.keys(V), LEVELS, LANGS, same, split, calc, round2, has, meets };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.RULES;
 })(typeof window !== 'undefined' ? window : globalThis);

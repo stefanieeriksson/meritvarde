@@ -320,6 +320,9 @@ footer.site{max-width:1240px}
 :root :is(.mean em,.lift em,.give em){font-variant-numeric:normal}
 :root .q .chip{text-wrap:balance}
 :root .mean small{display:block;margin-top:2px;line-height:1.35}
+.mean .have{margin-top:6px;font-size:17px;line-height:1.4}
+.mean .hint{margin-top:8px}
+:root .mean .lack{color:var(--on-butter3);font-weight:650}
 @media(max-width:620px){
   :root .fill span{width:100%;margin:0}
   :root .fill .chip{flex:1}

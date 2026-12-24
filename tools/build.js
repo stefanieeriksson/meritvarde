@@ -46,8 +46,8 @@ const by = Object.fromEntries(pages.map(p => [p.address, p])), isHome = p => p.s
 /* ---------- parts of a page ---------- */
 const FAMILY = [['en', GUIDE, 'English', 'ltr'], ...tongues.map(x => [x.code, GUIDE + '/' + x.code, x.name, x.dir])];
 const languages = p => `\n<nav class="tongues"><span>${p.tongue ? p.tongue.read : 'Read this in'}</span>${FAMILY.filter(x => x[1] !== p.address).map(([c, a, n, d]) => `<a href="${a}" lang="${c}" hreflang="${c}" dir="${d}">${n}</a>`).join('')}</nav>`;
-function programmes(lang) { // what it takes to get in, right after the calculator. data-took is for js/app.js, which says how far your number reaches
-  const card = a => { const w = programs.WORDS.find(x => x.address === a) || fail('no page for ' + a), x = by[lang === 'sv' ? a : w.en.address]; return `<li><a href="${x.address}" data-took="${x.each}"><b>${cap(x.short)}</b><small>${x.took}</small></a></li>`; };
+function programmes(lang) { // what it takes to get in, right after the calculator. data-took and data-ma are for js/app.js, which says how far your number reaches
+  const card = a => { const w = programs.WORDS.find(x => x.address === a) || fail('no page for ' + a), x = by[lang === 'sv' ? a : w.en.address]; return `<li><a href="${x.address}" data-took="${x.each}" data-ma="${x.ma}"><b>${cap(x.short)}</b><small>${x.took}</small></a></li>`; };
   return `<section class="links"><h2>${T[lang].into}</h2><p>${T[lang].took} <span class="yours"></span></p><div class="areas">` + AREAS.map(([sv, en, xs]) => `<div><h3>${lang === 'sv' ? sv : en}</h3><ul>${xs.map(card).join('')}</ul></div>`).join('') + '</div></section>';
 }
 const cards = lang => `<section class="links"><h2>${T[lang].more}</h2><ul class="cards">${texts.filter(x => x.lang === lang && x.say).map(x => `<li><a href="${x.address}"><b>${/<h1>(.*?)<\/h1>/.exec(x.top)[1]}</b><small>${x.say}</small></a></li>`).join('')}</ul></section>`;

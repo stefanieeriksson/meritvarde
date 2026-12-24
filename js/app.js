@@ -2,7 +2,7 @@
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}.
 (function () {
   'use strict';
-  const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
+  const { V, G, LEVELS, LANGS, same, split, calc, has, meets } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', app = document.getElementById('app');
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
@@ -40,19 +40,24 @@
     return t ? '<p class="hint">' + t + '</p>' : '';
   }
   const parts = c => '<dl class="parts"><div><dt>' + L('Jämförelsetal', 'Grade average') + '</dt><dd>' + num(c.avg) + '</dd></div><div><dt>' + L('Meritpoäng', 'Merit points') + '</dt><dd>+' + num(c.merit, 1) + '</dd></div></dl>';
-  // What the number would have meant last autumn. P rows: [name, school, town, lowest merit rating; 0 = every eligible applicant].
-  const reach = mv => D.adm.p.filter(x => x[3] <= mv).length;
-  function picks(c, nu, no) { // programmes just under and just over the number, from different schools and of different kinds
-    const mixed = () => { const seen = new Set(); return x => { const k = x[0].toLowerCase().split(/[ ,-]/)[0]; if (seen.has(k) || seen.has(x[1])) return false; seen.add(k); seen.add(x[1]); return true; }; }, P = D.adm.p, mv = c.total;
-    return { under: P.filter(x => x[3] && x[3] <= mv).sort((a, b) => b[3] - a[3]).filter(mixed()).slice(0, nu), over: P.filter(x => x[3] > mv).sort((a, b) => a[3] - b[3]).filter(mixed()).slice(0, no) };
+  // What the grades would have meant last autumn. P rows: [name, school, town, lowest merit rating (0 = every eligible applicant), which of D.adm.need it asks for].
+  // Every programme gets its own number, since the courses it requires give no merit points there. When we don't know what it requires, it gets the big number.
+  function chances(c) {
+    const T = st(), h = has(T.rows, S.y, /^(NA|TE)$/.test(T.prog)), own = {}, needs = D.adm.need.map(x => { const m = meets(x, h, S.y), k = m.ma + '' + m.sp; m.mv = m.known || m.sp ? own[k] = own[k] || calc(T.rows, S.y, m.ma, m.sp).total : c.total; return m; });
+    return D.adm.p.map(x => ({ x, m: needs[x[4]], gap: x[3] - needs[x[4]].mv }));
   }
+  const mixed = by => { const seen = new Set(); return o => { const k = by(o); if (k.some(v => seen.has(v))) return false; k.forEach(v => seen.add(v)); return true; }; }; // examples of different kinds, from different schools
+  const kind = o => [o.x[0].toLowerCase().split(/[ ,-]/)[0], o.x[1]];
   const place = x => E(x[1]) + (x[2] && x[2] !== 'Distans' ? (x[1].includes(x[2]) ? '' : ', ' + E(x[2])) : x[2] ? L(', distans', ', distance') : '');
-  const ofAll = c => int(reach(c.total)) + L(' av ', ' of ') + int(D.adm.p.length), iffy = () => L('Om du är behörig, i urvalet på betyg.', 'If you have passed the courses they require, and by grades. Programme names are in Swedish, as on antagning.se.');
   function mean(c) {
-    if (!c.pts) return ''; const { under, over } = picks(c, 3, 1);
-    const li = (x, up) => '<li' + (up ? ' class="over"' : '') + '><span><b>' + soft(x[0]) + '</b><small>' + place(x) + '</small></span><em>' + (up ? num(x[3] - c.total) + L(' till', ' more') : num(x[3])) + '</em></li>';
-    return '<section class="mean"><h2>' + L('Vad siffran räcker till', 'What the number is enough for') + '</h2><p class="got"><b>' + ofAll(c) + '</b> ' + L('program hade släppt in dig förra hösten.', 'programmes would have let you in last autumn.') + '</p><p class="hint">' + iffy() + '</p>' +
-      (under.length ? '<h3>' + L('Några du hade klarat', 'Some you would have made') + '</h3><ul>' + under.map(x => li(x)).join('') + '</ul>' : '') + (over.length ? '<h3>' + L('Precis utom räckhåll', 'Just out of reach') + '</h3><ul>' + li(over[0], true) + '</ul>' : '') + '</section>';
+    if (!c.pts) return ''; const all = chances(c), made = all.filter(o => o.gap <= 0), can = made.filter(o => o.m.known && !o.m.miss.length), blank = made.filter(o => !o.m.known).length;
+    const hard = xs => xs.filter(o => o.x[3] && !o.m.more).sort((a, b) => b.x[3] - a.x[3]), under = hard(can).filter(mixed(kind)).slice(0, 3), one = hard(made.filter(o => o.m.known && o.m.miss.length === 1)).filter(mixed(kind)).slice(0, 3);
+    const over = all.filter(o => o.gap > 0 && o.m.known && !o.m.miss.length && !o.m.more).sort((a, b) => a.gap - b.gap).slice(0, 1);
+    const lacks = o => { const n = o.m.miss[0]; return '<small class="lack">' + (/^[CD] i /.test(n) ? L('Kräver minst ' + n, 'Requires at least ' + n.replace(' i ', ' in ')) : L('Saknar ', 'Missing ') + both(n)) + '</small>'; };
+    const li = (o, how) => '<li' + (how ? ' class="' + how + '"' : '') + '><span><b>' + soft(o.x[0]) + '</b><small>' + place(o.x) + '</small>' + (how === 'one' ? lacks(o) : '') + '</span><em>' + (how === 'over' ? num(o.gap) + L(' till', ' more') : num(o.x[3])) + '</em></li>', list = (n, xs, how) => xs.length ? '<h3>' + n + '</h3><ul>' + xs.map(o => li(o, how)).join('') + '</ul>' : '';
+    return '<section class="mean"><h2>' + L('Vad siffran räcker till', 'What the number is enough for') + '</h2><p class="got"><b>' + int(made.length) + L(' av ', ' of ') + int(all.length) + '</b> ' + L('program hade släppt in dig på betygen förra hösten.', 'programmes would have let you in on your grades last autumn.') + '</p>' +
+      '<p class="have">' + L('Du har kurserna till <b>' + int(can.length) + '</b> av dem.', 'You have the courses for <b>' + int(can.length) + '</b> of them.') + '</p><p class="hint">' + (blank ? L('För ' + blank + ' kan vi inte säga säkert. ', 'For ' + blank + ' we can\'t tell for certain. ') : '') + L('Kolla mot antagning.se innan du söker, för kraven kan ändras.', 'Check with antagning.se before you apply, since requirements can change. Programme names are in Swedish, as they are there.') + '</p>' +
+      list(L('Några du hade klarat', 'Some you would have made'), under) + list(L('En kurs ifrån', 'One course away'), one, 'one') + list(L('Precis utom räckhåll', 'Just out of reach'), over, 'over') + '</section>';
   }
   // What has to be read before a level: nobody can take Matematik 5 without Matematik 4. A number is points: fortsättning nivå 2 is 200 points of fortsättning.
   const FIRST = { 11: { 'Matematik 3': 'Matematik 2', 'Matematik 4': 'Matematik 3', 'Matematik 5': 'Matematik 4', 'Matematik – specialisering': 'Matematik 4', 'Moderna språk 4': 'Moderna språk 3', 'Moderna språk 5': 'Moderna språk 4' }, 25: { 'Matematik – specialisering B': ['Matematik – fortsättning', 100], 'Matematik – specialisering C': ['Matematik – fortsättning', 100], 'Matematik – fördjupning': ['Matematik – fortsättning', 200], 'Moderna språk – fördjupning': ['Moderna språk – fortsättning', 200] } };
@@ -188,12 +193,12 @@
     if (!BYSUBJECT) return '<div class="groups">' + PLAN().map((n, k) => { const xs = T.rows.map((r, i) => [r, i]).filter(x => planOf(x[0]) === k); return xs.length ? box(n, xs) : ''; }).join('') + '</div>';
     return '<div class="groups">' + AREAS.map(([n, re, e]) => { const xs = T.rows.map((r, i) => [r, i]).filter(x => !used.has(x[1]) && re.test(x[0].s)); xs.forEach(x => used.add(x[1])); return xs.length ? box(L(n, e), xs) : ''; }).join('') + '</div>';
   }
-  // What your number would have reached in every programme in the list under the calculator. data-took has last autumn's limits, 0 where everyone got in.
+  // What your number would have reached in every programme in the list under the calculator. data-took has last autumn's limits, 0 where everyone got in; data-ma the maths it requires, which gives no merit points there.
   function mine() {
     if (!D) return;
-    const c = ready() ? now() : null, mv = c && c.pts ? c.total : 0, say = document.querySelector('.yours'); if (say) say.textContent = mv ? L('Med ' + num(mv) + ' ser det ut så här, om du är behörig.', 'With ' + num(mv) + ' it looks like this, if you have passed the courses they require.') : '';
+    const c = ready() ? now() : null, mv = c && c.pts ? c.total : 0, say = document.querySelector('.yours'); if (say) say.textContent = mv ? L('Med dina betyg ser det ut så här, om du är behörig.', 'With your grades it looks like this, if you have passed the courses they require.') : '';
     document.querySelectorAll('[data-took]').forEach(a => {
-      const t = a.dataset.took.split(',').map(Number), n = t.filter(x => x <= mv).length, gap = Math.min(...t) - mv; let e = a.querySelector('em'); if (!mv) { if (e) e.remove(); return; }
+      const own = mv ? calc(st().rows, S.y, +a.dataset.ma, 0).total : 0, t = a.dataset.took.split(',').map(Number), n = t.filter(x => x <= own).length, gap = Math.min(...t) - own; let e = a.querySelector('em'); if (!mv) { if (e) e.remove(); return; }
       if (!e) { e = document.createElement('em'); a.append(e); }
       e.className = n === t.length ? 'all' : n ? 'some' : gap <= 1 ? 'near' : 'far';
       e.textContent = !n ? num(gap) + L(' till', ' to go') : t.length === 1 ? L('du når den', 'you reach it') : n === t.length ? L('du når alla ', 'you reach all ') + n : L('du når ', 'you reach ') + n + L(' av ', ' of ') + t.length;
