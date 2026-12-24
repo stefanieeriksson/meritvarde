@@ -9,7 +9,7 @@
   let cur = stay ? '/' : path(), turn = 0, moved = false; // moved: the visitor has scrolled, so don't pull the page back when the calculator has loaded
   const load = p => docs[p] || (docs[p] = fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.text(); }).then(t => new DOMParser().parseFromString(t, 'text/html')).catch(e => { delete docs[p]; throw e; }));
   function put(doc) {
-    const was = root.lang; ['#intro', '#below'].forEach(q => { $(q).innerHTML = $(q, doc).innerHTML; }); $('#app').hidden = $('#app', doc).hidden;
+    const was = root.lang; ['#intro', '#below', 'footer.site'].forEach(q => { $(q).innerHTML = $(q, doc).innerHTML; }); $('#app').hidden = $('#app', doc).hidden;
     $('header nav').replaceWith(document.importNode($('header nav', doc), true)); $('header .mark').setAttribute('href', $('header .mark', doc).getAttribute('href'));
     root.lang = doc.documentElement.lang; root.dir = doc.documentElement.dir; root.dataset.page = doc.documentElement.dataset.page; root.className = doc.documentElement.className; foot(); document.dispatchEvent(new Event('page'));
     if (was !== root.lang) document.dispatchEvent(new Event('language'));
@@ -34,7 +34,7 @@
     if (!same) { if (push) mark(p); put(doc); }
     set(p, doc); if (!same && y != null) window.scrollTo({ top: y, behavior: 'instant' }); else if (!same && !keep) show(p);
   }
-  function foot() { if (path() === '/truten') $('footer.site').innerHTML = '<p>' + (root.lang === 'en' ? 'A calculator from Truten.' : 'En räknare från Truten.') + '</p>'; }
+  function foot() { if (path() === '/truten') $('footer.site').insertAdjacentHTML('beforeend', '<p>' + (root.lang === 'en' ? 'A calculator from Truten.' : 'En räknare från Truten.') + '</p>'); }
   function jump(id) { // a link to a part of the same text (#ranking): scroll there, and back returns to the link. a: such a step
     const el = document.getElementById(id); if (!el) return;
     history.replaceState({ ...history.state, p: cur, y: Math.round(scrollY), a: 1 }, ''); el.scrollIntoView({ block: 'start', behavior: 'instant' });

@@ -223,9 +223,11 @@
 @media(max-width:620px){
   .how .ex>li{grid-template-columns:minmax(0,1fr)}
 }
-/* the bottom of every page, as low as it can be: a flat banner, the sources small and over the whole width, no empty space after */
-:root main{padding-bottom:18px}
-:root footer.site:empty{display:none}
+/* the bottom of every page, as low as it can be: a flat banner, the sources and the company small and over the whole width, no empty space after */
+:root main{padding-bottom:0}
+:root footer.site{padding-top:8px;padding-bottom:18px;font-size:14px;line-height:1.45}
+:root footer.site p{margin:0}
+@media(max-width:620px){:root footer.site{padding-left:14px;padding-right:14px}}
 .page:root main .prog21 .next{align-items:center;gap:10px 24px;margin:0 0 16px;padding:14px 22px}
 .page .next>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .page .next h2{margin:0;font-size:21px}

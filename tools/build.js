@@ -11,6 +11,7 @@ const open = LAUNCHED && LIVE; // previews are never for search engines
 const { facts, cap } = require('./figures.js'), programs = require('./programs.js'), tongues = require('./tongues.js')();
 const fail = m => { console.error('build: ' + m); process.exit(1); }, attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
+const COMPANY = ['Build Measure Learn Sweden AB', '559265-4890', 'Fabriksgatan 38-42, 412 51 Göteborg']; // shown at the bottom of every page
 const HOME = { sv: '/', en: '/en' }, GUIDE = '/en/parents'; // the calculator page, and the guide for parents
 const T = { // the few words the build puts in itself
   sv: { menu: 'Sidor', more: 'Läs mer', into: 'Vad krävs för att komma in?', took: 'Meritvärdet på det lättaste och det svåraste stället hösten 2026.', enough: 'Räcker dina betyg?', put: 'Sätt dem i räknaren, så får du ditt meritvärde.', calc: 'Räkna ut ditt meritvärde', loading: 'Laddar räknaren...', noscript: 'Räknaren behöver JavaScript. <a href="/rakna-ut-sjalv">Så räknar du själv</a>.' },
@@ -64,13 +65,16 @@ const HERE = LIVE ? SITE : process.env.DEPLOY_PRIME_URL || SITE;
 const share = p => [['title', p.title], ['description', p.description], ['url', HERE + p.address], ['image', `${HERE}/share/${p.lang === 'sv' ? 'sv' : 'en'}.png`], ['image:width', '1200'], ['image:height', '630'], ['type', 'website'], ['site_name', 'Meritvärde.nu']]
   .map(([k, v]) => `<meta property="og:${k}" content="${attr(v)}">`).join('\n') + '\n<meta name="twitter:card" content="summary_large_image">';
 
+// The bottom of every page: who is behind the site. In English on the guide for parents in more languages
+const maker = p => p.lang === 'sv' ? `<p>Meritvärde.nu görs av ${COMPANY[0]}, org.nr ${COMPANY[1]}, ${COMPANY[2]}.</p>` : `<p${p.tongue ? ' lang="en" dir="ltr"' : ''}>Meritvärde.nu is made by ${COMPANY[0]}, org. no. ${COMPANY[1]}, ${COMPANY[2]}.</p>`;
+
 function html(p) {
   const t = T[p.lang], home = HOME[p.lang], sib = by[p.other] || fail(p.address + ' points to ' + p.other), own = isHome(p), menuLang = p.tongue ? 'en' : p.lang;
   const menu = [{ address: home, menu: by[home].short }, ...SECTIONS.filter(x => x.lang === menuLang && x.menu)];
   const next = `<div class="next"><div><h2>${t.enough}</h2><p>${t.put}</p></div><a class="cta" href="${home}">${t.calc}</a></div>`;
   const values = {
     lang: p.lang, page: own ? home : p.address, dir: p.tongue && p.tongue.dir === 'rtl' ? ' dir="rtl"' : '', look: own ? '' : ` class="page${p.look ? ' ' + p.look : ''}"`,
-    title: attr(p.title) + NAME, description: attr(p.description), share: share(p), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS, track: JSON.stringify(TRACK),
+    title: attr(p.title) + NAME, description: attr(p.description), share: share(p), by: maker(p), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS, track: JSON.stringify(TRACK),
     nav: `<nav aria-label="${t.menu}"${p.tongue ? ' lang="en"' : ''}>` + menu.map(x => `<a${x.phone ? ' class="ph"' : ''} href="${x.address}"${x.address === p.address ? ' aria-current="page"' : ''}>${x.menu}</a>`).join('') + '</nav>',
     switch: `<a class="lang" href="${p.other}" lang="${sib.lang}" hreflang="${sib.lang}">${sib.lang === 'en' ? 'English' : 'Svenska'}</a>`,
     intro: p.top + (p.tongue || p.address === GUIDE ? languages(p) : '') + (own ? '' : `\n<article class="prog21${p.kind ? '' : ' text'}">\n${p.text}\n${next}\n</article>`),
