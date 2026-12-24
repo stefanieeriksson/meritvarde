@@ -13,7 +13,7 @@
   let S = fresh(), D = null;
   try { const o = JSON.parse(get(KEY)); if (o && o[11] && o[25]) S = Object.assign(fresh(), o); } catch (e) { /* unreadable: start fresh */ }
   const TRY = /^\/design\/?$/.test(location.pathname); // the address where the designs can be compared
-  let d = (/^\/(\d+)\/?$/.exec(location.pathname) || [])[1] || TRY && (new URLSearchParams(location.search).get('d') || get(DKEY)) || '5'; if (!DESIGNS[d]) d = '5';
+  let d = (/^\/(\d+)\/?$/.exec(location.pathname) || [])[1] || TRY && (new URLSearchParams(location.search).get('d') || get(DKEY)) || '29'; if (!DESIGNS[d]) d = '29'; // 29 is what the site shows (Stefanie, 24 Dec 2026)
 
   const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Two languages: /en is English (js/pages.js sets lang on <html>). Course and programme names stay Swedish, with English beside them (data/en.json).

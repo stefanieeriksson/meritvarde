@@ -22,7 +22,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
 | `css/d4.css`, `css/d7.css`, `css/d22.css` (25 to 29 build on it), `css/d25.css`, `css/d26.css`, `css/d27.css`, `css/d28.css`, `css/d29.css` | what is special to each design |
-| `js/versions.js`, `css/parents.css`, `css/grades.css` | versions (0, 1) of two pages, the guide for parents and /en/grades-needed, with circles on that page only. Both pages look like design 29 everywhere. Before launch: keep one version of each, remove the circles. The words in version 1 of the grades page ("A in everything is not enough") are written by hand: check them when the figures are updated |
+| `js/versions.js`, `css/parents.css`, `css/grades.css` | versions of two pages, the guide for parents (0, 1, 2) and /en/grades-needed (0, 1), with circles on that page only. Both pages look like design 29 everywhere. Before launch: keep one version of each, remove the circles. The words in version 1 of the grades page ("Almost A in everything", "No minimum grades") are written by hand: check them when the figures are updated |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -32,7 +32,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `icon-v4.svg` | number 23, a comma as three bars: the same two places while design 4 is showing at `/design` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
-**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them; `/29` is design 29 on its own,
+**The designs**: visitors always get 29 (Stefanie, 24 Dec 2026). At `/design` (not linked from anywhere) circles in the header switch between them; `/29` is design 29 on its own,
 without circles.
 All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
 number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 to 21, 23 and 24 were dropped (Dec 2026) and nothing is renumbered.

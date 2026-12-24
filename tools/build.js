@@ -24,7 +24,7 @@ const facts = html => html // figures come from data/admissions.json, so they fo
   .replace(/{{(lo|hi|less|loat|hiat|free|of):(.*?)}}/g, (m, k, rx) => { const { x, lo, hi, free } = ends(rx); return { lo: () => lo[3].toFixed(2), hi: () => hi[3].toFixed(2), less: () => (lo[3] - 2.5).toFixed(2), loat: () => spot(lo), hiat: () => spot(hi), free: () => free, of: () => x.length }[k](); })
   .replace(/{{ends:(.*?)\|(.*?)\|(.*?)\|(.*?)}}/g, (m, rx, name, sv, to) => { // as range, with the place at both ends
     const { x, lo, hi, free } = ends(rx), at = n => ((Math.max(n, 10) - 10) / 12.5 * 100).toFixed(1);
-    return `<li><span class="n"><b><a href="${to}">${name}</a></b><small lang="sv">${sv}</small></span><span class="lo"><b>${free ? 'Everyone' : lo[3].toFixed(2)}</b><small>${free ? `eligible got in at ${free} of ${x.length}` : spot(lo)}</small></span><i${free ? ' class="all"' : ''} style="--f:${at(lo[3])}%;--p:${at(hi[3])}%"></i><span class="hi"><b>${hi[3].toFixed(2)}</b><small>${spot(hi)}</small></span></li>`;
+    return `<li><span class="n"><b><a href="${to}">${name}</a></b><small lang="sv">${sv}</small></span><span class="lo"><b>${free ? 'No minimum' : lo[3].toFixed(2)}</b><small>${free ? `at ${free} of ${x.length} programmes` : spot(lo)}</small></span><i${free ? ' class="all"' : ''} style="--f:${at(lo[3])}%;--p:${at(hi[3])}%"></i><span class="hi"><b>${hi[3].toFixed(2)}</b><small>${spot(hi)}</small></span></li>`;
   })
   .replace(/{{scores:(.*?)\|(.*?)\|(.*?)}}/g, (m, rx, name, sv) => {
     const x = P.filter(p => new RegExp(rx, 'i').test(p[0])).map(p => p[3]).sort((a, b) => a - b); if (!x.length) fail('no programme matches ' + rx);
