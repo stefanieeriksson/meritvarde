@@ -2,11 +2,11 @@
 # tracking/setup.sh: sets up the endpoint in Google Cloud: a dataset and a table in BigQuery, two secrets, an account that can only write to that table, and the
 # program on Cloud Run in Belgium. Run it in Cloud Shell. Running it again updates the program and keeps the data. See tracking/README.md.
 set -euo pipefail
-PROJECT=${PROJECT:-tallai-1}; REGION=europe-west1; NAME=meritvarde-tracking; TABLE=meritvarde.events; ACCOUNT="$NAME@$PROJECT.iam.gserviceaccount.com"
+PROJECT=${PROJECT:-tallai-1}; REGION=europe-west1; NAME=meritvarde-tracking; DATASET=meritvarde_tracking; TABLE=$DATASET.events; ACCOUNT="$NAME@$PROJECT.iam.gserviceaccount.com"
 cd "$(dirname "$0")"; gcloud config set project "$PROJECT" --quiet
 echo "1/5 Turning on the services"; gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com bigquery.googleapis.com
 echo "2/5 The table"
-bq show "$PROJECT:meritvarde" >/dev/null 2>&1 || bq --location=$REGION mk --dataset --description "Visitor statistics for meritvarde.nu" "$PROJECT:meritvarde"
+bq show "$PROJECT:$DATASET" >/dev/null 2>&1 || bq --location=$REGION mk --dataset --description "Visitor statistics for meritvarde.nu" "$PROJECT:$DATASET"
 bq show "$PROJECT:$TABLE" >/dev/null 2>&1 || bq mk --table --time_partitioning_field time --time_partitioning_type DAY --clustering_fields event,session "$PROJECT:$TABLE" schema.json
 echo "3/5 The account"
 gcloud iam service-accounts describe "$ACCOUNT" >/dev/null 2>&1 || { gcloud iam service-accounts create $NAME --display-name "Meritvarde tracking"; sleep 15; }
@@ -18,7 +18,7 @@ if ! gcloud secrets describe meritvarde-ga >/dev/null 2>&1; then
   printf %s "$GA" | gcloud secrets create meritvarde-ga --replication-policy=user-managed --locations=$REGION --data-file=-; unset GA
 fi
 for s in meritvarde-key meritvarde-ga; do gcloud secrets add-iam-policy-binding $s --member="serviceAccount:$ACCOUNT" --role=roles/secretmanager.secretAccessor --quiet >/dev/null; done
-GA_ID=${GA_ID:-}; [[ "$GA_ID" == G-* ]] || read -rp "The measurement ID from Google Analytics (G-...): " GA_ID
+GA_ID=${GA_ID:-G-8HH0M3X6QS} # Meritvärde in Google Analytics. Not a secret
 echo "5/5 The program (this takes a few minutes)"
 gcloud run deploy $NAME --source . --region $REGION --service-account "$ACCOUNT" --allow-unauthenticated --max-instances 1 --concurrency 200 --memory 256Mi --cpu 1 \
   --set-env-vars "TABLE=$PROJECT.$TABLE,GA_ID=$GA_ID,GA_ID_PREVIEW=${GA_ID_PREVIEW:-$GA_ID}" --set-secrets "TRACK_KEY=meritvarde-key:latest,GA_SECRET=meritvarde-ga:latest" --quiet

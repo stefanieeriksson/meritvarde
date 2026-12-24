@@ -1,7 +1,7 @@
 # The visitor statistics
 
 No cookies, and nothing is saved on the visitor's device. The page (`js/track.js`) sends notes to our own endpoint (`server.js`, on Google Cloud Run in
-europe-west1), which passes them on to BigQuery (`tallai-1.meritvarde.events`) and Google Analytics 4.
+europe-west1), which passes them on to BigQuery (`tallai-1.meritvarde_tracking.events`) and Google Analytics 4.
 
 **Never sent:** grades, meritvärde, or anything a visitor types. The IP address is used for the visitor code and is not saved or sent on.
 
@@ -38,11 +38,12 @@ Classmates with the same kind of computer can share a code: trust the visits, no
 
 ## Setting it up (Stefanie)
 
-1. In Google Analytics: make a property for Meritvärde with a web stream for `https://meritvarde.nu`. Turn off "Enhanced measurement". The measurement ID starts with `G-`.
+1. In Google Analytics: make a property for Meritvärde with a web stream for `https://meritvarde.nu`. Turn off "Enhanced measurement". The measurement ID is `G-8HH0M3X6QS`.
 2. In the same stream: Measurement Protocol API secrets, Create. Copy it. Don't paste it in a chat.
 3. Open Cloud Shell in `tallai-1` and run:
    `git clone -b preview https://github.com/stefanieeriksson/meritvarde && bash meritvarde/tracking/setup.sh`
-   It asks for the secret and the measurement ID, and ends with an address.
+   It asks for the secret and ends with an address. It also makes the service account, `meritvarde-tracking`, which has two permissions: BigQuery Data Editor on
+   the table `events`, and Secret Manager Secret Accessor on the two secrets. No key file is needed.
 4. The address goes in `TRACK` in `tools/build.js`. Until then nothing is sent.
 5. In Google Analytics, Custom definitions: add `programme`, `orientation`, `system`, `question`, `button`, `course`, `env`.
 
