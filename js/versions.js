@@ -1,19 +1,26 @@
-// js/versions.js: versions of a single page while we are choosing. Circles at the top right of that page, for that page only (css/parents.css, css/grades.css, css/fail.css).
-// The page gets data-pv on <html>. An element with class v0, v1 or v2 shows in that version only. The grades page always has the layout of version 1 (0 and 1 are dropped): data-pick says which scorecards, 2 or 3.
+// js/versions.js: versions of a single page while we are choosing. Circles at the top right of that page, for that page only.
+// On <html>: data-pick is the version picked, data-pv the layout (css/parents.css, css/grades.css, css/fail.css) and data-style the styling (css/styles.css).
+// An element with class v0, v1 or v2 shows in that layout only. All programme pages share one choice.
 (function () {
   'use strict';
-  const root = document.documentElement, V = { '/en/parents': ['0', '1', '2', '5', '6'], '/en/grades-needed': ['2', '3'], '/en/failed-course': ['0', '1', '2'] }, KEYS = { '/en/parents': 'meritvarde.p', '/en/grades-needed': 'meritvarde.p2', '/en/failed-course': 'meritvarde.p3' };
-  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const now = {}; for (const p in KEYS) now[p] = V[p].includes(get(KEYS[p])) ? get(KEYS[p]) : V[p][0];
+  const PAGES = { // versions, and for some of them the layout and the styling
+    '/en/parents': { key: 'meritvarde.p', v: ['0', '1', '2', '5', '6', '7', '8', '9'], as: { 7: ['6', 'strip'], 8: ['6', 'score'], 9: ['6', 'band'] } },
+    '/en/grades-needed': { key: 'meritvarde.p2', v: ['2', '3'], as: { 2: ['1'], 3: ['1'] } },
+    '/en/failed-course': { key: 'meritvarde.p3', v: ['0', '1', '2'], as: {} },
+    programme: { key: 'meritvarde.p4', v: ['0', '1', '2'], as: { 1: ['0', 'strip'], 2: ['0', 'band'] } }
+  };
+  const root = document.documentElement, page = () => PAGES[root.dataset.page] || (document.querySelector('main .prog21:not(.text)') ? PAGES.programme : null);
+  for (const p of Object.values(PAGES)) { try { p.now = localStorage.getItem(p.key); } catch (e) {} if (!p.v.includes(p.now)) p.now = p.v[0]; }
   function draw() {
-    const p = root.dataset.page, v = now[p]; if (!v) { delete root.dataset.pv; delete root.dataset.pick; return; }
-    root.dataset.pv = p === '/en/grades-needed' ? '1' : v; root.dataset.pick = v; let box = document.querySelector('.pv');
+    const p = page(); if (!p) { ['pv', 'pick', 'style'].forEach(k => { delete root.dataset[k]; }); return; }
+    const [layout, style] = p.as[p.now] || [p.now]; root.dataset.pick = p.now; root.dataset.pv = layout; if (style) root.dataset.style = style; else delete root.dataset.style;
+    let box = document.querySelector('.pv');
     if (!box) { box = document.createElement('div'); box.className = 'pv'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Version of this page'); document.querySelector('h1').before(box); }
-    box.innerHTML = V[p].map(k => '<button type="button" data-pv="' + k + '" aria-pressed="' + (k === v) + '">' + k + '</button>').join('');
+    box.innerHTML = p.v.map(k => '<button type="button" data-pv="' + k + '" aria-pressed="' + (k === p.now) + '">' + k + '</button>').join('');
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest('.pv button'), p = root.dataset.page; if (!b) return;
-    now[p] = b.dataset.pv; try { localStorage.setItem(KEYS[p], now[p]); } catch (err) {} draw(); document.querySelector('.pv [aria-pressed=true]').focus();
+    const b = e.target.closest('.pv button'), p = page(); if (!b || !p) return;
+    p.now = b.dataset.pv; try { localStorage.setItem(p.key, p.now); } catch (err) {} draw(); document.querySelector('.pv [aria-pressed=true]').focus();
   });
   document.addEventListener('page', draw); draw();
 })();
