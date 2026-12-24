@@ -4,12 +4,13 @@ import os
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAKE = '''() => {
+  const img = document.querySelector('.mark img'), logo = `<b class="logo" style='background:${getComputedStyle(img).backgroundImage} 0 0/100% 100%'></b>`; // the logo as in the header, without its square
   const h1 = document.querySelector('h1').textContent, bars = document.querySelector('.land .all').getAttribute('d'), box = document.querySelector('.land svg').getAttribute('viewBox'), W = +box.split(' ')[2], H = +box.split(' ')[3], x = W * .72;
-  document.body.innerHTML = `<div class="share"><div class="bar"><img src="/icon.svg" alt="">Meritvärde.nu</div><p>${h1}</p>
+  document.body.innerHTML = `<div class="share"><div class="bar">${logo}Meritvärde.nu</div><p>${h1}</p>
     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><clipPath id="c"><rect width="${x}" height="${H}"/></clipPath><path d="${bars}" fill="var(--rest)"/><path d="${bars}" fill="var(--acc)" clip-path="url(#c)"/></svg><i></i></div>`;
   const s = document.createElement('style');
   s.textContent = `body{margin:0;background:#fff}.share{position:relative;width:1200px;height:630px;overflow:hidden;background:#fff}
-    .bar{display:flex;align-items:center;gap:14px;height:112px;padding:0 64px;background:var(--bar);border-bottom:6px solid var(--yel);color:var(--yel);font:800 56px/1 var(--head);letter-spacing:-.025em}.bar img{width:80px;margin-left:-12px}
+    .bar{display:flex;align-items:center;gap:14px;height:112px;padding:0 64px;background:var(--bar);border-bottom:6px solid var(--yel);color:var(--yel);font:800 56px/1 var(--head);letter-spacing:-.025em}.logo{width:80px;height:80px;margin-left:-12px}
     .share p{margin:44px 64px 0;max-width:none;color:var(--ink);font:700 88px/1 var(--head);letter-spacing:-.035em}
     .share svg{position:absolute;left:0;bottom:0;width:1200px;height:310px}.share i{position:absolute;left:859px;bottom:0;width:10px;height:330px;border-radius:10px 10px 0 0;background:var(--yel)}`;
   document.head.append(s);
