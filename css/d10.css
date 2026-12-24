@@ -1,6 +1,0 @@
-/* css/d10.css: design 10, the list (5) with a dark top: the black header goes on behind the page's heading, and the first box overlaps its edge. */
-[data-d="10"] header.site{border-bottom-color:#121318}[data-d="10"] main{padding-top:0}
-[data-d="10"] .hero{padding:30px 0 74px;background:#121318;box-shadow:0 0 0 100vmax #121318;clip-path:inset(0 -100vmax)}[data-d="10"] .hero h1{color:#fff;font-size:clamp(34px,5.4vw,58px);font-weight:800}[data-d="10"] .hero .lede{color:#c9cddb;margin-bottom:0}[data-d="10"] .hero a{color:var(--yel)}
-[data-d="10"] .hero+*,[data-d="10"] #intro:has(.hero:last-child)+#app{margin-top:-46px}[data-d="10"] #app{position:relative}[data-d="10"] .hero+.read{margin-top:30px}
-[data-d="10"] .q h2,[data-d="10"] .cols>div>h2,[data-d="10"] .add5 h2,[data-d="10"] aside h2{font-weight:800;letter-spacing:-.025em}[data-d="10"] .q h2,[data-d="10"] .cols>div>h2{font-size:30px}[data-d="10"] .q h3{color:var(--ink)}[data-d="10"] .chosen button{border-color:#fff}
-@media(max-width:620px){[data-d="10"] .hero{padding:22px 0 62px}[data-d="10"] .hero+*,[data-d="10"] #intro:has(.hero:last-child)+#app{margin-top:-42px}}

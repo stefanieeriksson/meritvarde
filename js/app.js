@@ -1,13 +1,13 @@
 // js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css, d9.css, d10.css and d14.css, switched by data-d on <html>.
+// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css and d14.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 9: 'Listan med färre rutor', 10: 'Listan med mörk topp', 14: 'Listan med ljusblå rubriker', 15: 'Listan med blå rubriker', 16: 'Listan med gula rubriker' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 14: 'Listan med ljusblå rubriker', 15: 'Listan med blå rubriker', 16: 'Listan med gula rubriker', 17: 'Listan med svarta rubriker', 18: 'Listan med grå rubriker' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;
@@ -57,7 +57,7 @@
     const li = (x, up) => '<li' + (up ? ' class="over"' : '') + '><span><b>' + E(x[0]) + '</b><small>' + place(x) + '</small></span><em>' + (up ? num(x[3] - c.total) + L(' till', ' more') : num(x[3])) + '</em></li>';
     const got = reach(c.total), all = D.adm.p.length, intro = L('Med ', 'With ') + num(c.total) + L(' hade du kommit in på ', ' you would have got into ');
     // 14 to 16: the count is big, with a bar for how much of everything it is
-    const head = d >= 14 ? intro + '<b>' + int(got) + '</b> <span>' + L('av ', 'of ') + int(all) + L(' program förra hösten', ' programmes last autumn') + '</span><i style="--w:' + (got / all * 100).toFixed(1) + '%"></i>' : intro + ofAll(c) + L(' program förra hösten', ' university programmes last autumn');
+    const head = d >= 14 && d <= 16 ? intro + '<b>' + int(got) + '</b> <span>' + L('av ', 'of ') + int(all) + L(' program förra hösten', ' programmes last autumn') + '</span><i style="--w:' + (got / all * 100).toFixed(1) + '%"></i>' : intro + ofAll(c) + L(' program förra hösten', ' university programmes last autumn');
     return '<section class="mean"><h2>' + head + '</h2><p class="hint">' + iffy() + '</p>' +
       (under.length ? '<h3>' + L('Några du hade klarat', 'Some you would have made') + '</h3><ul>' + under.map(x => li(x)).join('') + '</ul>' : '') + (over.length ? '<h3>' + L('Precis utom räckhåll', 'Just out of reach') + '</h3><ul>' + li(over[0], true) + '</ul>' : '') + '</section>';
   }
@@ -161,7 +161,7 @@
       fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 5: the list (9, 10 and 14 to 16 are the same with their own css) ---------- */
+  /* ---------- 5: the list (14 to 18 are the same with their own css) ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
@@ -208,7 +208,7 @@
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 7: d7, 9: d5, 10: d5, 14: d5, 15: d5, 16: d5 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 14: d5, 15: d5, 16: d5, 17: d5, 18: d5 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };
