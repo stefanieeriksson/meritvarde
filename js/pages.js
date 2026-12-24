@@ -35,13 +35,19 @@
     set(p, doc); if (!same && y != null) window.scrollTo({ top: y, behavior: 'instant' }); else if (!same && !keep) show(p);
   }
   function foot() { if (path() === '/truten') $('footer.site').innerHTML = '<p>' + (root.lang === 'en' ? 'A calculator from Truten.' : 'En räknare från Truten.') + '</p>'; }
+  function jump(id) { // a link to a part of the same text (#ranking): scroll there, and back returns to the link. a: such a step
+    const el = document.getElementById(id); if (!el) return;
+    history.replaceState({ ...history.state, p: cur, y: Math.round(scrollY), a: 1 }, ''); el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    history.pushState({ p: cur, y: Math.round(scrollY), a: 1 }, ''); const h = $('h2', el); h.tabIndex = -1; h.focus({ preventScroll: true });
+  }
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]'), p = a && a.getAttribute('href'); if (!PAGES[p] || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]'), p = a && a.getAttribute('href'); if (p && /^#./.test(p)) { e.preventDefault(); jump(p.slice(1)); return; }
+    if (!PAGES[p] || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); go(p, true, a.matches('.lang') && !PAGES[p][2] && !PAGES[cur][2] && !PAGES[p][1] === !PAGES[cur][1]); // switching language keeps your place
   });
   document.addEventListener('pointerover', e => { const a = e.target.closest && e.target.closest('a[href]'), p = a && a.getAttribute('href'); if (PAGES[p]) load(p).catch(() => {}); }); // ready before the click
   history.scrollRestoration = 'manual'; window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); // a reload keeps its place
-  window.addEventListener('popstate', e => { const t = e.state || {}, p = t.p || (stay ? '/' : path()); if (PAGES[p] && p !== cur) go(p, false, false, t.y); }); // back within the questions: js/app.js
+  window.addEventListener('popstate', e => { const t = e.state || {}, p = t.p || (stay ? '/' : path()); if (PAGES[p] && p !== cur) go(p, false, false, t.y); else if (t.a) window.scrollTo({ top: t.y, behavior: 'instant' }); }); // back within the questions: js/app.js
   ['wheel', 'touchmove', 'keydown', 'click'].forEach(t => window.addEventListener(t, () => { moved = true; }, { passive: true }));
   if (PAGES[cur] && PAGES[cur][2]) { const start = cur; show(start); document.addEventListener('calculator-ready', () => { if (!moved && cur === start) show(start); }); }
   foot();
