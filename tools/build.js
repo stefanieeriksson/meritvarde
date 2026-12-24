@@ -95,10 +95,12 @@ fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['icon.svg', 'icon-180.png', 'css', 'js', 'data', 'fonts', 'share']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
 for (const f of fs.readdirSync(path.join(dist, 'js'))) fs.writeFileSync(path.join(dist, 'js', f), read('js/' + f).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, ''));
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
-// /truten and /subject are the calculator with something extra (js/app.js), and /kawaii is the whole site in another style (css/kawaii.css)
-const extra = ['/truten', '/subject', '/kawaii'];
-fs.writeFileSync(path.join(dist, 'kawaii.html'), html(by['/']).replace('<html ', '<html data-skin="kawaii" ').replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', '<meta name="robots" content="noindex">\n</head>').replace('</head>', '<link rel="stylesheet" href="/css/kawaii.css">\n</head>'));
-fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${a === '/kawaii' ? 'kawaii' : 'index'}.html 200`)).join('\n') + '\n');
+// /truten and /subject are the calculator with something extra (js/app.js). /kawaii and /raiders are the whole site in another style (css/kawaii.css ...)
+const PREVIEW_ONLY = { raiders: ['css/raiders.css', 'fonts/trade-winds', 'fonts/alegreya', 'fonts/LICENSE-trade-winds', 'fonts/LICENSE-alegreya'] }; // styles that never go to meritvarde.nu, and their files
+const SKINS = ['kawaii', 'raiders'].filter(s => !LIVE || !PREVIEW_ONLY[s]), extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
+if (LIVE) for (const f of ['css', 'fonts'].flatMap(d => fs.readdirSync(path.join(dist, d)).map(x => d + '/' + x))) if (Object.values(PREVIEW_ONLY).flat().some(x => f.startsWith(x))) fs.rmSync(path.join(dist, f));
+for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('<html ', `<html data-skin="${s}" `).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/css/${s}.css">\n</head>`));
+fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${SKINS.includes(a.slice(1)) ? a.slice(1) : 'index'}.html 200`)).join('\n') + '\n');
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);
 if (open) fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + texts.map(p => `<url><loc>${SITE}${p.address}</loc></url>`).join('\n') + '\n</urlset>\n');

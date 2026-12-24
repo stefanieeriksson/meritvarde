@@ -24,6 +24,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `js/tongues.js` | the yellow button for parents in the visitor's language, when the browser has one of ours |
 | `css/base.css`, `css/look.css`, `css/pages.css` | fonts and the plain structure; the look and the calculator; what only the text pages have |
 | `css/kawaii.css` | the site in a kawaii style, at `/kawaii`: new values for the colours in `css/look.css`, other letters, hearts and bunny ears. Never sizes, spacing or words |
+| `css/raiders.css` | the same in the style of an old adventure film, at `/raiders`: map, leather, brass, a torch at the number. **On the preview only**: `PREVIEW_ONLY` in `tools/build.js` leaves the style and its fonts out of meritvarde.nu |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
 | `tools/programs.js`, `tools/figures.js`, `tools/tongues.js` | parts of the build: the programme pages, the figures in the texts (`{{all}}` ...), the guide for parents in more languages |
 | `js/track.js`, `tracking/` | the visitor statistics, without cookies: the script on the page, and the endpoint on Google Cloud that passes the events on. Which events there are and how it is set up: `tracking/README.md` |
