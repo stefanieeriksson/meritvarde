@@ -53,7 +53,7 @@
     return { under: P.filter(x => x[3] && x[3] <= mv).sort((a, b) => b[3] - a[3]).filter(mixed()).slice(0, nu), over: P.filter(x => x[3] > mv).sort((a, b) => a[3] - b[3]).filter(mixed()).slice(0, no) };
   }
   const place = x => E(x[1]) + (x[2] && x[2] !== 'Distans' ? (x[1].includes(x[2]) ? '' : ', ' + E(x[2])) : x[2] ? L(', distans', ', distance') : '');
-  const ofAll = c => int(reach(c.total)) + L(' av ', ' of ') + int(D.adm.p.length), iffy = () => L('Om du är behörig, i urvalet på betyg.', 'If you are eligible, and by grades. Programme names are in Swedish, as on antagning.se.');
+  const ofAll = c => int(reach(c.total)) + L(' av ', ' of ') + int(D.adm.p.length), iffy = () => L('Om du är behörig, i urvalet på betyg.', 'If you have passed the courses they require, and by grades. Programme names are in Swedish, as on antagning.se.');
   function mean(c) {
     if (!c.pts) return ''; const { under, over } = picks(c, 3, 1);
     const li = (x, up) => '<li' + (up ? ' class="over"' : '') + '><span><b>' + (d >= 22 ? soft : E)(x[0]) + '</b><small>' + place(x) + '</small></span><em>' + (up ? num(x[3] - c.total) + L(' till', ' more') : num(x[3])) + '</em></li>';
@@ -167,7 +167,7 @@
     return '<figure class="land"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + L('Hur många program som hade varje antagningspoäng förra hösten', 'How many programmes had each admission score last autumn') + '"><defs><clipPath id="me"><rect x="0" y="0" width="' + x.toFixed(1) + '" height="' + H + '"/></clipPath></defs><path class="all" d="' + path + '"/><path class="mine" clip-path="url(#me)" d="' + path + '"/></svg>' + (mv ? '<i style="left:' + (x / W * 100).toFixed(2) + '%;--x:' + (x / W * 100).toFixed(1) + '%" data-n="' + num(mv) + '"></i>' : '') + '<div class="axis">' + [10, 12.5, 15, 17.5, 20, 22.5].map(v => '<span style="left:' + (v - LO) / (HI - LO) * 100 + '%">' + dot(v) + '</span>').join('') + '</div></figure>';
   }
   function top(c, on, ok) { // the number beside the landscape
-    return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + (pill() || count(c)) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div>' + (on ? need(c) : '') + '</section>';
+    return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + (pill() || count(c)) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you have passed the courses they require.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div>' + (on ? need(c) : '') + '</section>';
   }
 
   /* ---------- 4: the worksheet: squared paper, ring your grades ---------- */
@@ -250,7 +250,7 @@
   // 28 and 29: what your number would have reached in every programme in the list under the calculator. data-took has last autumn's limits, 0 where everyone got in.
   function mine() {
     if (d < 28 || !D) return;
-    const c = ready() ? now() : null, mv = c && c.pts ? c.total : 0, say = document.querySelector('.yours'); if (say) say.textContent = mv ? L('Med ' + num(mv) + ' ser det ut så här, om du är behörig.', 'With ' + num(mv) + ' it looks like this, if you are eligible.') : '';
+    const c = ready() ? now() : null, mv = c && c.pts ? c.total : 0, say = document.querySelector('.yours'); if (say) say.textContent = mv ? L('Med ' + num(mv) + ' ser det ut så här, om du är behörig.', 'With ' + num(mv) + ' it looks like this, if you have passed the courses they require.') : '';
     document.querySelectorAll('[data-took]').forEach(a => {
       const t = a.dataset.took.split(',').map(Number), n = t.filter(x => x <= mv).length, gap = Math.min(...t) - mv; let e = a.querySelector('em'); if (!mv) { if (e) e.remove(); return; }
       if (!e) { e = document.createElement('em'); a.append(e); }
