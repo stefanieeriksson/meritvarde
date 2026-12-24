@@ -62,17 +62,23 @@
     return '<section class="mean"><h2>' + head + '</h2>' + got + '<p class="hint">' + iffy() + '</p>' +
       (under.length ? '<h3>' + L('Några du hade klarat', 'Some you would have made') + '</h3><ul>' + under.map(x => li(x)).join('') + '</ul>' : '') + (over.length ? '<h3>' + L('Precis utom räckhåll', 'Just out of reach') + '</h3><ul>' + li(over[0], true) + '</ul>' : '') + '</section>';
   }
+  // What has to be read before a level: nobody can take Matematik 5 without Matematik 4. A number is points: fortsättning nivå 2 is 200 points of fortsättning.
+  const FIRST = { 11: { 'Matematik 3': 'Matematik 2', 'Matematik 4': 'Matematik 3', 'Matematik 5': 'Matematik 4', 'Matematik – specialisering': 'Matematik 4', 'Moderna språk 4': 'Moderna språk 3', 'Moderna språk 5': 'Moderna språk 4' }, 25: { 'Matematik – specialisering B': ['Matematik – fortsättning', 100], 'Matematik – specialisering C': ['Matematik – fortsättning', 100], 'Matematik – fördjupning': ['Matematik – fortsättning', 200], 'Moderna språk – fördjupning': ['Moderna språk – fortsättning', 200] } };
   function lifts(c) { // what would raise the number most: try each change and compare. [[text, gain]]
     if (!c.pts) return [];
-    const T = st(), out = [], mid = G.find(g => g !== 'F' && V[g] <= c.avg) || 'E';
-    const test = rows => calc(rows, S.y, T.ma, T.sp).total - c.total;
+    const { ma, sp } = asks(), out = [], mid = G.find(g => g !== 'F' && V[g] <= c.avg) || 'E';
+    // courses in the list without a grade yet are counted as taken, with an average grade: the merit points they give are on their way already
+    const T = { rows: st().rows.map(r => r.g ? r : { ...r, g: mid }) }, base = calc(T.rows, S.y, ma, sp).total, test = rows => calc(rows, S.y, ma, sp).total - base;
+    const has = (n, p) => T.rows.filter(r => r.g !== 'F' && same(r.s, n)).reduce((a, r) => a + r.p, 0) >= p, ready4 = (s, p) => {
+      if (S.y === '25' && p === 200 && /fortsättning$/.test(s)) return has(s, 100); const f = FIRST[S.y][s]; return !f || (Array.isArray(f) ? has(f[0], f[1]) : has(f, 100));
+    };
     LEVELS[S.y].forEach(([s, p, label]) => {
-      if (/^Ett språk till/.test(s) || T.rows.filter(r => same(r.s, s)).reduce((a, r) => a + r.p, 0) >= p) return;
+      if (/^Ett språk till/.test(s) || T.rows.filter(r => same(r.s, s)).reduce((a, r) => a + r.p, 0) >= p || !ready4(s, p)) return;
       const rows = T.rows.map(r => ({ ...r })), r = rows.find(x => x.s === s); if (r && r.g) r.p = p; else if (r) { r.p = p; r.g = mid; } else rows.push({ s, p, g: mid });
       out.push([test(rows), both(label) + (r && r.g && T.rows.find(x => x.s === s).g ? '' : L(' med ', ' with ') + mid), s, p]);
     });
     const best = out.filter(x => x[0] > .02).sort((a, b) => b[0] - a[0]).slice(0, 3);
-    const step = T.rows.map((r, i) => r.g && r.g !== 'A' ? [test(T.rows.map((q, k) => k === i ? { ...q, g: G[G.indexOf(q.g) - 1] } : q)), both(r.s) + L(' från ', ' from ') + r.g + L(' till ', ' to ') + G[G.indexOf(r.g) - 1]] : null).filter(Boolean).sort((a, b) => b[0] - a[0])[0];
+    const step = T.rows.map((r, i) => st().rows[i].g && r.g !== 'A' ? [test(T.rows.map((q, k) => k === i ? { ...q, g: G[G.indexOf(q.g) - 1] } : q)), both(r.s) + L(' från ', ' from ') + r.g + L(' till ', ' to ') + G[G.indexOf(r.g) - 1]] : null).filter(Boolean).sort((a, b) => b[0] - a[0])[0];
     return best.map(x => [x[1], x[0]]).concat(step && step[0] > 0 ? [[step[1], step[0]]] : []);
   }
   function lift(c) {
@@ -92,7 +98,7 @@
     if (!low) return LEVELS[S.y].map((x, i) => T.rows.filter(r => same(r.s, x[0])).reduce((a, r) => a + r.p, 0) >= x[1] ? '' : '<button type="button" class="chip" data-lev="' + i + '">' + duo(x[2]) + '</button>').join('');
     const all = [...new Set(D.gy[S.y].add.concat(LANGS[S.y], LEVELS[S.y].map(x => x[0]).filter(n => !/^Matematik [23]$/.test(n))))].filter(n => (n.toLowerCase().includes(low) || sub(n).toLowerCase().includes(low)) && (S.y === '25' || !T.rows.some(r => r.s === n)));
     const at = n => { const k = n.toLowerCase().indexOf(low); return k < 0 ? sub(n).toLowerCase().indexOf(low) : k; };
-    return all.sort((a, b) => at(a) - at(b) || a.localeCompare(b, 'sv')).slice(0, 10).map(n => '<button type="button" class="chip" data-addc="' + E(n) + '">' + duo(n) + '</button>').join('') || '<p class="hint">' + L('Finns inte i vår lista. Tryck på Lägg till, så tar vi med den ändå.', 'Not in our list. Press Add and we will include it anyway.') + '</p>';
+    return all.sort((a, b) => at(a) - at(b) || a.localeCompare(b, 'sv')).slice(0, 10).map(n => '<button type="button" class="chip" data-addc="' + E(n) + '">' + duo(n) + '</button>').join('') || '<p class="hint">' + L('Finns inte i vår lista, men du kan ta med den ändå:', 'Not in our list, but you can include it anyway:') + '</p><button type="button" class="chip" data-addc="' + E(q.trim().slice(0, 80)) + '">' + L('Lägg till ', 'Add ') + E(q.trim().slice(0, 80)) + '</button>';
   }
   const isSet = () => S.yset || st().prog;
   function asking() { // the question that is open: the one asked for, or the first without an answer
@@ -127,11 +133,14 @@
   const fold = (key, title, inner) => '<details class="panel fold" data-fold="' + key + '"' + (S[key] ? ' open' : '') + '><summary>' + title + '</summary>' + inner + '</details>';
   function addBox() {
     const left = prog().total - st().rows.reduce((x, r) => x + r.p, 0);
-    return '<section class="panel add5"><h2>' + L('Har du läst något mer?', 'Have you taken anything more?') + '</h2><p class="hint">' + (left > 0 ? int(left) + L(' poäng kvar till ', ' points left to ') + int(prog().total) + '. ' : '') + L('De här kan ge meritpoäng. Sök efter andra ', 'These can give merit points. Search for other ') + words() + '.</p><form data-addform><input name="s" data-more="1" aria-label="' + L('Sök ', 'Search ') + word() + '" placeholder="' + L('Sök ', 'Search ') + word() + '" autocomplete="off"><button type="submit">' + L('Lägg till', 'Add') + '</button></form><div class="chips" id="sug">' + sug('') + '</div></section>';
+    return '<section class="panel add5"><h2>' + L('Har du läst något mer?', 'Have you taken anything more?') + '</h2><p class="hint">' + (left > 0 ? int(left) + L(' poäng kvar till ', ' points left to ') + int(prog().total) + '. ' : '') + L('De här kan ge meritpoäng. Sök efter andra ', 'These can give merit points. Search for other ') + words() + '.</p><form data-addform><input name="s" data-more="1" aria-label="' + L('Sök ', 'Search ') + word() + '" placeholder="' + L('Sök ', 'Search ') + word() + '" autocomplete="off"></form><p class="added" role="status">' + (S.added ? E(S.added) + L(' finns nu i listan ovanför. Sätt betyget där.', ' is in the list above now. Set the grade there.') : '') + '</p><div class="chips" id="sug">' + sug('') + '</div></section>';
   }
   // A course that a programme requires gives no merit points there. A line by the number, shown only when it would change the number.
+  // What the programme requires, as far as it matters here: maths and languages count only when the student has merit points from them to lose.
+  const matters = () => { const T = st(), t = (ma, sp) => calc(T.rows, S.y, ma, sp).total, m = [0, 1].some(sp => t(0, sp) !== t(3, sp)); return { ma: m, sp: (m ? [0, 1, 2, 3] : [0]).some(ma => t(ma, 0) !== t(ma, 1)) }; };
+  const asks = () => { const x = matters(); return { ma: x.ma ? st().ma : 0, sp: x.sp ? st().sp : 0 }; };
   function need(c) {
-    const T = st(), a = S.y === '11', plain = calc(T.rows, S.y, 0, 0); if (!c.pts || plain.total === calc(T.rows, S.y, 3, 1).total) return '';
+    const can = matters(), T = asks(), a = S.y === '11', plain = calc(st().rows, S.y, 0, 0); if (!c.pts || !can.ma && !can.sp) return '';
     const M = a ? ['', 'Matematik 2', 'Matematik 3', 'Matematik 4'] : ['', 'Matematik nivå 2', 'Matematik – fortsättning nivå 1', 'Matematik – fortsättning nivå 2'], sp = a ? 'Moderna språk 3' : 'Moderna språk – fortsättning nivå 1';
     if (!S.nd) {
       const what = [M[T.ma], T.sp && sp].filter(Boolean).map(both).join(L(' och ', ' and ')), btn = '<button type="button" class="edit" data-nd="1">' + (what ? L('Ändra', 'Change') : L('Räkna om', 'Recalculate')) + '</button>';
@@ -139,8 +148,8 @@
         : '<b>' + L('Kräver utbildningen du vill till matte eller språk?', 'Does the programme you want require maths or languages?') + '</b> ' + L('Då ger de kurserna inga meritpoäng dit, och din siffra blir lägre.', 'Then those courses give no merit points there, and your number is lower.')) + ' ' + btn + '</p></div>';
     }
     const J = [L('Inget av det här', 'None of these'), L('Sjuksköterska, fysioterapeut', 'Nurse, physiotherapist'), L('Civilekonom, högskoleingenjör', 'Business (civilekonom), engineer (3 years)'), L('Civilingenjör, läkare', 'Engineer (5 years), doctor')];
-    return '<div class="need open"><h3>' + L('Vad vill du läsa?', 'What do you want to study?') + '</h3><div class="chips">' + J.map((x, k) => '<button type="button" class="chip" data-setr="ma:' + k + '" aria-pressed="' + (T.ma === k) + '">' + x + '<small>' + (k ? L('kräver ', 'requires ') + E(both(M[k])) : L('ingen särskild matte', 'no special maths')) + '</small></button>').join('') + '</div>' +
-      '<div class="chips"><button type="button" class="chip" data-setr="sp:' + (T.sp ? 0 : 1) + '" aria-pressed="' + !!T.sp + '">' + L('Kräver språk också', 'Requires a language too') + '<small>' + E(both(sp)) + '</small></button></div><p class="hint">' + L('Så brukar det se ut. Står det något annat på utbildningens sida är det det som gäller.', 'This is how it usually is. If the programme\'s own page says something else, go by that.') + '</p><button type="button" class="done" data-nd="0">' + L('Klar', 'Done') + '</button></div>';
+    return '<div class="need open"><h3>' + L('Vad vill du läsa?', 'What do you want to study?') + '</h3><div class="chips">' + (can.ma ? J : []).map((x, k) => '<button type="button" class="chip" data-setr="ma:' + k + '" aria-pressed="' + (T.ma === k) + '">' + x + '<small>' + (k ? L('kräver ', 'requires ') + E(both(M[k])) : L('ingen särskild matte', 'no special maths')) + '</small></button>').join('') + '</div>' +
+      (can.sp ? '<div class="chips"><button type="button" class="chip" data-setr="sp:' + (T.sp ? 0 : 1) + '" aria-pressed="' + !!T.sp + '">' + (can.ma ? L('Kräver språk också', 'Requires a language too') : L('Kräver språk', 'Requires a language')) + '<small>' + E(both(sp)) + '</small></button></div>' : '') + '<p class="hint">' + L('Så brukar det se ut. Står det något annat på utbildningens sida är det det som gäller.', 'This is how it usually is. If the programme\'s own page says something else, go by that.') + '</p><button type="button" class="done" data-nd="0">' + L('Klar', 'Done') + '</button></div>';
   }
   const workBox = c => c.pts ? fold('work', L('Visa uträkningen', 'Show the calculation'), '<table><tbody>' + split(st().rows, S.y).filter(r => r.g).map(r => '<tr><td>' + E(r.s) + (r.last ? L(', nivån med F', ', the level with the F') : '') + '</td><td>' + num(V[r.g], 1) + ' × ' + r.p + '</td><td>' + int(V[r.g] * r.p) + '</td></tr>').join('') + '</tbody><tfoot><tr><td colspan="2">' + L('Summan av allt', 'Everything added up') + '</td><td>' + int(c.sum) + '</td></tr><tr><td colspan="2">' + L('Delat med ', 'Divided by ') + int(c.pts) + L(' poäng', ' points') + '</td><td>' + num(c.avg) + '</td></tr><tr><td colspan="2">' + L('Meritpoäng', 'Merit points') + '</td><td>+' + num(c.merit, 1) + '</td></tr><tr><td colspan="2">' + L('Ditt meritvärde', 'Your meritvärde') + '</td><td>' + num(c.total) + '</td></tr></tfoot></table>') : '';
   const fillBox = () => st().rows.some(r => !r.g) ? '<div class="chips fill"><span>' + L('Fyll resten med', 'Fill the rest with') + '</span>' + ['A', 'B', 'C', 'D', 'E'].map(g => '<button type="button" class="chip" data-fill="' + g + '">' + g + '</button>').join('') + '</div>' : '';
@@ -295,8 +304,8 @@
     else if (q.fp) { const [i, v] = q.fp.split(':'); T.rows[+i].f = +v; S.fo = +i; done(); }
     else if (q.fo) { S.fo = +q.fo; done(); }
     else if (q.fill) { T.rows.forEach(r => { if (!r.g) r.g = q.fill; }); done(); }
-    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); done('[data-more]'); }
-    else if (q.addc) { addCourse(q.addc, 100); done('[data-more]'); }
+    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); S.added = both(LEVELS[S.y][+q.lev][2]); done('[data-more]'); delete S.added; save(); }
+    else if (q.addc) { addCourse(q.addc, 100); S.added = both(q.addc); done('[data-more]'); delete S.added; save(); }
     else if (q.g) { const [i, g] = q.g.split(':'); setGrade(+i, g); }
     else if (q.x) { T.rows.splice(+q.x, 1); S.ed = -1; done(); }
     else if ('clear' in q) { app.innerHTML = ''; S = fresh(); done(); window.scrollTo(0, 0); }
@@ -304,7 +313,7 @@
   document.addEventListener('input', e => { if (e.target.matches('[data-more]')) document.getElementById('sug').innerHTML = sug(e.target.value); });
   app.addEventListener('toggle', e => { if (e.target.dataset.fold) { S[e.target.dataset.fold] = e.target.open ? 1 : 0; save(); } }, true);
   document.addEventListener('submit', e => {
-    if (e.target.matches('[data-addform]')) { e.preventDefault(); const v = e.target.elements.s.value.trim().slice(0, 80); if (v) { addCourse(v, 100); done('[data-more]'); } }
+    if (e.target.matches('[data-addform]')) { e.preventDefault(); const b = e.target.elements.s.value.trim() && document.querySelector('#sug .chip'); if (b) b.click(); }
   });
   // Chromebook: with a course in focus, type A to F.
   document.addEventListener('keydown', e => {

@@ -4,10 +4,10 @@
 (function () {
   'use strict';
   const PAGES = { // versions, and for some of them the layout and the styling
-    '/en/parents': { key: 'meritvarde.p', v: ['0', '1', '2', '5', '6', '7', '8', '9'], as: { 7: ['6', 'strip'], 8: ['6', 'score'], 9: ['6', 'band'] } },
+    '/en/parents': { key: 'meritvarde.p', v: ['0', '1', '2', '5', '6', '7', '8', '9', '10'], as: { 7: ['6', 'strip'], 8: ['6', 'score'], 9: ['6', 'band'], 10: ['6', 'mix'] } },
     '/en/grades-needed': { key: 'meritvarde.p2', v: ['2', '3'], as: { 2: ['1'], 3: ['1'] } },
     '/en/failed-course': { key: 'meritvarde.p3', v: ['0', '1', '2'], as: {} },
-    programme: { key: 'meritvarde.p4', v: ['0', '1', '2'], as: { 1: ['0', 'strip'], 2: ['0', 'band'] } }
+    programme: { key: 'meritvarde.p4', v: ['0', '1', '2', '3'], as: { 1: ['0', 'strip'], 2: ['0', 'band'], 3: ['0', 'mix'] } }
   };
   const root = document.documentElement, page = () => PAGES[root.dataset.page] || (document.querySelector('main .prog21:not(.text)') ? PAGES.programme : null);
   for (const p of Object.values(PAGES)) { try { p.now = localStorage.getItem(p.key); } catch (e) {} if (!p.v.includes(p.now)) p.now = p.v[0]; }
