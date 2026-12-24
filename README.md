@@ -37,7 +37,7 @@ number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 to 13 and 18 were dr
 programmes you stand between.
 14, 15 and 16 are 5 with a coloured strip behind the headings (light blue, blue, yellow), the number of programmes big with a bar, and coloured scores.
 17 (black) has the strip and the coloured scores, with the heading as plain text. 19: only the results have a strip (light grey with the
-header's yellow line) and coloured scores, the grades are one box, the rest is plain.
+header's yellow line) and coloured scores, the grades are one box, the choices are filled with colour (yellow for vocational programmes), the rest is plain.
 
 **Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
 
