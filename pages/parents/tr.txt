@@ -1,4 +1,4 @@
-# pages/parents/tr.txt: the guide for parents in Turkish. How the lines work: tools/tongues.js. Not yet read by a native speaker.
+# pages/parents/tr.txt: the guide for parents in Turkish. How the lines work: tools/tongues.js. Checked in December 2026.
 order: 4
 name: Türkçe
 dir: ltr

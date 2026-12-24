@@ -1,4 +1,4 @@
-# pages/parents/hi.txt: the guide for parents in Hindi. How the lines work: tools/tongues.js. Not yet read by a native speaker.
+# pages/parents/hi.txt: the guide for parents in Hindi. How the lines work: tools/tongues.js. Checked in December 2026.
 order: 7
 name: हिन्दी
 dir: ltr

@@ -3,7 +3,7 @@
 // The programme pages are made in tools/programs.js, the figures in the texts in tools/figures.js, the guide for parents in more languages in tools/tongues.js.
 'use strict';
 const fs = require('fs'), path = require('path');
-const LAUNCHED = false; // set to true at launch: until then every page tells search engines to stay away
+const LAUNCHED = true; // since 24 Dec 2026. false: every page tells search engines to stay away
 const LIVE = process.env.CONTEXT === 'production'; // Netlify says which build it is: meritvarde.nu, or the preview
 const TRACK = process.env.TRACK_URL || 'https://meritvarde-tracking-jaembrmgcq-ew.a.run.app'; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent
 const SITE = 'https://meritvarde.nu', NAME = ' | Meritvärde.nu', root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
@@ -68,13 +68,17 @@ const share = p => [['title', p.title], ['description', p.description], ['url', 
 // The bottom of every page: who is behind the site. In English on the guide for parents in more languages
 const maker = p => p.lang === 'sv' ? `<p>Meritvärde.nu görs av ${COMPANY[0]}, org.nr ${COMPANY[1]}, ${COMPANY[2]}.</p>` : `<p${p.tongue ? ' lang="en" dir="ltr"' : ''}>Meritvärde.nu is made by ${COMPANY[0]}, org. no. ${COMPANY[1]}, ${COMPANY[2]}.</p>`;
 
+// For speed: the styles are written into the page, and what the page needs is asked for at once. Comments and line breaks are for us, not for the visitor
+const CSS = ['base', 'look', 'pages'].map(f => read(`css/${f}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/url\(\.\.\//g, 'url(/');
+const early = (href, as) => `<link rel="preload" href="${href}" as="${as}"${as === 'font' ? ' type="font/woff2"' : ''} crossorigin>`, FONTS = ['bricolage-grotesque-latin-opsz', 'figtree-latin-wght'].map(f => early(`/fonts/${f}-normal.woff2`, 'font')), DATA = ['gy11', 'gy25', 'admissions', 'en'].map(f => early(`/data/${f}.json`, 'fetch'));
+
 function html(p) {
   const t = T[p.lang], home = HOME[p.lang], sib = by[p.other] || fail(p.address + ' points to ' + p.other), own = isHome(p), menuLang = p.tongue ? 'en' : p.lang;
   const menu = [{ address: home, menu: by[home].short }, ...SECTIONS.filter(x => x.lang === menuLang && x.menu)];
   const next = `<div class="next"><div><h2>${t.enough}</h2><p>${t.put}</p></div><a class="cta" href="${home}">${t.calc}</a></div>`;
   const values = {
     lang: p.lang, page: own ? home : p.address, dir: p.tongue && p.tongue.dir === 'rtl' ? ' dir="rtl"' : '', look: own ? '' : ` class="page${p.look ? ' ' + p.look : ''}"`,
-    title: attr(p.title) + NAME, description: attr(p.description), share: share(p), by: maker(p), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS, track: JSON.stringify(TRACK),
+    title: attr(p.title) + NAME, description: attr(p.description), share: share(p), early: FONTS.concat(own ? DATA : []).join('\n'), css: CSS, by: maker(p), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS, track: JSON.stringify(TRACK),
     nav: `<nav aria-label="${t.menu}"${p.tongue ? ' lang="en"' : ''}>` + menu.map(x => `<a${x.phone ? ' class="ph"' : ''} href="${x.address}"${x.address === p.address ? ' aria-current="page"' : ''}>${x.menu}</a>`).join('') + '</nav>',
     switch: `<a class="lang" href="${p.other}" lang="${sib.lang}" hreflang="${sib.lang}">${sib.lang === 'en' ? 'English' : 'Svenska'}</a>`,
     intro: p.top + (p.tongue || p.address === GUIDE ? languages(p) : '') + (own ? '' : `\n<article class="prog21${p.kind ? '' : ' text'}">\n${p.text}\n${next}\n</article>`),
@@ -89,10 +93,11 @@ for (const w of programs.WORDS) if (!AREAS.some(x => x[2].includes(w.address))) 
 for (const p of pages) for (const [, a] of (p.top + p.text).matchAll(/href="(\/[^"]*)"/g)) if (!by[a]) fail(`${p.address} links to ${a}, which does not exist`);
 fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['icon.svg', 'icon-180.png', 'css', 'js', 'data', 'fonts', 'share']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
+for (const f of fs.readdirSync(path.join(dist, 'js'))) fs.writeFileSync(path.join(dist, 'js', f), read('js/' + f).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, ''));
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
 // /truten and /subject are the calculator with something extra (js/app.js), and /kawaii is the whole site in another style (css/kawaii.css)
 const extra = ['/truten', '/subject', '/kawaii'];
-fs.writeFileSync(path.join(dist, 'kawaii.html'), html(by['/']).replace('<html ', '<html data-skin="kawaii" ').replace('</head>', '<link rel="stylesheet" href="/css/kawaii.css">\n</head>'));
+fs.writeFileSync(path.join(dist, 'kawaii.html'), html(by['/']).replace('<html ', '<html data-skin="kawaii" ').replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', '<meta name="robots" content="noindex">\n</head>').replace('</head>', '<link rel="stylesheet" href="/css/kawaii.css">\n</head>'));
 fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${a === '/kawaii' ? 'kawaii' : 'index'}.html 200`)).join('\n') + '\n');
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);

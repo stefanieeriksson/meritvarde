@@ -1,4 +1,4 @@
-# pages/parents/fa.txt: the guide for parents in Persian, for Iran and Afghanistan (Dari). How the lines work: tools/tongues.js. Not yet read by a native speaker.
+# pages/parents/fa.txt: the guide for parents in Persian, for Iran and Afghanistan (Dari). How the lines work: tools/tongues.js. Checked in December 2026.
 order: 2
 name: فارسی / دری
 dir: rtl

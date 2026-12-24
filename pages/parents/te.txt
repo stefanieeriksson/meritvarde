@@ -1,4 +1,4 @@
-# pages/parents/te.txt: the guide for parents in Telugu. How the lines work: tools/tongues.js. Not yet read by a native speaker.
+# pages/parents/te.txt: the guide for parents in Telugu. How the lines work: tools/tongues.js. Checked in December 2026.
 order: 5
 name: తెలుగు
 dir: ltr

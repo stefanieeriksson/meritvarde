@@ -4,6 +4,8 @@ body{font-size:17px;font-weight:500}
 :is(h1,h2,h3){letter-spacing:-.015em;font-weight:700}
 /* every other colour has a name too, so that a style like css/kawaii.css only needs new values */
 :root{--deep:#1b3f9e;--blue2:#1a45c9;--good:#07593a;--good-bg:#d8f1e5;--good-line:#8fd0b2;--good2:#0a7a52;--butter:#fff3cf;--butter2:#ffe08a;--butter3:#ffd65c;--butter4:#ffeab0;--butter5:#fff8e3;--butter-line:#f0dfa8;--butter-line2:#e3d6ab;--gold:#c99400;--on-butter:#4a3500;--on-butter2:#241b00;--on-butter3:#8a5a00;--rest:#d5dcec;--line2:#c6cede;--line3:#dfe4ee;--line4:#c9d0df;--line5:#d3d9e5;--line6:#8a93b3;--line7:#b9c6ea;--line8:#d5e0fb;--mid2:#dbe5ff;--mid3:#d9e4ff;--mid4:#dce6ff;--mid5:#d3e0ff;--mid6:#b9caf7;--mid7:#8ea6e6;--band:#e8effe;--key:#e9edf7;--key2:#e6ecf9;--key3:#dde3ef;--pale:#f6f7fb;--bad:#b3261e;--bad2:#a32018;--bad3:#8c1d14;--bad-bg:#fbdcd8;--mute2:#7d86a8;--mute3:#3d4875;--bar2:#262936;--bar3:#333748;--bar-ink:#c4c8d4;--bar-line:#4a4d5c;--bar:#121318;--bar-hi:#fff;--on-yel:#121318}
+/* the calculator's place is kept while it loads, so that the texts under it don't jump */
+@media(scripting:enabled){#app:has(>.hint:first-child){min-height:100vh}}
 header.site{position:sticky;top:0;z-index:10;max-width:none;padding:8px max(20px,calc((100% - 1200px)/2));background:var(--bar);border-bottom:3px solid var(--yel);color:var(--bar-hi);gap:22px}
 .mark{color:var(--yel);font:800 28px/1 var(--head);letter-spacing:-.025em}
 .mark{display:flex;align-items:center;gap:7px}

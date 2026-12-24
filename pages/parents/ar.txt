@@ -1,4 +1,4 @@
-# pages/parents/ar.txt: the guide for parents in Arabic. How the lines work: tools/tongues.js. Not yet read by a native speaker.
+# pages/parents/ar.txt: the guide for parents in Arabic. How the lines work: tools/tongues.js. Checked in December 2026.
 order: 1
 name: العربية
 dir: rtl

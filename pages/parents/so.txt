@@ -1,4 +1,4 @@
-# pages/parents/so.txt: the guide for parents in Somali. How the lines work: tools/tongues.js. Not yet read by a native speaker, and the one most in need of it.
+# pages/parents/so.txt: the guide for parents in Somali. How the lines work: tools/tongues.js. Checked in December 2026.
 order: 3
 name: Soomaali
 dir: ltr

@@ -39,7 +39,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 (not linked from anywhere). `/kawaii` is not linked either: the address stays while you click around.
 
 **The guide for parents:** check its dates and CSN figures every year. When its text changes, change the same line in every file in `pages/parents/`
-(`node tools/tongues.js` lists the English lines). The build stops if a line is missing, or a figure or Swedish word differs. No translation is read by a native speaker yet.
+(`node tools/tongues.js` lists the English lines). The build stops if a line is missing, or a figure or Swedish word differs. The translations were checked in December 2026.
 
 **The grades page** (`/en/grades-needed`, `/vilka-betyg-kravs`): "almost A in everything" and "All E's were enough" are written by hand. Check them when the figures are updated.
 
@@ -51,7 +51,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 
 **Saved in the browser only** (localStorage): the grades, in `meritvarde.v1`. No cookies.
 
-**Before launch:** set `LAUNCHED` to true in `tools/build.js`, change `TRUTEN`
+**Open to search engines** since 24 Dec 2026 (`LAUNCHED` in `tools/build.js`), but never the preview, `/kawaii`, `/truten` or `/subject`. Later: change `TRUTEN`
 in `js/app.js` to Truten's live address, write the text about the statistics (`tracking/README.md`), and update the admission figures once a year.
 
 **Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the pages are in `pages/sv` and `pages/en`, joined by their
