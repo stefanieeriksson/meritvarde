@@ -1,13 +1,13 @@
 // js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css and d19.css to d22.css, switched by data-d on <html>.
+// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css and d19.css to d25.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 19: 'Listan, resultatet först', 20: 'Listan, finslipad', 21: 'Listan i grupper', 22: 'Vit bakgrund', 23: 'Ljusare bakgrund', 24: 'Tydligare grupper' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 19: 'Listan, resultatet först', 20: 'Listan, finslipad', 21: 'Listan i grupper', 22: 'Vit bakgrund', 23: 'Ljusare bakgrund', 24: 'Tydligare grupper', 25: 'Vit med understrukna grupper' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;
@@ -160,7 +160,7 @@
       fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 5: the list (19 to 24 are the same with their own css) ---------- */
+  /* ---------- 5: the list (19 to 25 are the same with their own css) ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
@@ -224,7 +224,7 @@
     dress(); if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 7: d7, 19: d5, 20: d5, 21: d5, 22: d5, 23: d5, 24: d5 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 19: d5, 20: d5, 21: d5, 22: d5, 23: d5, 24: d5, 25: d5 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };
