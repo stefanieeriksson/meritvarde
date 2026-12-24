@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const LAUNCHED = false; // set to true at launch: until then every page tells search engines to stay away
 const LIVE = process.env.CONTEXT === 'production'; // Netlify says which build it is: meritvarde.nu, or the preview
-const TRACK = LIVE ? '' : process.env.TRACK_URL || 'https://meritvarde-tracking-jaembrmgcq-ew.a.run.app'; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent. Off on meritvarde.nu until the site has a text about them
+const TRACK = process.env.TRACK_URL || 'https://meritvarde-tracking-jaembrmgcq-ew.a.run.app'; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent
 const SITE = 'https://meritvarde.nu', NAME = ' | Meritvärde.nu', root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const open = LAUNCHED && LIVE; // previews are never for search engines
 const { facts, cap } = require('./figures.js'), programs = require('./programs.js'), tongues = require('./tongues.js')();
