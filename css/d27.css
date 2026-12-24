@@ -1,0 +1,10 @@
+/* css/d27.css: design 27, the top of 26 with the questions in tiles, the programmes with 25's lines and the texts as 26's cards. Only three light shades:
+   --soft behind headings and boxes, --mid for what you can press and for scores, --line for lines and for the grey in the charts. */
+[data-d="27"]{--soft:#f1f5ff;--mid:#e3ebff;--line:#d3daea;--hd:var(--soft);--tint:var(--mid)}
+[data-d="27"] .groups h3,[data-d="27"] .groups section:first-child h3,[data-d="27"] .rows5 .open{background:var(--soft)}
+[data-d="27"] .g button:not([aria-pressed=true]),[data-d="27"] .chosen button:is(:hover,[aria-expanded=true]),[data-d="27"] .give em,[data-d="27"] :is(.chip,.year button):not([aria-pressed=true]):hover{background:var(--mid)}[data-d="27"] .q h3~h3+.chips .chip:not([aria-pressed=true]):hover{background:#fff3cf}[data-d="27"] .g button:hover{box-shadow:inset 0 0 0 2px var(--acc)}
+[data-d="27"] :is(.how section,.add5 input,.fill .chip){border-color:var(--line)}[data-d="27"] .prog21 td.dot i,[data-d="27"] .bars:not(.range) i{background:linear-gradient(var(--acc) 0 0) 0/var(--p) 100% no-repeat var(--line)}[data-d="27"] .range i,[data-d="27"] .years li:not(:last-child) i:not(.one){background:var(--line)}
+/* the questions: two columns that don't move each other, and several can be open */
+[data-d="27"] .faq::after{content:'';display:block;clear:both}[data-d="27"] .faq>div{float:right;clear:right;width:calc(50% - 6px)}[data-d="27"] .faq>div:first-child{float:left;clear:none}[data-d="27"] .faq h3{display:none}[data-d="27"] .faq details{margin-bottom:12px;padding:3px 20px;border:0;border-radius:12px;background:var(--soft)}[data-d="27"] .faq summary:hover{color:#1d49c4}[data-d="27"] .faq [open]{background:var(--mid)}
+@media(max-width:760px){[data-d="27"] .faq>div,[data-d="27"] .faq>div:first-child{float:none;width:auto}}
+[data-d="27"] .groups h3 small{flex:none;white-space:nowrap}@media(max-width:620px){[data-d="27"] .groups h3{font-size:18px}}
