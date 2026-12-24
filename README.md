@@ -12,8 +12,8 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 |---|---|
 | `index.html` | the frame around every page: header, the calculator's place, footer |
 | `pages/sv/`, `pages/en/` | the calculator page (`index.html`) and the text pages, with title and description for search engines |
-| `pages/new/` | what comes under the calculator from design 22 (`sv.html`, `en.html`), how its questions are grouped (`questions.json`), and the text pages as 25 to 28 show them (`sv/`, `en/`) |
-| `css/pages25.css` | the questions, the links and the text pages in design 25 to 28 |
+| `pages/new/` | what comes under the calculator from design 22 (`sv.html`, `en.html`), how its questions are grouped (`questions.json`), and the text pages as 25 to 29 show them (`sv/`, `en/`) |
+| `css/pages25.css` | the questions, the links and the text pages in design 25 to 29 |
 | `pages/sections.json` | the parts of the calculator page (`/meritpoang`, `/fragor` ...): address, menu word and title |
 | `pages/programs-text.json`, `pages/programs.json` | the programme pages (`/juristprogrammet` ...): the words, and the figures, which `tools/build_programs.py` makes from Truten's data |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
@@ -21,7 +21,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
 | `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
-| `css/d4.css`, `css/d7.css`, `css/d22.css` (25 to 28 build on it), `css/d25.css`, `css/d26.css`, `css/d27.css`, `css/d28.css` | what is special to each design |
+| `css/d4.css`, `css/d7.css`, `css/d22.css` (25 to 29 build on it), `css/d25.css`, `css/d26.css`, `css/d27.css`, `css/d28.css`, `css/d29.css` | what is special to each design |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -31,7 +31,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `icon-v4.svg` | number 23, a comma as three bars: the same two places while design 4 is showing at `/design` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
-**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them; `/28` is design 28 on its own,
+**The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them; `/29` is design 29 on its own,
 without circles.
 All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
 number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 to 21, 23 and 24 were dropped (Dec 2026) and nothing is renumbered.
@@ -41,7 +41,9 @@ programmes you stand between.
 25 is 22 with a dark blue line under the group names and separate, filled grade buttons. 26 is 25 with the group names on a light blue strip as well.
 27 is the top of 26 with the questions in tiles (several can be open), the programmes with 25's lines and 26's cards, in only three light shades (`css/d27.css`).
 28 is 27 with the programmes right under the calculator, each with what your number would have reached (`mine` in `js/app.js`), a pencil instead of "Ändra", and the grade buttons of 25.
-In 25 to 28 the links to the programmes and the texts are on the first page only.
+29 is 28 with an open row in yellow, the dark blue line under the merit points, and "Rensa allt" in the answer about saving.
+The guide for parents (`pages/en/parents.html`) is one page for every design: its `look` line says which one it is always shown in. Check its dates and CSN figures every year.
+In 25 to 29 the links to the programmes and the texts are on the first page only.
 **A change goes in the newest design only** (Stefanie, 24 Dec 2026): the older ones must stay as they were, so she can compare. Texts for some designs only
 go in a `<template data-new>` before the element they replace (`dress` in `js/app.js`).
 

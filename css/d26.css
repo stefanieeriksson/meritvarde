@@ -1,4 +1,4 @@
 /* css/d26.css: design 26, 25 with the name of each group on a light blue strip, with the dark blue line under it. */
-:is([data-d="26"],[data-d="27"],[data-d="28"]) .groups h3,[data-d="26"] .groups section:first-child h3{margin:0;padding:13px 24px 11px;background:#e3ebff}:is([data-d="26"],[data-d="27"],[data-d="28"]) .groups section:last-child{padding-bottom:0}
-:is([data-d="26"],[data-d="27"],[data-d="28"]) .g button,:is([data-d="26"],[data-d="27"],[data-d="28"]) .g button+button{border:0}:is([data-d="26"],[data-d="27"],[data-d="28"]) .rows5 li{padding-right:24px}
-@media(max-width:620px){:is([data-d="26"],[data-d="27"],[data-d="28"]) .groups h3,[data-d="26"] .groups section:first-child h3{padding-inline:16px}:is([data-d="26"],[data-d="27"],[data-d="28"]) .rows5 li{padding-right:16px}}
+:is([data-d="26"],[data-d="27"],[data-d="28"],[data-d="29"]) .groups h3,[data-d="26"] .groups section:first-child h3{margin:0;padding:13px 24px 11px;background:#e3ebff}:is([data-d="26"],[data-d="27"],[data-d="28"],[data-d="29"]) .groups section:last-child{padding-bottom:0}
+:is([data-d="26"],[data-d="27"],[data-d="28"],[data-d="29"]) .g button,:is([data-d="26"],[data-d="27"],[data-d="28"],[data-d="29"]) .g button+button{border:0}:is([data-d="26"],[data-d="27"],[data-d="28"],[data-d="29"]) .rows5 li{padding-right:24px}
+@media(max-width:620px){:is([data-d="26"],[data-d="27"],[data-d="28"],[data-d="29"]) .groups h3,[data-d="26"] .groups section:first-child h3{padding-inline:16px}:is([data-d="26"],[data-d="27"],[data-d="28"],[data-d="29"]) .rows5 li{padding-right:16px}}

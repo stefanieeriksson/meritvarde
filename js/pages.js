@@ -11,7 +11,7 @@
   function put(doc) {
     const was = root.lang; ['#intro', '#below'].forEach(q => { $(q).innerHTML = $(q, doc).innerHTML; }); $('#app').hidden = $('#app', doc).hidden;
     $('header nav').replaceWith(document.importNode($('header nav', doc), true)); $('header .mark').setAttribute('href', $('header .mark', doc).getAttribute('href'));
-    root.lang = doc.documentElement.lang; root.dataset.page = doc.documentElement.dataset.page; foot(); document.dispatchEvent(new Event('page'));
+    root.lang = doc.documentElement.lang; root.dataset.page = doc.documentElement.dataset.page; if (doc.documentElement.dataset.look) root.dataset.look = doc.documentElement.dataset.look; else delete root.dataset.look; foot(); document.dispatchEvent(new Event('page'));
     if (was !== root.lang) document.dispatchEvent(new Event('language'));
   }
   function set(p, doc) { // address, title, menu and the language link
