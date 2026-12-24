@@ -20,7 +20,7 @@ and time in view since the event before.
 | `year_picked` | Gy11 or Gy25 | `system` |
 | `programme_picked`, `orientation_picked` | | `system`, `programme`, `orientation` |
 | `grades_started` | the first grade | the same three |
-| `grades_done` | every course in the list has a grade | the same, `courses` (how many), `filled` ("Fill the rest" was used) |
+| `grades_done` | every course in the list has a grade | the same, `courses` (how many), `filled` (the most common grade at the top was used) |
 | `course_added` | | the same three, `course`, `how` (suggestion or search). A course that is not in our list is only "(not in our list)" |
 | `requirement_opened`, `calculation_opened` | | the same three |
 | `cleared` | everything is cleared | |

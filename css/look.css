@@ -83,9 +83,7 @@ h1{font-size:clamp(33px,5vw,50px);letter-spacing:-.03em}
 .more .chips+p{margin-top:14px}
 .rm{min-height:44px;margin-left:auto;padding:0 8px;border:0;background:none;color:var(--bad);font-weight:700}
 .rm:hover{text-decoration:underline}
-.fill{align-items:center;margin-top:12px;font-weight:700}
-.fill span{margin-right:4px}
-.fill .chip{min-width:44px;text-align:center}
+.rows5.most{margin-bottom:14px}
 .add5{margin-top:26px}
 .add5 h2{font-size:22px;margin-bottom:6px}
 .add5 form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
@@ -293,8 +291,6 @@ footer.site{max-width:1240px}
 :root .g [aria-pressed=true]{font-weight:750}
 :root .edit{font-weight:600}
 :root .add5 input{border-width:1px;border-color:var(--line2);font-weight:500}
-:root .fill{margin-top:16px}
-:root .fill .chip{background:#fff;border-color:var(--line2)}
 @media(max-width:800px){
   :root .top5{grid-template-columns:minmax(0,1fr)}
   :root .land svg{height:130px}
@@ -324,8 +320,6 @@ footer.site{max-width:1240px}
 .mean .hint{margin-top:8px}
 :root .mean .lack{color:var(--on-butter3);font-weight:650}
 @media(max-width:620px){
-  :root .fill span{width:100%;margin:0}
-  :root .fill .chip{flex:1}
   :root .need .chips{display:grid;grid-template-columns:minmax(0,1fr)}
 }
 /* the texts under the calculator: heading to the left, and shown as steps, sums and lists */
@@ -516,7 +510,7 @@ footer.site{max-width:1240px}
 :root .g button:not([aria-pressed=true]),:root .chosen button:is(:hover,[aria-expanded=true]),:root .give em,:root :is(.chip,.year button):not([aria-pressed=true]):hover{background:var(--mid)}
 :root .q h3~h3+.chips .chip:not([aria-pressed=true]):hover{background:var(--butter)}
 :root .g button:hover{box-shadow:inset 0 0 0 2px var(--acc)}
-:root :is(.how section,.add5 input,.fill .chip){border-color:var(--line)}
+:root :is(.how section,.add5 input){border-color:var(--line)}
 :root .prog21 td.dot i,:root .bars:not(.range) i{background:linear-gradient(var(--acc) 0 0) 0/var(--p) 100% no-repeat var(--line)}
 :root .range i,:root .years li:not(:last-child) i:not(.one){background:var(--line)}
 /* the questions: two columns that don't move each other, and several can be open */

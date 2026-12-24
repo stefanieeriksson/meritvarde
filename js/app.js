@@ -28,7 +28,8 @@
     const p = prog(), T = st(), old = {}, sum = {}, common = p ? shared(p) : 0; T.rows.forEach(r => { if (r.g) old[r.s] = r; });
     const i = p && p.inr && p.inr.find(x => x.n === T.inr);
     [p && p.s, i && i.s].filter(Boolean).forEach(o => Object.keys(o).forEach(k => { sum[k] = (sum[k] || 0) + o[k]; }));
-    T.rows = Object.keys(sum).map((k, n) => ({ s: k, p: sum[k], g: '', k: n < common ? 0 : p.s[k] ? 1 : 2, ...(old[k] && { g: old[k].g, e: old[k].e, f: old[k].f }) }));
+    T.rows = Object.keys(sum).map((k, n) => ({ s: k, p: sum[k], g: '', k: n < common ? 0 : p.s[k] ? 1 : 2, ...(old[k] && { g: old[k].g, e: old[k].e, f: old[k].f, m: old[k].m }) }));
+    if (T.most) most(T.most); // another programme: its courses get the most common grade too
   }
 
   /* ---------- the results ---------- */
@@ -155,7 +156,9 @@
       (can.sp ? '<div class="chips"><button type="button" class="chip" data-setr="sp:' + (T.sp ? 0 : 1) + '" aria-pressed="' + !!T.sp + '">' + (can.ma ? L('Kräver språk också', 'Requires a language too') : L('Kräver språk', 'Requires a language')) + '<small>' + E(both(sp)) + '</small></button></div>' : '') + '<p class="hint">' + L('Så brukar det se ut. Står det något annat på utbildningens sida är det det som gäller.', 'This is how it usually is. If the programme\'s own page says something else, go by that.') + '</p><button type="button" class="done" data-nd="0">' + L('Klar', 'Done') + '</button></div>';
   }
   const workBox = c => c.pts ? fold('work', L('Visa uträkningen', 'Show the calculation'), '<table><tbody>' + split(st().rows, S.y).filter(r => r.g).map(r => '<tr><td>' + E(r.s) + (r.last ? L(', nivån med F', ', the level with the F') : '') + '</td><td>' + num(V[r.g], 1) + ' × ' + r.p + '</td><td>' + int(V[r.g] * r.p) + '</td></tr>').join('') + '</tbody><tfoot><tr><td colspan="2">' + L('Summan av allt', 'Everything added up') + '</td><td>' + int(c.sum) + '</td></tr><tr><td colspan="2">' + L('Delat med ', 'Divided by ') + int(c.pts) + L(' poäng', ' points') + '</td><td>' + num(c.avg) + '</td></tr><tr><td colspan="2">' + L('Meritpoäng', 'Merit points') + '</td><td>+' + num(c.merit, 1) + '</td></tr><tr><td colspan="2">' + L('Ditt meritvärde', 'Your meritvärde') + '</td><td>' + num(c.total) + '</td></tr></tfoot></table>') : '';
-  const fillBox = () => st().rows.some(r => !r.g) ? '<div class="chips fill"><span>' + L('Fyll resten med', 'Fill the rest with') + '</span>' + ['A', 'B', 'C', 'D', 'E'].map(g => '<button type="button" class="chip" data-fill="' + g + '">' + g + '</button>').join('') + '</div>' : '';
+// The most common grade goes on every course in one click (r.m), and the student changes the ones that differ. A grade set by hand is never touched.
+  const mostBox = () => '<ul class="rows5 most"><li><div class="nm"><b>' + L('I de flesta ' + words() + ' har jag', 'In most ' + words() + ' I have') + '</b></div><div class="g" role="group" aria-label="' + L('Vanligaste betyget', 'Most common grade') + '">' + G.map(g => '<button type="button" data-most="' + g + '" aria-pressed="' + (st().most === g) + '"><b>' + g + '</b></button>').join('') + '</div></li></ul>';
+  function most(g) { const T = st(); T.most = g; T.rows.forEach(r => { if (!r.g || r.m) { r.g = g; r.m = 1; delete r.e; delete r.f; } }); }
   const BIN = .25, LO = 10, HI = 22.5;
   function land(mv) {
     const n = Math.round((HI - LO) / BIN), bins = Array(n).fill(0); D.adm.p.forEach(x => { if (x[3]) bins[Math.max(0, Math.min(n - 1, Math.floor((x[3] - LO) / BIN)))]++; });
@@ -171,7 +174,7 @@
   function view() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
-    return choose() + top(c, on, true) + '<div class="cols"><div><h2>' + L('Dina betyg', 'Your grades') + '</h2>' + note() + grouped(T) + fillBox() + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
+    return choose() + top(c, on, true) + '<div class="cols"><div><h2>' + L('Dina betyg', 'Your grades') + '</h2>' + note() + mostBox() + grouped(T) + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
   const soft = n => E(n).replace(/(\S)program/g, '$1&shy;program'); // long names break before "programmet"
@@ -236,7 +239,7 @@
     const at = () => app.querySelector('.add5').getBoundingClientRect().top, was = at(), typed = !e.isTrusted; if (!typed) document.activeElement.blur();
     S.added = name; done(typed ? '[data-more]' : null); delete S.added; save(); window.scrollBy({ top: at() - was, behavior: 'instant' });
   }
-  function setTo(r, g) { r.g = g; if (g !== 'F') { delete r.e; delete r.f; } }
+  function setTo(r, g) { r.g = g; delete r.m; if (g !== 'F') { delete r.e; delete r.f; } }
   function setGrade(i, g, viaKey) {
     const r = st().rows[i]; if (!r) return; setTo(r, r.g === g && !viaKey ? '' : g); if (canSplit(r)) S.fo = i;
     done(viaKey ? '[data-g="' + Math.min(i + 1, st().rows.length - 1) + ':' + g + '"]' : null); // typing a letter goes on to the next row
@@ -257,10 +260,10 @@
     else if (q.setp) { const [i, v] = q.setp.split(':'); T.rows[+i].p = +v; if (T.rows[+i].f >= +v) delete T.rows[+i].f; done(); }
     else if (q.setl) { const i = q.setl.indexOf(':'); T.rows[+q.setl.slice(0, i)].s = q.setl.slice(i + 1); done(); }
     else if (q.setr) { const [k, v] = q.setr.split(':'); T[k] = +v; done(); }
-    else if (q.was) { const [i, g] = q.was.split(':'), r = T.rows[+i]; r.e = g; if (!r.f || r.f >= r.p) r.f = r.p > 100 ? 100 : 50; S.fo = -1; done(); }
+    else if (q.was) { const [i, g] = q.was.split(':'), r = T.rows[+i]; r.e = g; delete r.m; if (!r.f || r.f >= r.p) r.f = r.p > 100 ? 100 : 50; S.fo = -1; done(); }
     else if (q.fp) { const [i, v] = q.fp.split(':'); T.rows[+i].f = +v; S.fo = +i; done(); }
     else if (q.fo) { S.fo = +q.fo; done(); }
-    else if (q.fill) { T.rows.forEach(r => { if (!r.g) r.g = q.fill; }); filled = true; done(); }
+    else if (q.most) { const at = () => app.querySelector('.most').getBoundingClientRect().top, was = at(); most(q.most); filled = true; done(); window.scrollBy({ top: at() - was, behavior: 'instant' }); } // the number above grows: keep the buttons under the finger
     else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); added(both(LEVELS[S.y][+q.lev][2]), e); window.track('course_added', { ...which(), course: LEVELS[S.y][+q.lev][2], how: 'suggestion' }); }
     else if (q.addc) { const known = D.gy[S.y].add.concat(LANGS[S.y], LEVELS[S.y].map(x => x[0])).includes(q.addc); window.track('course_added', { ...which(), course: known ? q.addc : '(not in our list)', how: 'search' }); addCourse(q.addc, 100); added(both(q.addc), e); }
     else if (q.g) { const [i, g] = q.g.split(':'); setGrade(+i, g); }
