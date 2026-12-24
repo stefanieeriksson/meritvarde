@@ -15,7 +15,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `pages/parents/<code>.txt` | the guide for parents in Arabic, Persian/Dari, Somali, Turkish, Telugu, Tamil and Hindi, at `/en/parents/<code>`: only the words, one line per text in the same order as in `pages/en/parents.html` |
 | `pages/sections.json` | the parts of the calculator page (`/meritpoang`, `/fragor` ...): address, menu word and title |
 | `pages/programs-text.json`, `pages/programs.json` | the programme pages (`/juristprogrammet` ...): the words, and the figures, which `tools/build_programs.py` makes from Truten's data |
-| `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
+| `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket: `api.skolverket.se/syllabus/v1/programs/SA`). Gy11 is as for those who started in autumn 2023 or 2024. `"old"` hides a programme from the list but keeps it for grades that are already saved |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
 | `js/rules.js` | the rules for the calculation. The original; Truten (repo `syv`, `js/merit.js`) has the same rules |
@@ -49,8 +49,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 **Saved in the browser only** (localStorage): the grades, in `meritvarde.v1`. No cookies.
 
 **Before launch:** set `LAUNCHED` to true in `tools/build.js`, change `TRUTEN`
-in `js/app.js` to Truten's live address, add Google Analytics (its own property), fill in the missing Gy11 programmes (SA and TE lack
-orientations; BF, EE, FT, FS, IN, NB and RL use the shared list), and update the admission figures once a year.
+in `js/app.js` to Truten's live address, add Google Analytics (its own property), and update the admission figures once a year.
 
 **Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the pages are in `pages/sv` and `pages/en`, joined by their
 `other` line. Course names are always saved in Swedish.
