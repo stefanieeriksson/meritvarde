@@ -1,29 +1,30 @@
-<!-- pages/en/good-meritvarde.html: the text at /en/good-meritvarde. The lines with a colon are read by tools/build.js. -->
+<!-- pages/en/good-meritvarde.html: the text at /en/good-meritvarde. The lines below are read by tools/build.js; "say" is the line under the link to the page. -->
 <!-- address: /en/good-meritvarde -->
 <!-- other: /bra-meritvarde -->
 <!-- short: What is a good number? -->
 <!-- title: What is a good meritvärde? The maximum, 340 and 22.5 -->
 <!-- description: What is a good meritvärde for university in Sweden, what is the maximum, and why do some people say 340 and others 22.5? With the numbers from last autumn. -->
+<!-- say: What each number gets you. -->
 <h1>What is a good meritvärde?</h1>
-<p class="lede">A good one is one that gets you in where you want to go. For university the maximum is 22.5, and many programmes need far less.</p>
 <!-- text -->
+<p class="lede say">A good one is one that gets you in where you want to go. Many programmes need far less than the maximum.</p>
+<div class="facts"><div><small>The most you can have</small><b>22.5</b><span>A in everything, plus 2.5 merit points</span></div><div><small>Programmes last autumn</small><b>{{all}}</b><span>to choose from</span></div><div><small>Everyone got in</small><b>{{zero}}</b><span>programmes, if they were eligible</span></div></div>
+<div class="how">
+<section>
 <h2>What does each number get you?</h2>
-<p>There were {{all}} programmes last autumn. This is how many would have let you in, if you were eligible:</p>
-<div class="tbl"><table>
-<thead><tr><th scope="col">Meritvärde</th><th scope="col">About the same as</th><th scope="col">Programmes</th></tr></thead>
-<tbody>
-<tr><td>12.5</td><td>D in everything</td><td>{{reach:12.5}}</td></tr>
-<tr><td>15</td><td>C in everything</td><td>{{reach:15}}</td></tr>
-<tr><td>17.5</td><td>B in everything</td><td>{{reach:17.5}}</td></tr>
-<tr><td>20</td><td>A in everything, or B in everything and full merit points</td><td>{{reach:20}}</td></tr>
-</tbody></table></div>
-<p class="hint">Autumn 2026, second selection, from UHR. At {{zero}} of the programmes everyone who was eligible got in.</p>
-<h2>What is the maximum?</h2>
-<p>22.5 for university: 20 for A in everything, plus at most 2.5 merit points.</p>
+<p>This is how many of the programmes would have let you in last autumn, if you were eligible:</p>
+<ol class="bars"><li><span><b>12.5</b><small>D in everything</small></span><i style="--p:{{share:12.5}}%"></i><em>{{reach:12.5}}</em></li><li><span><b>15</b><small>C in everything</small></span><i style="--p:{{share:15}}%"></i><em>{{reach:15}}</em></li><li><span><b>17.5</b><small>B in everything</small></span><i style="--p:{{share:17.5}}%"></i><em>{{reach:17.5}}</em></li><li><span><b>20</b><small>A in everything, or B and full merit points</small></span><i style="--p:{{share:20}}%"></i><em>{{reach:20}}</em></li></ol>
+<p class="hint">Autumn 2026, second selection, from UHR.</p>
+</section>
+<section>
+<h2>Some examples</h2>
+<p>This is what each number was enough for last autumn, at the easiest place:</p>
+<ul class="ex"><li><b>12.5</b>{{examples:-1:12.5}}</li><li><b>15</b>{{examples:12.5:15}}</li><li><b>17.5</b>{{examples:15:17.5}}</li><li><b>20</b>{{examples:17.5:20}}</li><li><b>More than 20</b>{{examples:20:22.5}}</li></ul>
+<p class="hint">The most popular places take more. Each programme has a page with every school. The number is not enough on its own: the required courses must be passed too.</p>
+</section>
+<section>
 <h2>Why do some people say 340?</h2>
 <p>There are two different numbers with the same name.</p>
-<div class="tbl"><table>
-<thead><tr><th scope="col">When you apply to</th><th scope="col">Grades from</th><th scope="col">Maximum</th></tr></thead>
-<tbody><tr><td>Gymnasium</td><td>Year 9. The 16 best grades are added up</td><td>320, or 340 with a modern language</td></tr><tr><td>University</td><td>Gymnasium. An average, plus merit points</td><td>22.5</td></tr></tbody>
-</table></div>
-<p>The calculator on this page is for university.</p>
+<div class="either"><div><small>To get into gymnasium</small><b>340</b><p>The 16 best grades from year 9 are added up. The most is 320, or 340 with a modern language.</p></div><div><small>To get into university</small><b>22.5</b><p>An average of the grades from gymnasium, plus merit points. This is the one we calculate here.</p></div></div>
+</section>
+</div>

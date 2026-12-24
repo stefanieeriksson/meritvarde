@@ -4,14 +4,14 @@
 (function () {
   'use strict';
   const root = document.documentElement, PAGES = window.PAGES, $ = (q, d) => (d || document).querySelector(q), docs = {}, N = ' | Meritvärde.nu';
-  const path = () => location.pathname.replace(/(.)\/$/, '$1'), stay = /^\/(design|truten|subject|\d+)$/.test(path()); // at these the address stays, and with it the circles, the design or Truten
+  const path = () => location.pathname.replace(/(.)\/$/, '$1'), stay = /^\/(truten|subject)$/.test(path()); // at these the address stays, and with it Truten or the groups by subject
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, view = p => PAGES[p][1] || p; // the page an address belongs to
   let cur = stay ? '/' : path(), turn = 0, moved = false; // moved: the visitor has scrolled, so don't pull the page back when the calculator has loaded
   const load = p => docs[p] || (docs[p] = fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.text(); }).then(t => new DOMParser().parseFromString(t, 'text/html')).catch(e => { delete docs[p]; throw e; }));
   function put(doc) {
     const was = root.lang; ['#intro', '#below'].forEach(q => { $(q).innerHTML = $(q, doc).innerHTML; }); $('#app').hidden = $('#app', doc).hidden;
     $('header nav').replaceWith(document.importNode($('header nav', doc), true)); $('header .mark').setAttribute('href', $('header .mark', doc).getAttribute('href'));
-    root.lang = doc.documentElement.lang; root.dir = doc.documentElement.dir; root.dataset.page = doc.documentElement.dataset.page; if (doc.documentElement.dataset.look) root.dataset.look = doc.documentElement.dataset.look; else delete root.dataset.look; foot(); document.dispatchEvent(new Event('page'));
+    root.lang = doc.documentElement.lang; root.dir = doc.documentElement.dir; root.dataset.page = doc.documentElement.dataset.page; root.className = doc.documentElement.className; foot(); document.dispatchEvent(new Event('page'));
     if (was !== root.lang) document.dispatchEvent(new Event('language'));
   }
   function set(p, doc) { // address, title, menu and the language link

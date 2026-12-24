@@ -1,4 +1,4 @@
-<!-- pages/sv/index.html: the text at /. The lines with a colon are read by tools/build.js; "below" is what comes under the calculator. -->
+<!-- pages/sv/index.html: the calculator page, /. What comes under the calculator is after "text"; the build puts in the links to the programmes and the texts. The lines below are read by tools/build.js. -->
 <!-- address: / -->
 <!-- other: /en -->
 <!-- short: Räkna ut -->
@@ -7,48 +7,53 @@
 <h1>Räkna ut ditt meritvärde</h1>
 <p class="lede">Sätt dina gymnasiebetyg, så räknar vi ihop dem med meritpoängen och visar vad siffran räcker till på högskolan.</p>
 <!-- text -->
-
-<!-- below -->
-<article class="info">
+<article class="how">
+{{programmes}}
 <section id="sa-raknas-det">
 <h2>Så räknas meritvärdet</h2>
-<p>Meritvärdet är siffran du söker till högskolan med. Det är ditt jämförelsetal plus dina meritpoäng, och kan bli högst 22,5.</p>
-<p>Varje betyg har ett värde: A är 20, B är 17,5, C är 15, D är 12,5, E är 10 och F är 0. Gångra värdet med poängen för kursen eller ämnet, lägg ihop allt och dela med alla poäng. Är summan 34 000 och du har 2 400 poäng blir jämförelsetalet 14,17. Gymnasiearbetet räknas inte med. <a href="/rakna-ut-sjalv">Ett exempel, steg för steg.</a></p>
+<p>Varje betyg har ett värde. Gångra det med poängen för kursen eller ämnet, lägg ihop allt och dela med alla poäng. Då har du ditt jämförelsetal.</p>
+<ol class="scale"><li style="--v:20"><b>A</b><span>20</span></li><li style="--v:17.5"><b>B</b><span>17,5</span></li><li style="--v:15"><b>C</b><span>15</span></li><li style="--v:12.5"><b>D</b><span>12,5</span></li><li style="--v:10"><b>E</b><span>10</span></li><li style="--v:0"><b>F</b><span>0</span></li></ol>
+<p>Lägg till meritpoängen, så har du meritvärdet. Det kan bli högst 22,5.</p>
+<div class="sums"><p><b>14,17</b><span>Jämförelsetal</span><small>34 000 delat med 2 400 poäng</small></p><i>+</i><p><b>1,50</b><span>Meritpoäng</span><small>från Moderna språk 3 och&nbsp;4</small></p><i>=</i><p><b>15,67</b><span>Meritvärde</span><small>siffran du söker med</small></p></div>
+<p>Gymnasiearbetet räknas inte med. <a href="/rakna-ut-sjalv">Ett exempel, steg för steg.</a></p>
 </section>
 <section id="meritpoang">
 <h2>Meritpoäng</h2>
-<p>Du kan få högst 2,5 meritpoäng: upp till 1,5 för språk, 1,5 för matte och 1,0 för engelska. Det räcker att du är godkänd: ett E ger lika många meritpoäng som ett A. Det som krävs för att vara behörig till utbildningen ger inga meritpoäng.</p>
-<div class="tbl"><table>
-<thead><tr><th scope="col">Kurs (Gy11)</th><th scope="col">Nivå (Gy25)</th><th scope="col">Meritpoäng</th></tr></thead>
-<tbody>
-<tr><td>Engelska 7</td><td>Engelska nivå 3</td><td>1,0</td></tr>
-<tr><td>Matematik 2</td><td>Matematik nivå 2</td><td>0,5</td></tr>
-<tr><td>Matematik 3</td><td>Matematik – fortsättning nivå 1</td><td>0,5</td></tr>
-<tr><td>Matematik 4</td><td>Matematik – fortsättning nivå 2</td><td>0,5</td></tr>
-<tr><td>Matematik 5</td><td>Matematik – fördjupning nivå 1</td><td>1,0</td></tr>
-<tr><td>Moderna språk 3</td><td>Moderna språk – fortsättning nivå 1</td><td>0,5</td></tr>
-<tr><td>Moderna språk 4</td><td>Moderna språk – fortsättning nivå 2</td><td>1,0</td></tr>
-<tr><td>Moderna språk 5</td><td>Moderna språk – fördjupning nivå 1</td><td>0,5</td></tr>
-</tbody></table></div>
+<p>Du kan få högst 2,5 meritpoäng sammanlagt. Det räcker att du är godkänd: ett E ger lika många meritpoäng som ett A. Det som krävs för att vara behörig till utbildningen ger inga meritpoäng.</p>
+<div class="give">
+<div><h3>Språk<small>högst 1,5</small></h3><ul><li><span><b>Moderna språk 3</b><small>Moderna språk – fortsättning nivå&nbsp;1</small></span><em>0,5</em></li><li><span><b>Moderna språk 4</b><small>Moderna språk – fortsättning nivå&nbsp;2</small></span><em>1,0</em></li><li><span><b>Moderna språk 5</b><small>Moderna språk – fördjupning nivå&nbsp;1</small></span><em>0,5</em></li></ul></div>
+<div><h3>Matte<small>högst 1,5</small></h3><ul><li><span><b>Matematik 2</b><small>Matematik nivå&nbsp;2</small></span><em>0,5</em></li><li><span><b>Matematik 3</b><small>Matematik – fortsättning nivå&nbsp;1</small></span><em>0,5</em></li><li><span><b>Matematik 4</b><small>Matematik – fortsättning nivå&nbsp;2</small></span><em>0,5</em></li><li><span><b>Matematik 5</b><small>Matematik – fördjupning nivå&nbsp;1</small></span><em>1,0</em></li></ul></div>
+<div><h3>Engelska<small>högst 1,0</small></h3><ul><li><span><b>Engelska 7</b><small>Engelska nivå&nbsp;3</small></span><em>1,0</em></li></ul></div>
+</div>
+<p class="hint">Överst står kursen i Gy11, under den nivån i Gy25.</p>
 </section>
 <section>
 <h2>Kursbetyg eller ämnesbetyg?</h2>
-<p>Började du gymnasiet hösten 2024 eller tidigare har du kursbetyg (Gy11): ett betyg för varje kurs. Började du hösten 2025 eller senare får du ämnesbetyg (Gy25): ett betyg för hela ämnet, och klarar du en högre nivå ersätter det betyget nivåerna under.</p>
+<div class="either"><div><small>Började 2024 eller tidigare</small><h3>Kursbetyg (Gy11)</h3><p>Ett betyg för varje kurs.</p></div><div><small>Började 2025 eller senare</small><h3>Ämnesbetyg (Gy25)</h3><p>Ett betyg för hela ämnet. Klarar du en högre nivå ersätter det betyget nivåerna under.</p></div></div>
 </section>
 <section id="fragor">
 <h2>Vanliga frågor</h2>
-<details><summary>Hur högt kan meritvärdet bli?</summary><p>22,5. Det är A i allt, som ger 20, plus 2,5 meritpoäng.</p></details>
-<details><summary>Vad är skillnaden på jämförelsetal och meritvärde?</summary><p>Jämförelsetalet är snittet på dina betyg. Meritvärdet är jämförelsetalet plus <a href="/meritpoang">meritpoängen</a>.</p></details>
+<div class="faq">
+<div><h3>Meritvärdet</h3>
+<details><summary>Hur högt kan meritvärdet bli?</summary><p>22,5. Det är A i allt, som ger 20, plus 2,5 meritpoäng. De flesta program kräver mycket mindre.</p><p class="go"><a href="/bra-meritvarde">Vad är ett bra meritvärde?</a></p></details>
+<details><summary>Vad är skillnaden på jämförelsetal och meritvärde?</summary><p>Jämförelsetalet är snittet på dina betyg. Meritvärdet är jämförelsetalet plus meritpoängen.</p><p class="go"><a href="/rakna-ut-sjalv">Så räknar du själv</a></p></details>
 <details><summary>Är meritpoäng och meritvärde samma sak?</summary><p>Nej, även om många säger meritpoäng om båda. Meritvärdet är hela siffran du söker med, högst 22,5. Meritpoängen är de extra poängen i den, högst 2,5.</p></details>
-<details><summary>Vilka kurser ger meritpoäng?</summary><p>Engelska 7, Matematik 2 till 5 och Moderna språk 3 till 5, eller motsvarande nivåer i Gy25. Det räcker att du är godkänd: ett E ger lika många meritpoäng som ett A. <a href="/meritpoang">Tabellen visar hur mycket varje kurs ger.</a></p></details>
-<details><summary>Hur många meritpoäng kan man få?</summary><p>Högst 2,5: upp till 1,0 för engelska, 1,5 för matte och 1,5 för språk. Engelska 7 och Moderna språk 3 och 4 räcker hela vägen, om utbildningen inte kräver dem.</p></details>
-<details><summary>Varför får jag inga meritpoäng för en kurs?</summary><p>Antingen krävs kursen för att du ska vara behörig till utbildningen, eller så har du nått taket i ämnet. Ett F ger inte heller några meritpoäng.</p></details>
-<details><summary>Kan jag ha olika meritvärden till olika utbildningar?</summary><p>Ja. Kurser som krävs för en utbildning ger inga meritpoäng dit, men kan ge det någon annanstans. Därför frågar vi vad utbildningen kräver.</p></details>
-<details><summary>Räknas ett F?</summary><p>Ja, ett F i examen räknas som 0 och drar ner snittet. Med ämnesbetyg (Gy25) gäller F bara nivån du fick det på: har du C på nivå 2 och F på nivå 3 räknas C på 200 poäng och F på 100.</p></details>
+<details><summary>Vad behöver man för att komma in?</summary><p>Olika utbildningar och orter har olika gränser. Läkare, psykolog och jurist hör till de svåraste att komma in på, medan många andra tar in alla som är behöriga. I räknaren jämför vi med förra hösten. Det är en ledtråd, inget löfte.</p><p class="go"><a href="/vilka-betyg-kravs">Betyg för läkare, jurist med flera</a></p></details>
+<details><summary>Varför ändras gränsen varje år?</summary><p>Alla som söker med betyg ställs i ordning efter meritvärde, och alla som söker med högskoleprovet efter sitt provresultat. Platserna delas ut uppifrån tills de är slut. Den sista som kommer in sätter gränsen. Söker fler med höga betyg eller provresultat går den upp. Söker färre går den ner.</p></details>
+<details><summary>Gäller det här meritvärdet till gymnasiet också?</summary><p>Nej. När du söker till gymnasiet med betyg från nian räknas meritvärdet på ett annat sätt och kan bli 340.</p><p class="go"><a href="/bra-meritvarde">Skillnaden på 340 och 22,5</a></p></details>
+</div>
+<div><h3>Meritpoäng</h3>
+<details><summary>Vilka kurser ger meritpoäng?</summary><p>Engelska 7, Matematik 2 till 5 och Moderna språk 3 till 5, eller motsvarande nivåer i Gy25. Det räcker att du är godkänd: ett E ger lika många meritpoäng som ett A.</p></details>
+<details><summary>Varför får jag inga meritpoäng för en kurs?</summary><p>Antingen krävs kursen för att du ska vara behörig till utbildningen, eller så har du nått taket i ämnet. Ett F ger inte heller några meritpoäng.</p><p class="go"><a href="/kurser-som-ger-meritpoang">Alla kurser med meritpoäng</a></p></details>
+<details><summary>Kan jag ha olika meritvärden till olika utbildningar?</summary><p>Ja. Kurser som krävs för en utbildning ger inga meritpoäng dit, som matte till civilingenjör, men kan ge det någon annanstans. Därför frågar vi vad utbildningen kräver.</p><p class="go"><a href="/civilingenjor">Komma in på civilingenjör</a></p></details>
+</div>
+<div><h3>Dina betyg</h3>
+<details><summary>Räknas ett F?</summary><p>Ja, ett F i examen räknas som 0 och drar ner snittet, men du kan komma in ändå. Med ämnesbetyg (Gy25) gäller F bara nivån du fick det på: har du C på nivå 2 och F på nivå 3 räknas C på 200 poäng och F på 100.</p><p class="go"><a href="/f-i-betyg">Komma in med F</a></p></details>
 <details><summary>Hur räknas extra kurser?</summary><p>Utökade kurser räknas bara med om de krävs för behörighet eller ger meritpoäng.</p></details>
-<details><summary>Gäller det här meritvärdet till gymnasiet också?</summary><p>Nej. När du söker till gymnasiet med betyg från nian räknas meritvärdet på ett annat sätt.</p></details>
-<details><summary>Vad behöver man för att komma in?</summary><p>Det beror på hur många som söker, så gränsen ändras varje gång. I räknaren jämför vi med förra hösten. Det är en ledtråd, inget löfte.</p></details>
-<details><summary>Sparar ni mina betyg?</summary><p>Nej, de sparas bara i din egen webbläsare. Du kan ta bort dem med "Rensa allt" under dina betyg.</p></details>
+<details><summary>Sparar ni mina betyg?</summary><p>Nej. Allt finns bara i din egen webbläsare, och betygen skickas aldrig till oss. Vi frågar inte efter namn, mejl eller personnummer, så vi vet inte vem du är.</p><p class="wipe"><button type="button" data-wipe>Rensa allt från min webbläsare</button> <span role="status"></span></p></details>
+</div>
+</div>
 </section>
+{{texts}}
 <p class="src">Det här är en uppskattning, inte ett besked. Kolla mot <a href="https://www.antagning.se/">antagning.se</a> innan du söker. Reglerna kommer från högskoleförordningen, UHR och antagning.se, kurserna från Skolverket. Antagningspoängen är UHR:s från hösten 2026, urval 2.</p>
 </article>

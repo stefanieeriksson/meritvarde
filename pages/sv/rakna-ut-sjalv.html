@@ -1,36 +1,46 @@
-<!-- pages/sv/rakna-ut-sjalv.html: the text at /rakna-ut-sjalv. The lines with a colon are read by tools/build.js. -->
+<!-- pages/sv/rakna-ut-sjalv.html: the text at /rakna-ut-sjalv. The lines below are read by tools/build.js; "say" is the line under the link to the page. -->
 <!-- address: /rakna-ut-sjalv -->
 <!-- other: /en/swedish-gymnasium-points -->
 <!-- short: Så räknas det -->
 <!-- title: Så räknar du ut meritvärde och jämförelsetal, steg för steg -->
 <!-- description: Så räknar du ut ditt jämförelsetal och meritvärde från gymnasiet till högskolan, steg för steg och med exempel. För både kursbetyg (Gy11) och ämnesbetyg (Gy25). -->
+<!-- say: Steg för steg, med ett exempel. -->
 <h1>Så räknar du ut ditt meritvärde</h1>
-<p class="lede">Meritvärdet är ditt jämförelsetal plus dina meritpoäng. Det kan bli högst 22,5: 20 för betygen och 2,5 för meritpoängen.</p>
 <!-- text -->
+<p class="lede say">Meritvärdet är snittet på dina betyg plus dina meritpoäng. Så här räknar du ut det för hand.</p>
+<div class="how">
+<section>
 <h2>Vad är betygen värda?</h2>
-<div class="tbl small"><table>
-<thead><tr><th scope="col">Betyg</th><th scope="col">Värde</th></tr></thead>
-<tbody><tr><td>A</td><td>20</td></tr><tr><td>B</td><td>17,5</td></tr><tr><td>C</td><td>15</td></tr><tr><td>D</td><td>12,5</td></tr><tr><td>E</td><td>10</td></tr><tr><td>F</td><td>0</td></tr></tbody>
-</table></div>
-<h2>Hur räknar man ut jämförelsetalet?</h2>
-<ol>
-<li>Gångra betygets värde med poängen för kursen eller ämnet. En kurs på 100 poäng väger alltså dubbelt så tungt som en på 50.</li>
-<li>Lägg ihop allt.</li>
-<li>Dela med alla poäng. Svaret skrivs med två decimaler.</li>
-</ol>
+<ol class="scale"><li style="--v:20"><b>A</b><span>20</span></li><li style="--v:17.5"><b>B</b><span>17,5</span></li><li style="--v:15"><b>C</b><span>15</span></li><li style="--v:12.5"><b>D</b><span>12,5</span></li><li style="--v:10"><b>E</b><span>10</span></li><li style="--v:0"><b>F</b><span>0</span></li></ol>
+</section>
+<section>
+<h2>Så räknar du snittet</h2>
+<ol class="steps"><li><h3>Gångra</h3><p>Betygets värde gånger poängen för kursen eller ämnet. En kurs på 100 poäng väger dubbelt så tungt som en på 50.</p></li><li><h3>Lägg ihop</h3><p>Gör det för allt du har betyg i och lägg ihop svaren.</p></li><li><h3>Dela</h3><p>Dela med alla poäng. Svaret skrivs med två decimaler och kallas jämförelsetal.</p></li></ol>
+</section>
+<section>
 <h2>Ett exempel</h2>
 <div class="tbl"><table>
 <thead><tr><th scope="col">Kurs</th><th scope="col">Betyg och poäng</th><th scope="col">Blir</th></tr></thead>
-<tbody><tr><td>Engelska 6</td><td>B, 17,5 × 100</td><td>1 750</td></tr><tr><td>Historia 1b</td><td>C, 15 × 100</td><td>1 500</td></tr><tr><td>Religionskunskap 1</td><td>A, 20 × 50</td><td>1 000</td></tr><tr><td><b>Ihop</b></td><td>250 poäng</td><td><b>4 250</b></td></tr></tbody>
-</table></div>
-<p>4 250 delat med 250 är 17,00. Det är jämförelsetalet. På riktigt gör du samma sak med alla dina kurser, ofta runt 2 400 poäng.</p>
+<tbody>
+<tr><td>Engelska 6</td><td>B, 17,5 × 100</td><td>1 750</td></tr>
+<tr><td>Historia 1b</td><td>C, 15 × 100</td><td>1 500</td></tr>
+<tr><td>Religionskunskap 1</td><td>A, 20 × 50</td><td>1 000</td></tr>
+<tr><td>Ihop</td><td>250 poäng</td><td>4 250</td></tr>
+</tbody></table></div>
+<p>4 250 delat med 250 är 17,00. På riktigt gör du samma sak med alla dina kurser, ofta runt 2 400 poäng.</p>
+</section>
+<section>
 <h2>Sen kommer meritpoängen</h2>
-<p>Har du läst mer matte, engelska eller språk än vad utbildningen kräver kan du få upp till 2,5 poäng till. Med 17,00 och 1,5 meritpoäng blir meritvärdet 18,50. <a href="/kurser-som-ger-meritpoang">Här ser du vilka kurser som ger meritpoäng.</a></p>
+<p>Har du läst mer matte, engelska eller språk än vad utbildningen kräver kan du få upp till 2,5 poäng till.</p>
+<div class="sums"><p><b>17,00</b><span>Jämförelsetal</span><small>från exemplet</small></p><i>+</i><p><b>1,50</b><span>Meritpoäng</span><small>till exempel för språk</small></p><i>=</i><p><b>18,50</b><span>Meritvärde</span><small>siffran du söker med</small></p></div>
+<p><a href="/kurser-som-ger-meritpoang">Kurserna som ger meritpoäng.</a></p>
+</section>
+<section>
 <h2>Vad räknas inte med?</h2>
-<ul>
-<li>Gymnasiearbetet. Det måste vara godkänt, men det ingår inte i snittet.</li>
-<li>Utökade kurser, alltså sådant du läst utöver ditt program. De räknas bara med om de krävs för behörighet eller ger meritpoäng.</li>
-</ul>
-<p>Ett F i examen räknas däremot med, som 0.</p>
+<div class="either three"><div><small>Gymnasiearbetet</small><p>Det måste vara godkänt, men det ingår inte i snittet.</p></div><div><small>Utökade kurser</small><p>Sådant du läst utöver ditt program räknas bara med om det krävs för behörighet eller ger meritpoäng.</p></div><div><small>Ett F i examen</small><p>Det räknas med, som 0.</p></div></div>
+</section>
+<section>
 <h2>Kursbetyg eller ämnesbetyg?</h2>
 <p>Började du gymnasiet hösten 2024 eller tidigare har du kursbetyg (Gy11). Började du hösten 2025 eller senare får du ämnesbetyg (Gy25). Själva uträkningen är likadan, men <a href="/gy25">med Gy25 är det en del att hålla koll på</a>.</p>
+</section>
+</div>

@@ -1,147 +1,88 @@
 // tools/build.js: makes the site in dist/. One HTML file per address, from index.html (the frame) and pages/ (the texts), so that every address
 // has its own title, text and language for search engines. In the browser it is still one app (js/pages.js). Run: node tools/build.js
+// The programme pages are made in tools/programs.js, the figures in the texts in tools/figures.js, the guide for parents in more languages in tools/tongues.js.
 'use strict';
 const fs = require('fs'), path = require('path');
-const LAUNCHED = false, N = ' | Meritvärde.nu'; // set to true at launch: until then every page tells search engines to stay away
-const SITE = 'https://meritvarde.nu', root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const LAUNCHED = false; // set to true at launch: until then every page tells search engines to stay away
+const SITE = 'https://meritvarde.nu', NAME = ' | Meritvärde.nu', root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const open = LAUNCHED && process.env.CONTEXT === 'production'; // Netlify says which build it is: previews are never for search engines
-const P = JSON.parse(read('data/admissions.json')).p, fail = m => { console.error('build: ' + m); process.exit(1); };
-const HOME = { sv: '/', en: '/en' }, SEC = JSON.parse(read('pages/sections.json')); // the parts of the calculator page: the menu scrolls to them, and each has an address
-const T = {
-  sv: { kept: 'Nej. Allt finns bara i din egen webbläsare, och betygen skickas aldrig till oss. Vi frågar inte efter namn, mejl eller personnummer, så vi vet inte vem du är.', wipe: 'Rensa allt från min webbläsare', into: 'Vad krävs för att komma in på', into2: 'Vad krävs för att komma in?', took: 'Meritvärdet på det lättaste och det svåraste stället hösten 2026.', enough: 'Räcker dina betyg?', put: 'Sätt dem i räknaren, så får du ditt meritvärde.', menu: 'Sidor', more: 'Läs mer', calc: 'Räkna ut ditt meritvärde', loading: 'Laddar räknaren...', noscript: 'Räknaren behöver JavaScript. <a href="/rakna-ut-sjalv">Så räknar du själv</a>.' },
-  en: { kept: 'No. Everything stays in your own browser, and the grades are never sent to us. We don\'t ask for a name, an email or a personal number, so we don\'t know who you are.', wipe: 'Clear everything from my browser', into: 'How to get into', into2: 'What does it take to get in?', took: 'The meritvärde at the easiest and the hardest place in autumn 2026.', enough: 'Are the grades enough?', put: 'Put them in the calculator to get the meritvärde.', menu: 'Pages', more: 'Read more', calc: 'Calculate your meritvärde', loading: 'Loading the calculator...', noscript: 'The calculator needs JavaScript. <a href="/en/swedish-gymnasium-points">How to calculate it yourself</a>.' }
+const { facts, cap } = require('./figures.js'), programs = require('./programs.js'), tongues = require('./tongues.js')();
+const fail = m => { console.error('build: ' + m); process.exit(1); }, attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+const HOME = { sv: '/', en: '/en' }, GUIDE = '/en/parents'; // the calculator page, and the guide for parents
+const T = { // the few words the build puts in itself
+  sv: { menu: 'Sidor', more: 'Läs mer', into: 'Vad krävs för att komma in?', took: 'Meritvärdet på det lättaste och det svåraste stället hösten 2026.', enough: 'Räcker dina betyg?', put: 'Sätt dem i räknaren, så får du ditt meritvärde.', calc: 'Räkna ut ditt meritvärde', loading: 'Laddar räknaren...', noscript: 'Räknaren behöver JavaScript. <a href="/rakna-ut-sjalv">Så räknar du själv</a>.' },
+  en: { menu: 'Pages', more: 'Read more', into: 'What does it take to get in?', took: 'The meritvärde at the easiest and the hardest place in autumn 2026.', enough: 'Are the grades enough?', put: 'Put them in the calculator to get the meritvärde.', calc: 'Calculate your meritvärde', loading: 'Loading the calculator...', noscript: 'The calculator needs JavaScript. <a href="/en/swedish-gymnasium-points">How to calculate it yourself</a>.' }
 };
-const cap = s => s[0].toUpperCase() + s.slice(1), thousands = (n, lang) => String(n).replace(/\B(?=(\d{3})+$)/g, lang === 'sv' ? '\u00a0' : ','), points = (n, lang) => lang === 'sv' ? n.toFixed(2).replace('.', ',') : n.toFixed(2), attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-const ends = rx => { const x = P.filter(p => new RegExp(rx, 'i').test(p[0])).sort((a, b) => a[3] - b[3]); if (!x.length) fail('no programme matches ' + rx); return { x, lo: x[0], hi: x[x.length - 1], free: x.filter(p => !p[3]).length }; };
-const spot = p => `<span lang="sv">${p[1]}</span>`; // the university
-const facts = (html, lang) => html // figures come from data/admissions.json, so they follow when it is updated
-  .replace(/{{all}}/g, thousands(P.length, lang)).replace(/{{zero}}/g, thousands(P.filter(p => !p[3]).length, lang)).replace(/{{reach:([\d.]+)}}/g, (m, v) => thousands(P.filter(p => p[3] <= +v).length, lang))
-  .replace(/{{share:([\d.]+)}}/g, (m, v) => (P.filter(p => p[3] <= +v).length / P.length * 100).toFixed(1))
-  .replace(/{{range:(.*?)\|(.*?)\|(.*?)\|(.*?)}}/g, (m, rx, name, sv, to) => { // English only: a mark from the easiest to the hardest place, on a scale from 10 to 22.5
-    const x = P.filter(p => new RegExp(rx, 'i').test(p[0])).map(p => p[3]).sort((a, b) => a - b), lo = x[0], hi = x[x.length - 1], at = n => ((Math.max(n, 10) - 10) / 12.5 * 100).toFixed(1); if (!x.length) fail('no programme matches ' + rx);
-    return `<li><span><b><a href="${to}">${name}</a></b><small lang="sv">${sv}</small></span><i style="--f:${at(lo)}%;--p:${at(hi)}%"></i><em>${lo ? lo.toFixed(2) + ' to ' : 'up to '}${hi.toFixed(2)}</em></li>`;
-  })
-  .replace(/{{(lo|city|free|of):(.*?)}}/g, (m, k, rx) => { const { x, lo, free } = ends(rx); return { lo: () => points(lo[3], lang), city: () => `<span lang="sv">${lo[2]}</span>`, free: () => free, of: () => x.length }[k](); })
-  .replace(/{{ends:(.*?)\|(.*?)\|(.*?)\|(.*?)}}/g, (m, rx, name, sv, to) => { // as range, with the place at both ends
-    const { x, lo, hi, free } = ends(rx), at = n => ((Math.max(n, 10) - 10) / 12.5 * 100).toFixed(1);
-    return `<li><span class="n"><b><a href="${to}">${name}</a></b>${sv ? `<small lang="sv">${sv}</small>` : ''}</span><span class="lo"><b>${free ? (lang === 'sv' ? 'Ingen gräns' : 'No minimum') : points(lo[3], lang)}</b><small>${free ? (lang === 'sv' ? `på ${free} av ${x.length} program` : `at ${free} of ${x.length} programmes`) : spot(lo)}</small></span><i${free ? ' class="all"' : ''} style="--f:${at(lo[3])}%;--p:${at(hi[3])}%"></i><span class="hi"><b>${points(hi[3], lang)}</b><small>${spot(hi)}</small></span></li>`;
-  })
-  .replace(/{{examples:(.*?):(.*?)}}/g, (m, a, b) => { // up to three programmes whose easiest place took more than a and at most b
-    const xs = JSON.parse(read('pages/programs-text.json')).filter(x => { const v = PD.p[x.address].rows.map(r => r[3]).filter(n => n !== null), low = Math.min(...v); return low > +a && low <= +b; }).slice(0, 3); if (!xs.length) fail('no example for ' + m);
-    return '<ul class="must">' + xs.map(x => { const w = lang === 'sv' ? x : x.en; return `<li><a href="${w.address}">${lang === 'en' && /ingenjor$/.test(x.address) ? 'Engineering, ' + (x.address === '/civilingenjor' ? 5 : 3) + ' years' : cap(w.name.replace(/ \(.*\)$/, ''))}</a></li>`; }).join('') + '</ul>';
-  })
-  .replace(/{{scores:(.*?)\|(.*?)\|(.*?)}}/g, (m, rx, name, sv) => {
-    const x = P.filter(p => new RegExp(rx, 'i').test(p[0])).map(p => p[3]).sort((a, b) => a - b); if (!x.length) fail('no programme matches ' + rx);
-    return `<tr><td>${name}<small lang="sv">${sv}</small></td><td>${x[0] ? x[0].toFixed(2) : 'Everyone'}</td><td>${x[x.length - 1].toFixed(2)}</td></tr>`;
-  });
-const pages = ['sv', 'en'].flatMap(lang => fs.readdirSync(path.join(root, 'pages', lang)).map(f => {
-  const s = read(`pages/${lang}/${f}`), get = k => (new RegExp(`<!-- ${k}: (.*?) -->`).exec(s) || fail(`${lang}/${f} has no "${k}"`))[1];
-  const [, top, text, below = ''] = /<!-- description: .*? -->\n([\s\S]*?)<!-- text -->([\s\S]*?)(?:<!-- below -->([\s\S]*))?$/.exec(s) || fail(`${lang}/${f} has no text`);
-  return { lang, file: f, address: get('address'), other: get('other'), short: get('short'), title: get('title'), description: get('description'), top, look: (/<!-- look: (\d+) -->/.exec(s) || [])[1], say: (/<!-- say: (.*?) -->/.exec(s) || [])[1], text: facts(text.trim(), lang), below: below.trim() };
-}));
-// The programme pages: words from pages/programs-text.json, figures from pages/programs.json (tools/build_programs.py).
-const PD = JSON.parse(read('pages/programs.json')), Y = '20' + PD.term.slice(4);
-const table = (head, rows) => '<div class="tbl"><table>\n<thead><tr>' + head.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead>\n<tbody>\n' + rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('\n') + '\n</tbody></table></div>';
-// Course names stay Swedish on the English pages, with the subject in English beside them.
-const SUBJ = { Matematik: 'maths', Fysik: 'physics', Kemi: 'chemistry', Biologi: 'biology', Naturkunskap: 'science', Samhällskunskap: 'social studies', Engelska: 'English', Historia: 'history', Svenska: 'Swedish', 'Idrott och hälsa': 'physical education' };
-const course = q => { const D = /^lägst betyget (.) i (.*)$/i.exec(q), n = D ? D[2] : q, s = Object.keys(SUBJ).find(k => n.startsWith(k)) || fail('no English for the course ' + n); return { text: D ? `at least ${D[1]} in <span lang="sv">${n}</span>` : `<span lang="sv">${n.replace(' eller ', '</span> or <span lang="sv">')}</span>`, sub: SUBJ[s] }; };
-function program(x, d, lang) {
-  const en = lang === 'en', L = (s, e) => en ? e : s, W = en ? x.en : x, dec = v => L(v.toFixed(2).replace('.', ','), v.toFixed(2)), none = L('saknas', 'no figure'), every = L('Alla', 'Everyone');
-  const score = v => v === null ? none : v ? dec(v) : every;
-  const R = d.rows, one = R.length === 1, first = R[0], last = R[R.length - 1], hi = first[3], lo = last[3], real = R.filter(r => r[3]), free = R.length - real.length, v = real.map(r => r[3]), low = v.length ? Math.min(...v) : 0;
-  const kind = new Set(R.map(r => r[0])).size > 2, at = r => r[1] + (r[1].includes(r[2]) ? '' : ', ' + (r[2] === 'Distans' ? L('distans', 'distance') : r[2])), twice = r => R.filter(q => q[1] === r[1] && q[2] === r[2]).length > 1 && r[0].includes(' '), cut = R.length > 20 ? 12 : R.length;
-  const where = r => kind ? `${r[0]}<small>${at(r)}</small>` : r[1] + (twice(r) ? `<small>${r[0]}</small>` : r[1].includes(r[2]) ? '' : `<small>${r[2]}</small>`), req = d.req.replace(/ eller D$/, ''), courses = req ? req.split(', ') : [], H = Object.entries(d.hist);
-  const spread = !hi ? L(`Hösten ${Y} kom alla behöriga in.`, `In autumn ${Y} everyone who was eligible got in.`) : one ? L(`Hösten ${Y} krävdes ${dec(hi)} i meritvärde.`, `In autumn ${Y} it took a meritvärde of ${dec(hi)}.`) : lo ? L(`Hösten ${Y} räckte ${dec(lo)} i meritvärde på det lättaste stället. På det svåraste krävdes ${dec(hi)}.`, `In autumn ${Y} a meritvärde of ${dec(lo)} was enough at the easiest place. The hardest took ${dec(hi)}.`)
-    : L(`Hösten ${Y} kom alla behöriga in på ${free} av ${R.length} program. På det svåraste krävdes ${dec(hi)}.`, `In autumn ${Y} everyone who was eligible got in at ${free} of ${R.length} programmes. The hardest took ${dec(hi)}.`);
-  const ask = L(`Vad krävs för att komma in på ${W.name}?`, `How do you get into ${W.name} in Sweden?`), bi = L('Betyg är det lägsta meritvärdet som kom in i gruppen för gymnasiebetyg utan komplettering (BI), urval 2.', 'Grades is the lowest meritvärde that got in, for applicants with grades from gymnasium (group BI), second selection. The highest possible is 22.5.'), points = `<a href="${L('/kurser-som-ger-meritpoang', '/en/courses-with-merit-points')}">${L('Så får du meritpoäng.', 'How to get merit points.')}</a>`;
-  const site = '<a href="https://www.antagning.se/">antagning.se</a>', hint = L('Gränsen beror på vilka som söker just då', 'The limit depends on who applies that admissions period'), h2 = { a: L('Antagningspoäng hösten ' + Y, 'What it took in autumn ' + Y), b: L('Hur höga betyg är det?', 'What grades is that?'), c: L('Har det blivit svårare?', 'Has it become harder?'), d: L('Vilka kurser måste man ha läst?', 'Which courses are required?') };
-  // as the designs before 22 show it
-  const line = r => [where(r), `<b>${score(r[3])}</b>`, score(r[5])], head = [L('Var', 'Where'), L('Betyg', 'Grades'), L('Högskoleprov', 'National test')];
-  const text = `<p>${W.text}</p>\n<h2>${h2.a}</h2>\n` + table(head, R.slice(0, cut).map(line)) + (R.length > cut ? `\n<details class="rest"><summary>${L(`Visa alla ${R.length}, ner till de lättaste`, `Show all ${R.length}, down to the easiest`)}</summary>\n${table(head, R.slice(cut).map(line))}\n</details>` : '') +
-    `\n<p class="hint">${bi} ${L('"Alla" betyder att alla behöriga kom in, "saknas" att UHR inte har någon siffra.', '"Everyone" means that everyone who was eligible got in. The national test is högskoleprovet.')}</p>` +
-    (low ? `\n<h2>${h2.b}</h2>\n<p>${L(`Lägsta siffran ${one ? '' : 'i listan '}är ${dec(low)}. `, `The lowest number is ${dec(low)}. `)}${low > 12.5 ? L(`Med fulla meritpoäng (2,5) räcker ${dec(low - 2.5)} i snitt på betygen, och utan meritpoäng behöver du ${low > 20 ? 'mer än A i allt' : dec(low)}. `, `With full merit points (2.5) an average of ${dec(low - 2.5)} is enough, and without them you need ${low > 20 ? 'more than A in everything' : dec(low)}. `) : ''}${L('B i allt är 17,50 och C i allt är 15,00.', 'B in everything is 17.50 and C in everything is 15.00.')} ${points}</p>` : '') +
-    (H.length > 1 && hi ? `\n<h2>${h2.c}</h2>\n` + table(one ? [L('Höst', 'Autumn'), L('Betyg', 'Grades')] : [L('Höst', 'Autumn'), L('Lättast', 'Easiest'), L('Svårast', 'Hardest')], H.slice().reverse().map(([y, w]) => one ? [y, score(w[1])] : [y, score(w[0]), score(w[1])])) + `\n<p>${hint}${L(', så den går upp och ner. Förra årets siffra är en ledtråd, inget löfte.', ', so it goes up and down. Last year\'s number is a hint, not a promise.')}</p>` : '') +
-    (req ? `\n<h2>${h2.d}</h2>\n<p>${en ? `Besides the basic requirements, ${d.same ? 'you need' : 'most of them ask for'}: <b>${courses.map(q => course(q).text).join(', ')}</b>. ${d.same ? '' : (W.varies || 'It differs a little between the schools.') + ' '}With subject grades (Gy25) the matching levels count.` : `Utöver grundläggande behörighet är ${d.same ? 'kravet' : 'det vanligaste kravet'}: <b>${req}</b>. ${d.same ? '' : (W.varies || 'Det skiljer lite mellan skolorna.') + ' '}Med ämnesbetyg (Gy25) gäller motsvarande nivåer.`} ${L('Kolla alltid utbildningens sida på', 'Always check the programme\'s page on')} ${site}.</p>\n<p>${L('Kurser som krävs ger inga meritpoäng till den utbildningen.', 'Courses that are required give no merit points to that programme.')}</p>` : '');
-  // from design 22: the figures first, then a mark for every school, the grades it takes and the years beside each other
-  const part = (h, s) => `<section>\n<h2>${h}</h2>\n${s}\n</section>`, fact = (a, n, s) => `<div><small>${a}</small><b>${n}</b><span>${s}</span></div>`, aut = L('hösten ', 'in autumn ') + Y, hp = R.filter(r => r[5] !== null).map(r => r[5]), best = Math.min(...hp);
-  const facts = !hi ? fact(L('Hösten ', 'Autumn ') + Y, every, L('behöriga kom in, överallt', 'who was eligible got in, everywhere')) : one ? fact(L('Betyg ', 'Grades ') + aut, dec(hi), at(first)) :
-    fact(L('Lättast ', 'Easiest ') + aut, score(lo), free ? L(`behöriga kom in på ${free} av ${R.length} program`, `who was eligible got in at ${free} of ${R.length} programmes`) : at(last)) + fact(L('Svårast ', 'Hardest ') + aut, dec(hi), at(first));
-  const test = hp.length ? fact(L('Med högskoleprov', 'With the national test'), score(best), one ? L('behövdes', 'was needed') : best ? L('räckte på det lättaste stället', 'was enough at the easiest place') : L('behöriga kom in på det lättaste stället', 'who was eligible got in at the easiest place')) : '';
-  const from = v.length ? Math.max(0, Math.floor(low - .01)) : 0, to = v.length ? Math.min(22.5, Math.ceil(Math.max(...v))) : 1, dots = real.length > 1, pos = n => ((n - from) / (to - from) * 100).toFixed(1), end = n => L(String(n).replace('.', ','), String(n)), sw = en ? ' lang="sv"' : '';
-  const row = r => `<tr><td${sw}>${where(r)}</td>${dots ? `<td class="dot">${r[3] ? `<i style="--p:${pos(r[3])}%"></i>` : ''}</td>` : ''}<td><b>${score(r[3])}</b></td><td>${score(r[5])}</td></tr>`;
-  const list = rows => `<div class="tbl"><table>\n<thead><tr><th scope="col">${L('Skola', 'School')}</th>${dots ? `<th scope="col" class="dot"><span>${end(from)}</span><span>${end(to)}</span></th>` : ''}<th scope="col">${L('Betyg', 'Grades')}</th><th scope="col">${L('Prov', 'Test')}</th></tr></thead>\n<tbody>\n${rows.map(row).join('\n')}\n</tbody></table></div>`;
-  const all = L(' i allt', ' in everything'), words = n => { const S = [[20, 'A'], [17.5, 'B'], [15, 'C'], [12.5, 'D'], [10, 'E']], same = S.find(s => Math.abs(s[0] - n) < .005); if (same) return same[1] + all; const k = S.findIndex(s => s[0] < n); return k < 0 ? L('lägre än E', 'lower than E') + all : L(`mellan ${S[k][1]} och ${S[k - 1][1]} i snitt`, `between ${S[k][1]} and ${S[k - 1][1]} on average`); };
-  const card = (a, n, s) => `<div><small>${a}</small><b>${n}</b><p>${s}</p></div>`, bare = L('Utan meritpoäng', 'Without merit points');
-  const grades = low ? part(h2.b, `<p>${one ? L(`Gränsen var ${dec(low)}.`, `The limit was ${dec(low)}.`) : free ? L(`Där det fanns en gräns var den lägsta ${dec(low)}.`, `Where there was a limit, the lowest was ${dec(low)}.`) : L(`På det lättaste stället räckte ${dec(low)}.`, `At the easiest place ${dec(low)} was enough.`)} ${L('Så höga betyg behöver du för det:', 'These are the grades you need for that:')}</p>\n<div class="either">` + (low > 12.5 ? card(L('Med fulla meritpoäng (2,5)', 'With full merit points (2.5)'), dec(low - 2.5), words(low - 2.5)) : '') + (low > 20 ? card(bare, L('Räcker inte', 'Not enough'), L('A i allt ger 20,00', 'A in everything gives 20.00')) : card(bare, dec(low), words(low))) + `</div>\n<p>${points}</p>`) : '';
-  const nums = H.flatMap(h => h[1]).filter(Boolean), top = Math.max(...nums), a = Math.min(...nums) - Math.max(.3, (top - Math.min(...nums)) * .22), y = n => n ? ((n - a) / (top - a) * 100).toFixed(1) : 0;
-  const years = H.length > 1 && hi ? part(h2.c, `<ol class="years">` + H.map(([t, [l, h]]) => h === l ? `<li><div><i class="one" style="--l:${y(h)}%;--h:${y(h)}%"><b>${score(h)}</b></i></div><span>${t}</span></li>` : `<li><div><i style="--l:${y(l)}%;--h:${y(h)}%"><b>${score(h)}</b><em>${l ? score(l) : L('Alla', 'All')}</em></i></div><span>${t}</span></li>`).join('') + `</ol>\n<p class="hint">${one ? '' : L('Överst står det svåraste stället varje höst, underst det lättaste. ', 'The hardest place each autumn is on top, the easiest at the bottom. ')}${hint}. ${L('Förra årets siffra är en ledtråd, inget löfte.', 'Last year\'s number is a hint, not a promise.')}</p>`) : '';
-  const need = req ? part(h2.d, `<p>${L(`Utöver grundläggande behörighet är ${d.same ? 'kravet' : 'det vanligaste kravet'}:`, `Besides the basic requirements, ${d.same ? 'you need' : 'most of them ask for'}:`)}</p>\n<ul class="must">${courses.map(q => { if (!en) return `<li>${q[0].toUpperCase() + q.slice(1)}</li>`; const c = course(q); return `<li>${c.text[0].toUpperCase() + c.text.slice(1)} <small>${c.sub}</small></li>`; }).join('')}</ul>\n<p>${d.same ? '' : (W.varies || L('Det skiljer lite mellan skolorna.', 'It differs a little between the schools.')) + ' '}${L('Med ämnesbetyg (Gy25) gäller motsvarande nivåer. Kurserna ger inga meritpoäng till den här utbildningen. Kolla alltid utbildningens sida på', 'With subject grades (Gy25) the matching levels count. These courses give no merit points to this programme. Always check the programme\'s page on')} ${site}.</p>`) : '';
-  const fresh = `<p class="lede say">${W.text}</p>\n<div class="facts">${facts}${test}</div>\n<div class="how">\n` + part(h2.a, list(R.slice(0, cut)) + (R.length > cut ? `\n<details class="rest"><summary>${L('Visa alla ', 'Show all ')}${R.length}</summary>\n${list(R.slice(cut))}\n</details>` : '') + `\n<p class="hint">${bi} ${L('Prov är högskoleprovet.', 'Test is the national test, <span lang="sv">högskoleprovet</span>.')}${R.some(r => !r[3] || r[5] === 0) ? L(' "Alla" betyder att alla behöriga kom in.', ' "Everyone" means that everyone who was eligible got in.') : ''}${R.some(r => r[5] === null) ? L(' "Saknas" betyder att UHR inte har någon siffra.', ' "No figure" means that UHR has none.') : ''}</p>`) + '\n' + [grades, years, need].filter(Boolean).join('\n') +
-    `\n</div>\n<div class="next"><div><h2>${L('Räcker dina betyg?', 'Are the grades enough?')}</h2><p>${L('Sätt dem i räknaren, så får du ditt meritvärde.', 'Put them in the calculator to get the meritvärde.')}</p></div><a class="cta" href="${HOME[lang]}">${T[lang].calc}</a></div>`;
-  return { lang, kind: 'program', each: R.map(r => r[3]).filter(n => n !== null).join(), took: !hi ? L('alla kom in', 'everyone got in') : one ? dec(hi) : lo ? L(`${dec(lo)} till ${dec(hi)}`, `${dec(lo)} to ${dec(hi)}`) : L(`upp till ${dec(hi)}`, `up to ${dec(hi)}`), address: W.address, other: (en ? x : x.en).address, short: W.name, title: L(`${ask} Antagningspoäng ${Y}`, `${ask} Grades needed`), below: '', text, fresh, top: `<h1>${ask}</h1>\n<p class="lede">${spread}</p>`,
-    description: spread + L(' Se betyg och högskoleprov för varje skola, hur gränsen har ändrats och vilka kurser som krävs.', ' See the grades for every school, how the limit has changed and which courses are required.') };
+// The groups of programmes under the calculator: [Swedish, English, the Swedish addresses]
+const AREAS = [
+  ['Vård och hälsa', 'Health', ['/lakarprogrammet', '/tandlakarprogrammet', '/veterinarprogrammet', '/psykologprogrammet', '/fysioterapeutprogrammet', '/sjukskoterskeprogrammet']],
+  ['Samhälle och ekonomi', 'Society and business', ['/juristprogrammet', '/socionomprogrammet', '/kriminologi', '/civilekonomprogrammet']],
+  ['Teknik', 'Technology', ['/civilingenjor', '/hogskoleingenjor', '/arkitektprogrammet']],
+  ['Lärare', 'Teaching', ['/forskollararprogrammet', '/grundlararprogrammet', '/amneslararprogrammet']]
+];
+
+/* ---------- the pages ---------- */
+// {{give}}: the box with the courses that give merit points, from the calculator page
+const give = lang => /<div class="give">[\s\S]*?<\/ul><\/div>\n<\/div>/.exec(read(`pages/${lang}/index.html`))[0];
+function text(lang, f) { // a file in pages/sv or pages/en
+  const s = read(`pages/${lang}/${f}`), maybe = k => (new RegExp(`<!-- ${k}: (.*?) -->`).exec(s) || [])[1], get = k => maybe(k) || fail(`${lang}/${f} has no "${k}"`);
+  const [, top, body] = /-->\n(<h1>[\s\S]*?)<!-- text -->\n([\s\S]*)$/.exec(s) || fail(`${lang}/${f} has no text`);
+  return { lang, address: get('address'), other: get('other'), short: get('short'), title: get('title'), description: get('description'), say: maybe('say'), look: maybe('look'), top: top.trim(), text: facts(body.trim().replace('{{give}}', () => give(lang)), lang) };
 }
-for (const x of JSON.parse(read('pages/programs-text.json'))) for (const l of ['sv', 'en']) pages.push(program(x, PD.p[x.address] || fail(x.address + ' has no figures: run tools/build_programs.py'), l));
-// What some designs show instead of the element after the template (dress in js/app.js).
-const GROUPED = '25 26 27 28 29', OLDER = '25 26 27', alt = (...xs) => `<template data-new>${xs.filter(Boolean).map(([designs, html]) => html.replace(/^<(\w+)/, `<$1 data-for="${designs}"`)).join('')}</template>\n`;
-const Q = JSON.parse(read('pages/new/questions.json')), bare = f => read(f).replace(/^(<!--.*?-->\s*)+/, '').trim();
-const UNDER = Object.fromEntries(['sv', 'en'].map(l => { // the texts under the calculator, and the same with the questions in groups
-  const s = bare(`pages/new/${l}.html`), all = [...s.matchAll(/<details><summary>.*?<\/details>/g)].map(m => m[0].replace('<details>', '<details name="question">'));
-  const faq = '<div class="faq">\n' + Q[l].map(([h, qs]) => `<div><h3>${h}</h3>\n${qs.map(q => all.find(x => x.includes('<summary>' + q)) || fail('no question starts with ' + q)).join('\n')}\n</div>`).join('\n') + '\n</div>';
-  return [l, [s, s.replace(/<details>[\s\S]*<\/details>/, () => faq)]];
-}));
-const GIVE = l => /<div class="give">[\s\S]*?<\/ul><\/div>\n<\/div>/.exec(UNDER[l][0])[0];
-for (const p of pages) { // the text pages in their new form
-  const f = `pages/new/${p.lang}/${p.file}`; if (!p.file || !fs.existsSync(path.join(root, f))) continue;
-  p.say = /<!-- say: (.*?) -->/.exec(read(f))[1]; p.remade = facts(bare(f).replace('{{give}}', () => GIVE(p.lang)), p.lang) + `\n<div class="next"><div><h2>${T[p.lang].enough}</h2><p>${T[p.lang].put}</p></div><a class="cta" href="${HOME[p.lang]}">${T[p.lang].calc}</a></div>`;
+const pages = ['sv', 'en'].flatMap(lang => fs.readdirSync(path.join(root, 'pages', lang)).map(f => text(lang, f))).concat(programs.pages());
+// The guide for parents in other languages belongs to the English page: English menu, and the calculator in English.
+for (const x of tongues) {
+  T[x.code] = { ...T.en, enough: x.enough, put: x.put, calc: x.calc }; HOME[x.code] = '/en';
+  pages.push({ lang: x.code, tongue: x, address: GUIDE + '/' + x.code, other: GUIDE, short: x.name, title: x.title, description: x.description, look: 'parents', top: x.top, text: x.text });
 }
-// The guide for parents in other languages (tools/tongues.js, pages/parents/). They belong to the English page: English menu, and the calculator in English.
-const GUIDE = '/en/parents', TONGUES = require('./tongues.js')();
-for (const x of TONGUES) { T[x.code] = { ...T.en, enough: x.enough, put: x.put, calc: x.calc }; HOME[x.code] = '/en'; pages.push({ lang: x.code, tongue: x, address: GUIDE + '/' + x.code, other: GUIDE, short: x.name, title: x.title, description: x.description, top: x.top, look: '29', text: x.text, below: '' }); }
-const FAMILY = [['en', GUIDE, 'English', 'ltr'], ...TONGUES.map(x => [x.code, GUIDE + '/' + x.code, x.name, x.dir])];
-const row = p => `\n<nav class="tongues"><span>${p.tongue ? p.tongue.read : 'Read this in'}</span>${FAMILY.filter(x => x[1] !== p.address).map(([c, a, n, d]) => `<a href="${a}" lang="${c}" hreflang="${c}" dir="${d}">${n}</a>`).join('')}</nav>`;
-const texts = pages.slice(); // a section is the calculator page with its own address and title
-for (const x of SEC) pages.push({ ...pages.find(p => p.address === HOME[x.lang]), ...x, section: x.id });
-const by = Object.fromEntries(pages.map(p => [p.address, p])), src = lang => /<p class="src">[\s\S]*?<\/p>/.exec(by[lang === 'sv' ? '/' : '/en'].below)[0];
-const file = a => (a === '/' ? 'index' : a.slice(1).replace(/\//g, '-')) + '.html';
-const app = p => p.section || p.address === HOME[p.lang]; // the calculator page; every other page is a text on its own, without the calculator
-const MAP = JSON.stringify(Object.fromEntries(pages.map(p => [p.address, app(p) ? [p.title, HOME[p.lang], p.section || ''] : [p.title]]))).replace(/</g, '\\u003c');
-const VER = { '/en/parents': [12, 6], '/en/grades-needed': [4, 1], '/vilka-betyg-kravs': [4, 1], '/en/failed-course': [3, 2] }; // the version that is shown now, and its layout: the same as in js/versions.js
-const PROG = { sv: {}, en: {} };
-for (const x of JSON.parse(read('pages/programs-text.json'))) { PROG.sv[x.address] = by[x.address]; PROG.en[x.address] = by[x.en.address]; }
-const AREAS = [['Vård och hälsa', 'Health', ['/lakarprogrammet', '/tandlakarprogrammet', '/veterinarprogrammet', '/psykologprogrammet', '/fysioterapeutprogrammet', '/sjukskoterskeprogrammet']], ['Samhälle och ekonomi', 'Society and business', ['/juristprogrammet', '/socionomprogrammet', '/kriminologi', '/civilekonomprogrammet']],
-  ['Teknik', 'Technology', ['/civilingenjor', '/hogskoleingenjor', '/arkitektprogrammet']], ['Lärare', 'Teaching', ['/forskollararprogrammet', '/grundlararprogrammet', '/amneslararprogrammet']]];
-for (const l of ['sv', 'en']) for (const a in PROG[l]) if (!AREAS.some(x => x[2].includes(a))) fail(a + ' is in no group under AREAS');
+const texts = pages.slice(), SECTIONS = JSON.parse(read('pages/sections.json')); // the parts of the calculator page: the menu scrolls to them, and each has an address
+for (const x of SECTIONS) pages.push({ ...pages.find(p => p.address === HOME[x.lang]), ...x, section: x.id });
+const by = Object.fromEntries(pages.map(p => [p.address, p])), isHome = p => p.section || p.address === HOME[p.lang] && !p.tongue; // the calculator page; every other page is a text without the calculator
+
+/* ---------- parts of a page ---------- */
+const FAMILY = [['en', GUIDE, 'English', 'ltr'], ...tongues.map(x => [x.code, GUIDE + '/' + x.code, x.name, x.dir])];
+const languages = p => `\n<nav class="tongues"><span>${p.tongue ? p.tongue.read : 'Read this in'}</span>${FAMILY.filter(x => x[1] !== p.address).map(([c, a, n, d]) => `<a href="${a}" lang="${c}" hreflang="${c}" dir="${d}">${n}</a>`).join('')}</nav>`;
+function programmes(lang) { // what it takes to get in, right after the calculator. data-took is for js/app.js, which says how far your number reaches
+  const card = a => { const w = programs.WORDS.find(x => x.address === a) || fail('no page for ' + a), x = by[lang === 'sv' ? a : w.en.address]; return `<li><a href="${x.address}" data-took="${x.each}"><b>${cap(x.short)}</b><small>${x.took}</small></a></li>`; };
+  return `<section class="links"><h2>${T[lang].into}</h2><p>${T[lang].took} <span class="yours"></span></p><div class="areas">` + AREAS.map(([sv, en, xs]) => `<div><h3>${lang === 'sv' ? sv : en}</h3><ul>${xs.map(card).join('')}</ul></div>`).join('') + '</div></section>';
+}
+const cards = lang => `<section class="links"><h2>${T[lang].more}</h2><ul class="cards">${texts.filter(x => x.lang === lang && x.say).map(x => `<li><a href="${x.address}"><b>${/<h1>(.*?)<\/h1>/.exec(x.top)[1]}</b><small>${x.say}</small></a></li>`).join('')}</ul></section>`;
+const sources = p => p.tongue ? `<p class="src">${p.tongue.check.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>')}</p>` : /<p class="src">[\s\S]*?<\/p>/.exec(by[HOME[p.lang]].text)[0];
+function links(p, sib) { // for search engines. A section is the same page as the calculator, so they are told that the calculator page is the one to show
+  const alt = (lang, a) => `\n<link rel="alternate" hreflang="${lang}" href="${SITE + a}">`;
+  return (open ? '' : '<meta name="robots" content="noindex">\n') + `<link rel="canonical" href="${SITE + (isHome(p) ? HOME[p.lang] : p.address)}">` + (sib.other === p.address && !p.section ? alt(p.lang, p.address) + alt(sib.lang, sib.address) : '') +
+    (p.tongue || p.address === GUIDE ? FAMILY.map(x => alt(x[0], x[1])).join('') + alt('x-default', GUIDE) : '');
+}
+const MAP = JSON.stringify(Object.fromEntries(pages.map(p => [p.address, isHome(p) ? [p.title, HOME[p.lang], p.section || ''] : [p.title]]))).replace(/</g, '\\u003c'); // for js/pages.js
+const BUTTONS = JSON.stringify(Object.fromEntries(tongues.map(x => [x.code, [x.button, x.dir]]))); // for js/tongues.js
+
 function html(p) {
-  const t = T[p.lang], home = HOME[p.lang], sib = by[p.other] || fail(p.address + ' points to ' + p.other), pair = sib.other === p.address && !p.section, abs = a => SITE + a, own = app(p), guide = p.tongue || p.address === GUIDE, menuLang = p.tongue ? 'en' : p.lang;
-  const menu = [{ address: home, menu: by[home].short }, ...SEC.filter(x => x.lang === menuLang && x.menu)];
-  const nav = `<nav aria-label="${t.menu}"${p.tongue ? ' lang="en"' : ''}>` + menu.map(x => `<a${x.phone ? ' class="ph"' : ''} href="${x.address}"${x.address === p.address ? ' aria-current="page"' : ''}>${x.menu}</a>`).join('') + '</nav>';
-  const list = (xs, name, cls) => `<ul${cls || ''}>` + xs.filter(x => x.lang === p.lang && x.address !== p.address && x.address !== home).map(x => `<li><a href="${x.address}">${name(x)}</a></li>`).join('') + '</ul>';
-  const more = `<nav class="readmore" aria-label="${t.more}"><h2>${t.more}</h2>` + list(texts.filter(x => !x.kind), x => /<h1>(.*?)<\/h1>/.exec(x.top)[1]) + `<h2>${t.into}</h2>` + list(texts.filter(x => x.kind), x => x.short, ' class="prog"') + '</nav>';
-  // the same links from design 25, on the first page only (Stefanie, 24 Dec 2026): the texts as cards, the programmes in groups with what they took
-  const link = x => `<li><a href="${x.address}" data-took="${x.each}"><b>${cap(x.short)}</b><small>${x.took}</small></a></li>`, texts2 = texts.filter(x => x.lang === p.lang && x.say && x.address !== p.address);
-  const into = `<h2>${t.into2}</h2><p>${t.took} <span class="yours"></span></p><div class="areas">` + AREAS.map(([s, e, xs]) => `<div><h3>${p.lang === 'sv' ? s : e}</h3><ul>${xs.map(a => link(PROG[menuLang][a] || fail('no page for ' + a))).join('')}</ul></div>`).join('') + '</div>', read2 = `<h2>${t.more}</h2><ul class="cards">${texts2.map(x => `<li><a href="${x.address}"><b>${/<h1>(.*?)<\/h1>/.exec(x.top)[1]}</b><small>${x.say}</small></a></li>`).join('')}</ul>`;
-  const none = '<div hidden></div>', links2 = own ? alt([OLDER, `<nav class="how links" aria-label="${t.more}"><section>${into}</section><section>${read2}</section></nav>`], ['28 29', none]) : alt([GROUPED, none]);
-  // 28: what it takes to get in comes first, right after the calculator
-  const first = own ? UNDER[p.lang][1].replace(/^(<article[^>]*>)/, `$1\n<section class="links">${into}</section>`).replace(/(<p class="[^"]*src[^"]*">[\s\S]*)$/, `<section class="links">${read2}</section>\n$1`) : '';
-  // a section is the same page as the calculator, so search engines are told that the calculator page is the one to show
-  const family = guide ? FAMILY.map(x => `\n<link rel="alternate" hreflang="${x[0]}" href="${abs(x[1])}">`).join('') + `\n<link rel="alternate" hreflang="x-default" href="${abs(GUIDE)}">` : '';
-  const links = (open ? '' : '<meta name="robots" content="noindex">\n') + `<link rel="canonical" href="${abs(own ? home : p.address)}">` + (pair ? `\n<link rel="alternate" hreflang="${p.lang}" href="${abs(p.address)}">\n<link rel="alternate" hreflang="${sib.lang}" href="${abs(sib.address)}">` : '') + family;
-  const cta = `<p><a class="cta" href="${home}">${t.calc}</a></p>`, next = `<div class="next"><div><h2>${t.enough}</h2><p>${t.put}</p></div><a class="cta" href="${home}">${t.calc}</a></div>`;
-  const intro = p.top.trim() + (guide ? row(p) : '') + (own ? '' : p.look ? `\n<article class="prog21 text">\n${p.remade || p.text + '\n' + next}\n</article>` : (p.fresh || p.remade ? '\n' + alt([p.fresh ? '22 ' + GROUPED : GROUPED, `<article class="prog21${p.fresh ? '' : ' text'}">\n${p.fresh || p.remade}\n</article>`]).trim() : '') + `\n<article class="read">\n${p.text}\n${cta}\n</article>`);
-  const v = { lang: p.lang, view: own ? home : p.address, look: (p.look ? ` data-look="${p.look}"` : '') + (VER[p.tongue ? GUIDE : p.address] ? ` data-pick="${VER[p.tongue ? GUIDE : p.address][0]}" data-pv="${VER[p.tongue ? GUIDE : p.address][1]}" data-style="mix"` : p.kind || p.remade ? ' data-pv="0" data-style="mix"' : ''), title: attr(p.title) + N, description: attr(p.description), links, home, nav, intro, map: MAP, dir: p.tongue && p.tongue.dir === 'rtl' ? ' dir="rtl"' : '', tongues: JSON.stringify(Object.fromEntries(TONGUES.map(x => [x.code, [x.button, x.dir]]))), hidden: own ? '' : ' hidden', loading: t.loading, noscript: t.noscript,
-    switch: `<a class="lang" href="${p.other}" lang="${sib.lang}" hreflang="${sib.lang}">${sib.lang === 'en' ? 'English' : 'Svenska'}</a>`, below: own ? alt(['22', UNDER[p.lang][0]], [OLDER, UNDER[p.lang][1]], ['28', first], ['29', first.replace(/<p>[^<]*(<\/p><\/details>)(?=\s*<\/div>\s*<\/div>\s*<\/section>)/, `<p>${t.kept}</p><p class="wipe"><button type="button" data-wipe>${t.wipe}</button> <span role="status"></span></p></details>`)]) + p.below + '\n' + links2 + more : p.tongue ? `<div class="info"><p class="src">${p.tongue.check.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>')}</p></div>` : links2 + more + `\n<div class="info">${src(p.lang)}</div>` };
-  return read('index.html').replace(/{{(\w+)}}/g, (m, k) => k in v ? v[k] : m);
+  const t = T[p.lang], home = HOME[p.lang], sib = by[p.other] || fail(p.address + ' points to ' + p.other), own = isHome(p), menuLang = p.tongue ? 'en' : p.lang;
+  const menu = [{ address: home, menu: by[home].short }, ...SECTIONS.filter(x => x.lang === menuLang && x.menu)];
+  const next = `<div class="next"><div><h2>${t.enough}</h2><p>${t.put}</p></div><a class="cta" href="${home}">${t.calc}</a></div>`;
+  const values = {
+    lang: p.lang, page: own ? home : p.address, dir: p.tongue && p.tongue.dir === 'rtl' ? ' dir="rtl"' : '', look: own ? '' : ` class="page${p.look ? ' ' + p.look : ''}"`,
+    title: attr(p.title) + NAME, description: attr(p.description), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS,
+    nav: `<nav aria-label="${t.menu}"${p.tongue ? ' lang="en"' : ''}>` + menu.map(x => `<a${x.phone ? ' class="ph"' : ''} href="${x.address}"${x.address === p.address ? ' aria-current="page"' : ''}>${x.menu}</a>`).join('') + '</nav>',
+    switch: `<a class="lang" href="${p.other}" lang="${sib.lang}" hreflang="${sib.lang}">${sib.lang === 'en' ? 'English' : 'Svenska'}</a>`,
+    intro: p.top + (p.tongue || p.address === GUIDE ? languages(p) : '') + (own ? '' : `\n<article class="prog21${p.kind ? '' : ' text'}">\n${p.text}\n${next}\n</article>`),
+    below: own ? p.text.replace('{{programmes}}', () => programmes(p.lang)).replace('{{texts}}', () => cards(p.lang)) : `<div class="info">${sources(p)}</div>`
+  };
+  return read('index.html').replace(/{{(\w+)}}/g, (m, k) => k in values ? values[k] : m);
 }
-for (const p of pages) for (const [, a] of (p.top + p.text + p.below + (p.fresh || p.remade || '') + (app(p) ? UNDER[p.lang][1] : '')).matchAll(/href="(\/[^"]*)"/g)) if (!by[a]) fail(`${p.address} links to ${a}, which does not exist`);
+
+/* ---------- writing it ---------- */
+const file = a => (a === '/' ? 'index' : a.slice(1).replace(/\//g, '-')) + '.html';
+for (const w of programs.WORDS) if (!AREAS.some(x => x[2].includes(w.address))) fail(w.address + ' is in no group under AREAS');
+for (const p of pages) for (const [, a] of (p.top + p.text).matchAll(/href="(\/[^"]*)"/g)) if (!by[a]) fail(`${p.address} links to ${a}, which does not exist`);
 fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
-for (const f of ['icon.svg', 'icon-v4.svg', 'icon-180.png', 'css', 'js', 'data', 'fonts']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
+for (const f of ['icon.svg', 'icon-180.png', 'css', 'js', 'data', 'fonts']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
-// The addresses: every page, and /design, /truten and one for each design, which are the calculator with something extra (js/app.js, js/pages.js).
-const designs = [...read('js/app.js').match(/const DESIGNS = {(.*?)};/)[1].matchAll(/(\d+):/g)].map(m => '/' + m[1]); // /11 is design 11 without the circles
-const extra = ['/design', '/truten', '/subject', ...designs].map(a => [a, '/index.html']);
-fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => [p.address, '/' + file(p.address)]).concat(extra).map(x => x.join(' ') + ' 200').join('\n') + '\n');
-fs.writeFileSync(path.join(dist, '_headers'), extra.map(x => x[0] + '\n  X-Robots-Tag: noindex\n').join(''));
+// /truten and /subject are the calculator with something extra (js/app.js)
+const extra = ['/truten', '/subject'];
+fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => a + ' /index.html 200')).join('\n') + '\n');
+fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);
 if (open) fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + texts.map(p => `<url><loc>${SITE}${p.address}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(`build: ${pages.length} pages, ${open ? 'open to' : 'hidden from'} search engines`);

@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
 const BLOCK = /(<\/?(?:section|h[1-3]|p|div|small|details|summary|ul|ol|li|dl|dt|dd)\b[^>]*>)/;
 function parts(html) { // the English page as markup and texts
-  let sv = false; return html.replace(/<div class="nope">[\s\S]*?<\/div>\n?/, '').split(BLOCK).map((x, i) => {
+  let sv = false; return html.split(BLOCK).map((x, i) => {
     if (i % 2) { if (/^<dt/.test(x)) sv = true; if (x === '</dt>') sv = false; return { html: x }; }
     if (sv || !x.trim()) return { html: x };
     const links = [], words = {}, en = x.trim().replace(/<(\w+) lang="sv">(.*?)<\/\1>/g, (m, t, w) => { words[w] = m; return `{${w}}`; }).replace(/(<a [^>]*>)(.*?)<\/a>/g, (m, a, t) => { links.push(a); return `[${t}]`; }).replace(/<\/?b>/g, '*').replace(/<\/?span>/g, '^');

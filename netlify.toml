@@ -4,7 +4,7 @@
   publish = "dist"
 
 # Which file each address gets is written by the build (dist/_redirects), and
-# dist/_headers keeps /truten, /design and /11 (one per design) out of search engines.
+# dist/_headers keeps /truten and /subject out of search engines.
 [[headers]]
   for = "/*"
   [headers.values]

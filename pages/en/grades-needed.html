@@ -1,32 +1,35 @@
-<!-- pages/en/grades-needed.html: the text at /en/grades-needed. The lines with a colon are read by tools/build.js. -->
-<!-- look: 29 -->
+<!-- pages/en/grades-needed.html: the text at /en/grades-needed. The lines below are read by tools/build.js; "say" is the line under the link to the page. -->
 <!-- address: /en/grades-needed -->
 <!-- other: /vilka-betyg-kravs -->
 <!-- short: Grades you need -->
 <!-- title: What grades do you need for medicine, law or engineering in Sweden? -->
 <!-- description: The meritvärde it took to get into medicine, law, psychology, engineering, nursing and business at Swedish universities last autumn, from the lowest to the highest. -->
+<!-- say: The easiest and the hardest place for each programme. -->
+<!-- look: grades -->
 <h1>What grades do you need for medicine, law or engineering in Sweden?</h1>
-<p class="lede">It changes every admissions period, because it depends on who applies. These are the numbers it took last autumn, from the easiest university to the hardest.</p>
 <!-- text -->
-<div class="tbl"><table>
-<thead><tr><th scope="col">Programme</th><th scope="col">Lowest</th><th scope="col">Highest</th></tr></thead>
-<tbody>
-{{scores:^läkarprogram|Medicine|Läkarprogrammet}}
-{{scores:^psykologprogram|Psychology|Psykologprogrammet}}
-{{scores:^juristprogram|Law|Juristprogrammet}}
-{{scores:^tandläkar|Dentistry|Tandläkarprogrammet}}
-{{scores:^civilingenjör|Engineering, 5 years|Civilingenjör}}
-{{scores:^socionom|Social work|Socionomprogrammet}}
-{{scores:^fysioterapeut|Physiotherapy|Fysioterapeut}}
-{{scores:^sjuksköterske|Nursing|Sjuksköterskeprogrammet}}
-{{scores:^civilekonom|Business, 4 years|Civilekonom}}
-{{scores:^högskoleingenjör|Engineering, 3 years|Högskoleingenjör}}
-</tbody></table></div>
-<p class="hint">Meritvärde, out of 22.5, for applicants with grades (group BI). Autumn 2026, second selection, from UHR. "Everyone" means that everyone who was eligible got in.</p>
-<h2>How to read this</h2>
-<p>A straight B average is 17.5 and a straight A average is 20. So the hardest programmes take almost only A grades plus merit points, but look at the lowest number too: the same degree can be much easier to get into in another city.</p>
+<p class="lede say">It changes every admissions period, because it depends on who applies. This is what it took last autumn, from the easiest university to the hardest.</p>
+<div class="how">
+<section class="s-answer">
+<div class="score2">
+<div><h2><a href="/en/medicine">Medicine</a></h2><b>{{lo:^läkarprogram}}</b><span>at the easiest place, {{city:^läkarprogram}}</span><p>A in everything gives 20, so you need merit points too.</p></div>
+<div><h2><a href="/en/law">Law</a></h2><b>{{lo:^juristprogram}}</b><span>at the easiest place, {{city:^juristprogram}}</span><p>That is almost A in everything.</p></div>
+<div><h2><a href="/en/engineering">Engineering, 5 years</a></h2><b>No minimum</b><span>at {{free:^civilingenjör}} of {{of:^civilingenjör}} programmes</span><p>Everyone who had passed the required courses got in. All E's were enough.</p></div>
+</div>
+</section>
+<section class="s-all">
+<h2>Programme by programme</h2>
+<div class="scale2" aria-hidden="true"><span>Easiest</span><i><em style="--x:0%">10</em><em style="--x:60%"><span>B in everything</span><span>All B</span></em><em style="--x:80%"><span>A in everything</span><span>All A</span></em><em style="--x:100%">22.5</em></i><span>Hardest</span></div>
+<ol class="ends">{{ends:^läkarprogram|Medicine|Läkarprogrammet|/en/medicine}}{{ends:^psykologprogram|Psychology|Psykologprogrammet|/en/psychology}}{{ends:^juristprogram|Law|Juristprogrammet|/en/law}}{{ends:^tandläkar|Dentistry|Tandläkarprogrammet|/en/dentistry}}{{ends:^civilingenjör|Engineering, 5 years|Civilingenjör|/en/engineering}}{{ends:^socionom|Social work|Socionomprogrammet|/en/social-work}}{{ends:^fysioterapeut|Physiotherapy|Fysioterapeut|/en/physiotherapy}}{{ends:^sjuksköterske|Nursing|Sjuksköterskeprogrammet|/en/nursing}}{{ends:^civilekonom|Business, 4 years|Civilekonom|/en/business}}{{ends:^högskoleingenjör|Engineering, 3 years|Högskoleingenjör|/en/engineering-three-years}}</ol>
+<p class="hint">Meritvärde, out of 22.5, for applicants with grades (group BI). Autumn 2026, second selection, from UHR. B in everything gives 17.50 and A in everything gives 20.00, before merit points. "No minimum" means that everyone who had passed the required courses got in.</p>
+</section>
+<section class="s-elig">
 <h2>The right courses matter too</h2>
 <p>Every programme has a list of courses you must have passed. Medicine and five-year engineering, for example, ask for Matematik 4, physics and chemistry. Without them you can't get in, however high your number is.</p>
 <p>The courses on the list give no merit points for that programme. So your number can be lower there than for another programme.</p>
+</section>
+<section class="s-same">
 <h2>Is there another way in?</h2>
 <p>Yes. At least a third of the places go to people who apply with <span lang="sv">högskoleprovet</span>, the national test. You can apply with both.</p>
+</section>
+</div>
