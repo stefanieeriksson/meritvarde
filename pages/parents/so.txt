@@ -1,0 +1,121 @@
+# pages/parents/so.txt: the guide for parents in Somali. How the lines work: tools/tongues.js. Not yet read by a native speaker, and the one most in need of it.
+order: 3
+name: Soomaali
+dir: ltr
+button: Waalid ma tahay? Halkan ka bilow
+read: Ku akhri luqad kale
+title: Waalidiinta: sida loo galo jaamacadda Iswiidhan
+description: Hagaha waalidiinta ku cusub nidaamka Iswiidhishka: waxa uu lambarku ka dhigan yahay, taariikhaha muhiimka ah, kharashka iyo sida aad u caawin karto.
+enough: Dhibcuhu ma ku filan yihiin?
+put: Geli xisaabiyaha si aad u hesho lambarka. Xisaabiyuhu wuxuu ku qoran yahay Ingiriis iyo Iswiidhish.
+calc: Xisaabi meritvärde
+check: Tani waa tarjumaadda bogga Ingiriisiga. Ka hubi taariikhaha iyo xeerarka [antagning.se](https://www.antagning.se/) ka hor intaadan codsan.
+---
+Waalidiinta
+Ma ku cusub tahay nidaamka Iswiidhishka? Halkan waxaad ka akhrisan kartaa sida jaamacaddu u shaqayso, waxa uu lambarku ka dhigan yahay, waxa dhacaya iyo goorta, iyo sida aad u caawin karto, xitaa haddii aadan ku hadlin Iswiidhish.
+Waxyaabaha laga yaabo inay kula yaabaan
+Gelitaanka jaamacadda Iswiidhan aad ayuu uga duwanaan karaa waxa aad taqaan.
+Lambarka ayaa go'aamiya
+Barnaamijyada badankood looma baahna qoraal, wareysi ama warqad ka timid dugsiga. Darajooyinka ama natiijada imtixaanka ayaa loo beddelaa lambar, waxaana la qaataa kuwa leh lambarrada ugu sarreeya.
+Cidda aad tahay waxba kama beddesho
+Magaca, diinta, halka qoysku ka yimid iyo shaqada waalidku kuma jiraan doorashada. Boos lama iibsan karo.
+Laba waddo oo kala madax bannaan
+Darajooyinka gymnasium, ama imtixaanka qaranka, {högskoleprovet}. Way kala madax bannaan yihiin, mid keliyana waa ku filan tahay. Ilmahaagu labadaba wuu isku dayi karaa.
+Si toos ah ayaa loo galaa barnaamijka
+Caafimaadka (dhakhtarnimada), sharciga iyo injineernimadu waxay bilaabmaan isla marka gymnasium la dhammeeyo. Ma jiro kurs diyaarin ah oo ka horreeya caafimaadka ama sharciga, shahaado kalena looma baahna.
+Si toos ah ayaa loo gaaraa xirfadda
+Caafimaadka (dhakhtarnimada), sharciga iyo injineernimadu waxay bilaabmaan isla marka gymnasium la dhammeeyo. Shahaado kale oo ka horreysa looma baahna.
+Ma jiraan wax ka reeban?
+Caafimaadka, sharciga, injineernimada, cilmi nafsiga, kalkaalisnimada iyo ku dhowaad dhammaan barnaamijyada kale waxay ku doortaan darajooyinka iyo imtixaanka qaranka. Kuwani waa kuwa ugu waaweyn ee wax kalena eega:
+*Farshaxan, naqshadayn, muusig, riwaayad iyo filim:* tusaalooyin shaqo ama tijaabo, mararka qaarkoodna wareysi.
+*Naqshadaynta dhismaha:* boosaska qaarkood waxaa lagu bixiyaa imtixaan gaar ah, {arkitektprovet}. Inta kale waa darajooyinka iyo imtixaanka qaranka.
+*Booliska:* baaritaan caafimaad, jir ahaan iyo shakhsiyad, iyo wareysi. Codsigu waa gooni, gymnasium-kana waa in hore loo dhammeeyaa.
+*Boosas yar oo khibrad shaqo lagu bixiyo:* tusaale ahaan kalkaalisnimada, iyo caafimaadka ee Linköping.
+Bogga barnaamijka ayaa had iyo jeer ku qoran haddii wax ka badan darajooyinka iyo imtixaanka la rabo.
+Maxaa dhacaya goorma
+Barnaamijyada bilaabma dayrta 2027. Jaallaha wuxuu ka dhigan yahay in ilmahaagu wax qabto.
+*15 Maarso*
+Codsigu wuu furmayaa
+Bogga antagning.se.
+*15 Abriil*
+Maalinta ugu dambeysa ee codsiga
+Ka hor darajooyinka ugu dambeeya.
+*Juun*
+Darajooyinka ugu dambeeya
+Sannadkii ugu dambeeyay wuu dhammaaday.
+*9 Luulyo*
+Jawaabta koowaad
+Ilmahaagu wuxuu arkayaa halka laga aqbalay.
+*16 Luulyo*
+Maalinta ugu dambeysa ee jawaabta
+Haddaan la jawaabin, booska qof kale ayaa la siinayaa.
+*30 Agoosto*
+Waxbarashadu way bilaabmaysaa
+Qiyaastii taariikhdan.
+Barnaamijyada qaarkood waxay leeyihiin taariikho kale. Jawaab labaad waxay imanaysaa 22 Luulyo, waxaana loogu talagalay kuwa boos sugaya.
+Waa maxay meritvärde?
+Waa celceliska darajooyinka ilmahaaga ee gymnasium (dugsiga sare, da'da 16 ilaa 19), oo lagu daray ugu badnaan 2.5 dhibcood oo dheeraad ah oo laga helo xisaabta sare, Ingiriisiga iyo luqadaha. Lambarka ugu sarreeya ee suurtogalka ah waa 22.5.
+Sida aad u kala horraysiisaan ayaa ah go'aanka
+Doorasho kasta waa hal barnaamij oo hal jaamacad ah, ilmahaaguna wuu kala horraysiinayaa. Waxaa la siinayaa boos doorashada ugu sarreysa ee laga aqbalo, wax kasta oo ka hooseeyana way baxayaan. Waxay u ekaan kartaa sidan:
+*Caafimaad, Lund*^Markan kuma filna^
+*Caafimaad, Umeå*^Boos baa la siiyay^
+*Sharci, Uppsala*^Way baxday, xitaa haddii lambarku ku filnaa^
+*Cilmi nafsi, Stockholm*^Way baxday, xitaa haddii lambarku ku filnaa^
+Markaa ma aha sida in meel walba la codsado oo dib laga go'aansado. Kor dhiga waxa ay ugu jecel yihiin, ha dhigina waxa ay u malaynayaan inay helayaan. Doorasho sare oo aan laga aqbalin waxba uma dhimayso kuwa ka hooseeya.
+Kala hadla kala horraysiinta ka hor 15 Abriil. Intaa ka dib ilmahaagu wali wuu ka saari karaa doorashooyin, laakiin kuma dari karo kuwo cusub mana beddeli karo kala horraysiinta. Codsigu waa bilaash, markaa ku dar barnaamij kasta oo ay dhab ahaan u rabaan.
+[Wax badan oo ku saabsan kala horraysiinta, antagning.se]
+Laba waddo ayaa lagu galaa
+Darajooyinka
+Ugu yaraan saddex meelood meel boosaska ah. Kani waa lambarka aan xisaabinno.
+Imtixaanka qaranka
+Ugu yaraan saddex meelood meel boosaska ah. {Högskoleprovet} waa ikhtiyaari, waxaana la qabtaa laba jeer sannadkii.
+Labadaba waa la isticmaali karaa, midna kan kale waxba uma dhimayso. Natiijo imtixaan oo liidata ma yareyso fursadda darajooyinka, darajooyin hooseeyana ma yareeyaan fursadda imtixaanka, haddii koorsooyinka loo baahan yahay lagu gudbay.
+Ka warran haddii laba qof ay isku lambar yihiin?
+Markaa booska waxaa badanaa lagu kala saaraa qori tuur, {lottning}. Waa nasiib keliya, qofna ma saamayn karo. Barnaamijyada qaarkood waxay marka hore eegaan natiijada imtixaanka qaranka, tusaale ahaan caafimaadka ee Göteborg. Taasi waa sabab kale oo imtixaanka loo galo, xitaa haddii darajooyinku ugu sarreeyaan.
+Lambar sare had iyo jeer kuma filna
+Ilmahaagu waa inuu sidoo kale noqdaa {behörig}, taas oo ka dhigan inuu buuxiyay shuruudaha: waa inuu ku gudbay koorsooyinka barnaamijku u baahan yahay. Barnaamijka injineernimada, tusaale ahaan, wuxuu rabaa xisaab badan. Ka raadi ereyga "{behörighet}" bogga barnaamijka.
+Waa immisa kharashku?
+Inta badan qoysaska halkan ku nool: waxba. Codsiga iyo waxbarashaduba waa bilaash dadkan:
+muwaadiniinta Iswiidhan, Midowga Yurub, EEA ama Iswisarland
+dadka haysta sharciga deganaanshaha joogtada ah ee Iswiidhan
+dadka haysta sharci ku meel gaar ah oo aan waxbarasho ahayn.
+*Ma ku joogtaa ogolaansho shaqo?* Markaa carruurtaadu sidoo kale waxba ma bixiyaan. Ilmaha haysta sharci deganaansho sababtoo ah waalidkii ayaa Iswiidhan ka shaqeeya ma bixiyo lacag codsi iyo lacag waxbarasho midna.
+Haddii sharcigu yahay mid waxbarasho, kaaga ama kan ilmahaaga, lacag ayaa laga yaabaa in la bixiyo. Ma hubtid miyaa? [Ka jawaab dhowr su'aalood, universityadmissions.se].
+Dowladdu waxay ka caawisaa kharashka nolosha
+Ardaydu waxay lacag ka heli karaan {CSN} inta ay wax baranayaan. Waxbarashada waqtiga buuxa ah ee 2027:
+Deeq aan la celin
+*1,037 kr*
+toddobaadkii
+Amaah, haddii ay rabaan
+*2,384 kr*
+toddobaadkii ugu badnaan. Dib ayaa loo bixiyaa, dulsaar baana la socda.
+Kuma xirna dakhliga waalidka. Ilmahaagu deeqda wuu qaadan karaa, amaahdana wuu iska dayn karaa.
+*Muwaadin ma tihid?* Haddii uu haysto deganaansho joogto ah, ama sharci qaxooti, ilmahaagu badanaa xaq buu u leeyahay CSN. Kuwa Iswiidhan u jooga qoys ahaan qof haysta ogolaansho shaqo, badanaa xaq uma laha. [Weydii CSN] goor hore.
+Jaamacaddu ma aha waddada keliya
+Qasab ma aha in jaamacad la aado si xirfad loo helo. Kuwani waa waddooyin caadi ah gymnasium ka dib:
+Jaamacad
+Badanaa saddex ilaa shan sano. Xirfadaha qaarkood waa loo baahan yahay, sida dhakhtar, qareen, kalkaaliye iyo macallin.
+{Yrkeshögskola}, YH
+Waxbarasho xirfadeed oo sare, badanaa hal ilaa laba sano. Badankeed waa bilaash, waxayna siisaa xaqa CSN. Qiyaastii waqtiga afar meelood meel waxaa la joogaa goob shaqo. Ilmahaagu uma baahna inuu goob helo ka hor codsiga: waxaa la diyaariyaa inta waxbarashadu socoto, dugsiguna waa inuu hubiyaa in qof walba boos helo.
+Marka hore shaqo
+Barnaamijyada xirfadeed ee gymnasium waxay si toos ah u geeyaan shaqo. Waa caadi in la shaqeeyo ama la safro sannad ama ka badan, jaamacadduna ma laha da' ugu sarreysa.
+Tobankii qof ee YH dhammeeya siddeed ayaa shaqo haysta sannadka xiga, badankooduna waxay ka shaqeeyaan wixii ay barteen. Halkaas meritvärde si isku mid ah looguma isticmaalo: dugsi walba ayaa doorta ardaydiisa. Barnaamijyada oo dhan waxay ku yaalliin [yrkeshogskolan.se].
+Sida aad u caawin karto
+Weydii koorsooyinka weli haray. Darajooyinkaas weli lambarka way beddeli karaan.
+Goor hore ka hadla xisaabta, Ingiriisiga iyo luqadaha. Koorsooyinka bixiya dhibco dheeraad ah waxaa badanaa la doortaa sannad ka hor.
+Barnaamijka ay ku riyoodaan marka hore dhiga codsiga. Ilmahaaga waxaa la siinayaa doorashada ugu sarreysa ee laga aqbalo, markaa in kor la hiigsado waxba kuma kacayso. [Kala horraysiinta doorashooyinka] waa kama dambays 15 Abriil.
+Marka uu 18 jirsado ilmahaagu waa qof weyn. Isaga ama iyada ayaa codsanaya, jawaabuhuna iyaga ayay u imanayaan, adiga kuma soo socdaan.
+Ballan ka qabso {studie- och yrkesvägledare} (SYV), la-taliyaha waxbarashada ee dugsiga. Waa bilaash, turjubaanna waad codsan kartaa.
+Sannadkan ma ku filnayn? Darajooyinka mar dambe ayaa lagu wanaajin karaa waxbarashada dadka waaweyn, {komvux}, ka dibna mar kale waa la codsan karaa. Waa caadi, mana aha guuldarro.
+Erayada aad arki doonto
+darajo, A ilaa F. E waa gudbid, F waa dhicid
+dhibco: inta ay koorsadu le'eg tahay, ma aha sida wanaagsan ee loo qabtay
+celceliska darajooyinka, ka hor dhibcaha dheeraadka ah
+dhibcaha dheeraadka ah
+buuxiyay shuruudaha, codsan kara
+la aqbalay: boos baad heshay
+ku jira liiska sugitaanka
+qori tuur, marka laba qof isku lambar yihiin
+maalinta ugu dambeysa ee codsiga
+hay'adda bixisa deeqda iyo amaahda ardayda
+waxbarasho xirfadeed oo sare

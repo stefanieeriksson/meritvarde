@@ -17,7 +17,7 @@
 
   const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Two languages: /en is English (js/pages.js sets lang on <html>). Course and programme names stay Swedish, with English beside them (data/en.json).
-  const en = () => document.documentElement.lang === 'en', L = (sv, e) => en() ? e : sv, dot = v => en() ? String(v) : String(v).replace('.', ',');
+  const en = () => document.documentElement.lang !== 'sv', L = (sv, e) => en() ? e : sv, dot = v => en() ? String(v) : String(v).replace('.', ',');
   const num = (v, n) => dot(v.toFixed(n == null ? 2 : n)), int = v => String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, L('\u00a0', ','));
   function tr(n) { // a Swedish course name in English: the subject from the list, with its number or level
     if (D.en[n]) return D.en[n]; const x = /^Ett språk till[:,] (.*)$/.exec(n); if (x) return 'One more language: ' + tr(x[1].replace(/^grund/, 'Moderna språk – grund'));
@@ -167,7 +167,7 @@
     return '<figure class="land"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + L('Hur många program som hade varje antagningspoäng förra hösten', 'How many programmes had each admission score last autumn') + '"><defs><clipPath id="me"><rect x="0" y="0" width="' + x.toFixed(1) + '" height="' + H + '"/></clipPath></defs><path class="all" d="' + path + '"/><path class="mine" clip-path="url(#me)" d="' + path + '"/></svg>' + (mv ? '<i style="left:' + (x / W * 100).toFixed(2) + '%;--x:' + (x / W * 100).toFixed(1) + '%" data-n="' + num(mv) + '"></i>' : '') + '<div class="axis">' + [10, 12.5, 15, 17.5, 20, 22.5].map(v => '<span style="left:' + (v - LO) / (HI - LO) * 100 + '%">' + dot(v) + '</span>').join('') + '</div></figure>';
   }
   function top(c, on, ok) { // the number beside the landscape
-    return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (ok ? pill() : '') + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + count(c) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div>' + (on ? need(c) : '') + '</section>';
+    return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + (pill() || count(c)) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div>' + (on ? need(c) : '') + '</section>';
   }
 
   /* ---------- 4: the worksheet: squared paper, ring your grades ---------- */
@@ -261,7 +261,7 @@
   // Your number in the header, on every page, once there is a grade. Not at /design, where the circles are.
   function badge() {
     const c = !TRY && D && ready() ? now() : null, old = document.querySelector('header .my'); if (!c || !c.pts) { if (old) old.remove(); return; }
-    const a = old || document.createElement('a'), en = document.documentElement.lang === 'en'; a.className = 'my'; a.href = en ? '/en' : '/';
+    const a = old || document.createElement('a'), en = document.documentElement.lang !== 'sv'; a.className = 'my'; a.href = en ? '/en' : '/';
     a.innerHTML = '<span>' + L('Ditt meritvärde', 'Your meritvärde') + '</span> <b>' + num(c.total) + '</b>'; if (!old) document.querySelector('header .lang').before(a);
   }
   function draw(focus) {

@@ -1,0 +1,121 @@
+# pages/parents/tr.txt: the guide for parents in Turkish. How the lines work: tools/tongues.js. Not yet read by a native speaker.
+order: 4
+name: Türkçe
+dir: ltr
+button: Anne veya baba mısınız? Buradan başlayın
+read: Başka bir dilde okuyun
+title: Anne babalar için: İsveç'te üniversiteye giriş nasıl işler
+description: İsveç sistemine yeni olan anne babalar için rehber: puan ne demek, ne zaman ne olur, ne kadar tutar ve nasıl yardım edebilirsiniz.
+enough: Notlar yeterli mi?
+put: Notları hesaplayıcıya girin ve puanı görün. Hesaplayıcı İngilizce ve İsveççedir.
+calc: Meritvärde hesapla
+check: Bu, İngilizce sayfanın çevirisidir. Başvurmadan önce tarihleri ve kuralları [antagning.se](https://www.antagning.se/) adresinden kontrol edin.
+---
+Anne babalar için
+İsveç sistemi sizin için yeni mi? Burada üniversitenin nasıl işlediğini, puanın ne demek olduğunu, ne zaman ne olduğunu ve İsveççe bilmeseniz bile nasıl yardım edebileceğinizi okuyabilirsiniz.
+Sizi şaşırtabilecek şeyler
+İsveç'te üniversiteye giriş, alıştığınızdan çok farklı olabilir.
+Puan karar verir
+Çoğu bölüm için kompozisyon, mülakat veya okuldan mektup gerekmez. Notlar ya da sınav sonucu bir puana çevrilir ve en yüksek puanlar girer.
+Kim olduğunuz önemli değil
+İsim, din, ailenin nereden geldiği ve anne babanın ne iş yaptığı seçimde rol oynamaz. Yer satın alınamaz.
+Birbirinden ayrı iki yol
+Lise notlarıyla ya da ulusal sınavla, yani {högskoleprovet} ile. Bu iki yol birbirinden bağımsızdır ve biri yeterlidir. Çocuğunuz ikisini de deneyebilir.
+Doğrudan bölüme
+Tıp, hukuk ve mühendislik liseden hemen sonra başlar. Tıp veya hukuk için hazırlık bölümü yoktur ve önceden başka bir diploma gerekmez.
+Doğrudan mesleğe
+Tıp, hukuk ve mühendislik liseden hemen sonra başlar. Önceden başka bir diploma gerekmez.
+İstisnalar var mı?
+Tıp, hukuk, mühendislik, psikoloji, hemşirelik ve diğer bölümlerin neredeyse hepsi notlara ve ulusal sınava göre seçer. Başka bir şeye de bakan başlıca bölümler şunlardır:
+*Sanat, tasarım, müzik, tiyatro ve sinema:* çalışma örnekleri veya yetenek sınavı, bazen mülakat.
+*Mimarlık:* yerlerin bir kısmı özel bir sınava göre verilir: {arkitektprovet}. Geri kalanı notlara ve ulusal sınava göre.
+*Polislik:* sağlık, kondisyon ve kişilik testleri ile mülakat. Başvuru ayrıdır ve önce lisenin bitmiş olması gerekir.
+*İş deneyimine göre birkaç yer:* örneğin hemşirelikte ve Linköping'de tıpta.
+Notlar ve sınav dışında bir şey isteniyorsa bölümün sayfasında mutlaka yazar.
+Ne zaman ne olur
+2027 sonbaharında başlayan bölümler için. Sarı, çocuğunuzun bir şey yapması gerektiği anlamına gelir.
+*15 Mart*
+Başvurular açılır
+antagning.se üzerinden.
+*15 Nisan*
+Başvuru için son gün
+Son notlar verilmeden önce.
+*Haziran*
+Son notlar
+Son sınıf bitti.
+*9 Temmuz*
+İlk cevap
+Çocuğunuz nereye girdiğini görür.
+*16 Temmuz*
+Cevap vermek için son gün
+Cevap verilmezse yer başkasına gider.
+*30 Ağustos*
+Dönem başlar
+Bu tarih civarında.
+Bazı bölümlerin tarihleri farklıdır. Yer bekleyenler için ikinci cevap 22 Temmuz'da gelir.
+Meritvärde nedir?
+Çocuğunuzun gymnasium (lise, 16 ile 19 yaş arası) notlarının ortalamasıdır. Buna ileri matematik, İngilizce ve yabancı diller için en fazla 2,5 ek puan eklenir. Mümkün olan en yüksek puan 22,5'tir.
+Sıralama kararın kendisidir
+Her tercih, bir üniversitedeki bir bölümdür ve çocuğunuz tercihleri sıraya koyar. Girebildiği en üstteki tercihte ona yer verilir, altındaki her şey silinir. Örneğin şöyle olabilir:
+*Tıp, Lund*^Bu sefer yetmedi^
+*Tıp, Umeå*^Yer verildi^
+*Hukuk, Uppsala*^Silindi, puan yetse bile^
+*Psikoloji, Stockholm*^Silindi, puan yetse bile^
+Yani her yere başvurup sonra karar vermek gibi değildir. En üste, girebileceğini düşündüğünü değil, en çok istediğini koyun. Üstteki bir tercihe girememek alttakilere zarar vermez.
+Sıralamayı 15 Nisan'dan önce konuşun. Ondan sonra çocuğunuz tercih silebilir ama yeni tercih ekleyemez ve sırayı değiştiremez. Başvuru ücretsizdir, bu yüzden gerçekten gitmek isteyeceği her bölümü ekleyin.
+[Sıralama hakkında daha fazlası: antagning.se]
+Girmenin iki yolu var
+Notlarla
+Yerlerin en az üçte biri. Bizim hesapladığımız puan budur.
+Ulusal sınavla
+Yerlerin en az üçte biri. {Högskoleprovet} isteğe bağlıdır ve yılda iki kez yapılır.
+İkisi birden kullanılabilir ve biri diğerine asla zarar vermez. Zayıf bir sınav sonucu notlarla girme şansını azaltmaz, düşük notlar da sınavla girme şansını azaltmaz. Yeter ki istenen dersler geçilmiş olsun.
+İki kişinin puanı aynıysa ne olur?
+O zaman yer genellikle kurayla belirlenir: {lottning}. Bu tamamen şanstır ve kimse etkileyemez. Bazı bölümler önce ulusal sınavın sonucuna bakar, örneğin Göteborg'da tıp. Bu da, en yüksek notlarla bile sınava girmek için bir neden daha.
+Yüksek puan her zaman yetmez
+Çocuğunuzun ayrıca {behörig} olması, yani şartları karşılaması gerekir: bölümün istediği dersleri geçmiş olmalıdır. Örneğin mühendislik çok matematik ister. Bölümün sayfasında "{behörighet}" kelimesini arayın.
+Ne kadar tutar?
+Burada yaşayan çoğu aile için: hiç. Hem başvuru hem de okumak şu kişiler için ücretsizdir:
+İsveç, AB, AEA veya İsviçre vatandaşları
+İsveç'te kalıcı oturma izni olanlar
+okumak dışında bir nedenle geçici oturma izni olanlar.
+*Çalışma izniyle mi buradasınız?* O zaman çocuklarınız da ödemez. Annesi veya babası İsveç'te çalıştığı için oturma izni olan bir çocuk ne başvuru ücreti ne de öğrenim ücreti öder.
+İzin okumak içinse, sizin ya da çocuğunuzun, ücret olabilir. Emin değil misiniz? [universityadmissions.se adresinde birkaç soruyu cevaplayın].
+Devlet geçim masraflarına yardım eder
+Öğrenciler okurken {CSN} kurumundan para alabilir. 2027 yılında tam zamanlı okuyanlar için:
+Geri ödenmeyen yardım
+*1.037 kr*
+haftada
+İsteyene kredi
+*2.384 kr*
+haftada en fazla. Daha sonra faiziyle geri ödenir.
+Anne babanın gelirine bağlı değildir. Çocuğunuz yardımı alıp krediyi almayabilir.
+*Vatandaş değil misiniz?* Kalıcı oturma izni veya mülteci olarak verilen izinle çocuğunuzun genellikle CSN hakkı vardır. Çalışma izni olan birinin aile üyesi olarak İsveç'te bulunanların ise genellikle yoktur. Vakit varken [CSN'ye sorun].
+Üniversite tek yol değil
+Meslek sahibi olmak için üniversiteye gitmek şart değil. Liseden sonra yaygın yollar şunlardır:
+Üniversite
+Genellikle üç ile beş yıl. Doktor, avukat, hemşire ve öğretmen gibi bazı meslekler için gereklidir.
+{Yrkeshögskola}, YH
+Mesleki yükseköğretim, genellikle bir ile iki yıl. Çoğu ücretsizdir ve CSN hakkı verir. Sürenin yaklaşık dörtte biri bir iş yerinde geçer. Çocuğunuzun başvurmadan önce iş yeri bulması gerekmez: bu, okurken ayarlanır ve okul herkesin bir yeri olmasını sağlamak zorundadır.
+Önce çalışmak
+Lisedeki meslek bölümleri doğrudan işe götürür. Bir yıl veya daha uzun süre çalışmak ya da seyahat etmek yaygındır ve üniversite için üst yaş sınırı yoktur.
+YH bitiren her on kişiden sekizi ertesi yıl bir işte çalışır ve çoğu okuduğu alandadır. Meritvärde orada aynı şekilde kullanılmaz: her okul öğrencilerini kendi seçer. Bütün bölümler [yrkeshogskolan.se] adresindedir.
+Nasıl yardım edebilirsiniz
+Hangi derslerin kaldığını sorun. O notlar puanı hâlâ değiştirebilir.
+Matematik, İngilizce ve yabancı diller hakkında erken konuşun. Ek puan veren dersler çoğu zaman bir yıl önceden seçilir.
+Hayalindeki bölümü başvuruda ilk sıraya koyun. Çocuğunuza girebildiği en üstteki tercih verilir, yani yüksek hedeflemenin bir bedeli yoktur. [Tercihlerin sırası] 15 Nisan'da kesinleşir.
+Çocuğunuz 18 yaşında yetişkindir. Kendisi başvurur ve cevaplar size değil, ona gelir.
+Okulun {studie- och yrkesvägledare} (SYV) görevlisinden, yani eğitim danışmanından randevu alın. Ücretsizdir ve tercüman isteyebilirsiniz.
+Bu yıl yetmedi mi? Notlar daha sonra yetişkin eğitiminde, {komvux}, yükseltilebilir ve yeniden başvurulabilir. Bu yaygındır ve başarısızlık değildir.
+Karşınıza çıkacak kelimeler
+not, A'dan F'ye. E geçer, F kalır
+kredi: dersin ne kadar iyi geçtiğini değil, ne kadar büyük olduğunu gösterir
+ek puanlardan önceki not ortalaması
+ek puanlar
+şartları karşılayan, başvurabilir
+kabul edildi: girdiniz
+bekleme listesinde
+kura, iki kişinin puanı aynı olduğunda
+başvuru için son gün
+öğrenci yardımını ve kredisini ödeyen kurum
+mesleki yükseköğretim

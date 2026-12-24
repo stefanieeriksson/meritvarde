@@ -1,6 +1,8 @@
 /* css/base.css: fonts, resets and the plain structure. The colours are set in css/look.css. */
 @font-face{font-family:Bricolage;src:url(../fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Figtree;src:url(../fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Bricolage;src:url(../fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Figtree;src:url(../fonts/figtree-latin-ext-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:SplineMono;src:url(../fonts/spline-sans-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:SplineMono;src:url(../fonts/spline-sans-mono-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{--bg:#fff;--ink:#111;--mute:#555;--line:#ddd;--acc:#000;--acct:#fff;--field:#fff;--r:8px;--font:system-ui,sans-serif;--head:var(--font)}

@@ -12,14 +12,14 @@
   const root = document.documentElement, TRY = /^\/design\/?$/.test(location.pathname), last = p => p.show || p.v[p.v.length - 1];
   for (const p of Object.values(PAGES)) { try { p.now = TRY && localStorage.getItem(p.key); } catch (e) {} if (!p.v.includes(p.now)) p.now = last(p); }
   function draw() {
-    const p = PAGES[root.dataset.page], [layout, look] = p ? p.as[p.now] : document.querySelector('main .prog21') ? ['0', root.dataset.d === '29' || document.querySelector('main .prog21:not(.text)') ? 'mix' : ''] : [];
+    const p = PAGES[root.dataset.page.replace(/^(\/en\/parents)\/.*/, '$1')], [layout, look] = p ? p.as[p.now] : document.querySelector('main .prog21') ? ['0', root.dataset.d === '29' || document.querySelector('main .prog21:not(.text)') ? 'mix' : ''] : [];
     Object.entries({ pick: p && p.now, pv: layout, style: look }).forEach(([k, v]) => { if (v) root.dataset[k] = v; else delete root.dataset[k]; });
     if (!p || !TRY) return; let box = document.querySelector('.pv');
     if (!box) { box = document.createElement('div'); box.className = 'pv'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Version of this page'); document.querySelector('h1').before(box); }
     box.innerHTML = p.v.map(k => '<button type="button" data-pv="' + k + '" aria-pressed="' + (k === p.now) + '">' + k + '</button>').join('');
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest('.pv button'), p = PAGES[root.dataset.page]; if (!b || !p) return;
+    const b = e.target.closest('.pv button'), p = PAGES[root.dataset.page.replace(/^(\/en\/parents)\/.*/, '$1')]; if (!b || !p) return;
     p.now = b.dataset.pv; try { localStorage.setItem(p.key, p.now); } catch (err) {} draw(); document.querySelector('.pv [aria-pressed=true]').focus();
   });
   document.addEventListener('page', draw); draw();
