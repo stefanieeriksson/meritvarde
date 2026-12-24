@@ -284,6 +284,10 @@
     const T = st(), all = D.gy[S.y].add.concat(LEVELS[S.y].map(x => x[0]), LANGS[S.y]), s = all.find(x => x.toLowerCase() === n.toLowerCase() || sub(x).toLowerCase() === n.toLowerCase()) || n, r = S.y === '25' && T.rows.find(x => x.s === s);
     if (r) r.p += p; else T.rows.push({ s, p, g: '' });
   }
+  function added(name, e) { // the box stays where it is on the screen. The search field gets the focus back only after Enter in it: on a phone it opens the keyboard
+    const at = () => app.querySelector('.add5').getBoundingClientRect().top, was = at(), typed = !e.isTrusted; if (!typed) document.activeElement.blur();
+    S.added = name; done(typed ? '[data-more]' : null); delete S.added; save(); window.scrollBy({ top: at() - was, behavior: 'instant' });
+  }
   function setTo(r, g) { r.g = g; if (g !== 'F') { delete r.e; delete r.f; } }
   function setGrade(i, g, viaKey) {
     const r = st().rows[i]; if (!r) return; setTo(r, r.g === g && !viaKey ? '' : g); if (canSplit(r)) S.fo = i;
@@ -310,8 +314,8 @@
     else if (q.fp) { const [i, v] = q.fp.split(':'); T.rows[+i].f = +v; S.fo = +i; done(); }
     else if (q.fo) { S.fo = +q.fo; done(); }
     else if (q.fill) { T.rows.forEach(r => { if (!r.g) r.g = q.fill; }); done(); }
-    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); S.added = both(LEVELS[S.y][+q.lev][2]); done('[data-more]'); delete S.added; save(); }
-    else if (q.addc) { addCourse(q.addc, 100); S.added = both(q.addc); done('[data-more]'); delete S.added; save(); }
+    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); added(both(LEVELS[S.y][+q.lev][2]), e); }
+    else if (q.addc) { addCourse(q.addc, 100); added(both(q.addc), e); }
     else if (q.g) { const [i, g] = q.g.split(':'); setGrade(+i, g); }
     else if (q.x) { T.rows.splice(+q.x, 1); S.ed = -1; done(); }
     else if ('clear' in q) { app.innerHTML = ''; S = fresh(); done(); window.scrollTo(0, 0); }
