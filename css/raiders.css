@@ -1,4 +1,4 @@
-/* css/raiders.css: an old adventure film at /raiders, on the preview only: a sun-bleached map, leather, brass and torchlight. Only the look: no sizes, spacing or words.
+/* css/raiders.css: an old adventure film at /raiders: a sun-bleached map, leather, brass and torchlight. Only the look: no sizes, spacing or words.
    It gives the colours in css/look.css new values. size-adjust makes these letters as wide as the normal ones, so that lines break in the same places. */
 @font-face{font-family:Matinee;src:url(../fonts/trade-winds-latin-400-normal.woff2) format('woff2');font-weight:400 900;font-display:swap;size-adjust:96%}
 @font-face{font-family:Journal;src:url(../fonts/alegreya-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap;size-adjust:109%}

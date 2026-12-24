@@ -96,9 +96,7 @@ for (const f of ['icon.svg', 'icon-180.png', 'css', 'js', 'data', 'fonts', 'shar
 for (const f of fs.readdirSync(path.join(dist, 'js'))) fs.writeFileSync(path.join(dist, 'js', f), read('js/' + f).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, ''));
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
 // /truten and /subject are the calculator with something extra (js/app.js). /kawaii, /raiders and /polish are the whole site in another style (css/kawaii.css ...)
-const PREVIEW_ONLY = { polish: ['css/polish.css'], raiders: ['css/raiders.css', 'fonts/trade-winds', 'fonts/alegreya', 'fonts/LICENSE-trade-winds', 'fonts/LICENSE-alegreya'] }; // styles that never go to meritvarde.nu, and their files
-const SKINS = ['kawaii', 'raiders', 'polish'].filter(s => !LIVE || !PREVIEW_ONLY[s]), extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
-if (LIVE) for (const f of ['css', 'fonts'].flatMap(d => fs.readdirSync(path.join(dist, d)).map(x => d + '/' + x))) if (Object.values(PREVIEW_ONLY).flat().some(x => f.startsWith(x))) fs.rmSync(path.join(dist, f));
+const SKINS = ['kawaii', 'raiders', 'polish'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
 for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('<html ', `<html data-skin="${s}" `).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/css/${s}.css">\n</head>`));
 fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${SKINS.includes(a.slice(1)) ? a.slice(1) : 'index'}.html 200`)).join('\n') + '\n');
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
