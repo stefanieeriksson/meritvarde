@@ -213,7 +213,7 @@
       if (d >= 27) want.querySelectorAll('details[name]').forEach(x => x.removeAttribute('name')); // several questions can be open
     });
   }
-  document.addEventListener('page', () => { dress(); mine(); });
+  document.addEventListener('page', () => { dress(); mine(); badge(); });
   // 21: the grades in groups, in one box: [name, which subjects, English]. Each group shows its own average.
   const GROUPS = () => AREAS.map(([n, , re, e]) => n === 'Resten' ? ['Övrigt', re, 'Other'] : [n, re, e]);
   function grouped(T) {
@@ -234,13 +234,19 @@
       e.textContent = !n ? num(gap) + L(' till', ' to go') : t.length === 1 ? L('du når den', 'you reach it') : n === t.length ? L('du når alla ', 'you reach all ') + n : L('du når ', 'you reach ') + n + L(' av ', ' of ') + t.length;
     });
   }
+  // Your number in the header, on every page, once there is a grade. Not at /design, where the circles are.
+  function badge() {
+    const c = !TRY && D && ready() ? now() : null, old = document.querySelector('header .my'); if (!c || !c.pts) { if (old) old.remove(); return; }
+    const a = old || document.createElement('a'), en = document.documentElement.lang === 'en'; a.className = 'my'; a.href = en ? '/en' : '/';
+    a.innerHTML = '<span>' + L('Ditt meritvärde', 'Your meritvärde') + '</span> <b>' + num(c.total) + '</b>'; if (!old) document.querySelector('header .lang').before(a);
+  }
   function draw(focus) {
     if (TRY || d === '4') document.querySelector('link[rel=icon]').href = document.querySelector('.mark img').src = d === '4' ? '/icon-v4.svg' : '/icon.svg';
     if (TRY) document.getElementById('dots').innerHTML = Object.keys(DESIGNS).map(k => '<button type="button" data-design="' + k + '" aria-pressed="' + (d === k) + '" aria-label="Design ' + k + ': ' + DESIGNS[k] + '" title="' + DESIGNS[k] + '">' + k + '</button>').join('');
     dress(); if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 7: d7, 22: d5, 25: d5, 26: d5, 27: d5, 28: d5, 29: d5 }[d](); mine();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 22: d5, 25: d5, 26: d5, 27: d5, 28: d5, 29: d5 }[d](); mine(); badge();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };

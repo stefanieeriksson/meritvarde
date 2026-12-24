@@ -1,0 +1,4 @@
+/* css/fail.css: version 1 of /en/failed-course: the question that decides comes first. The rest is from css/parents.css. */
+[data-pv="1"][data-d] .text .how .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;border:1px solid var(--line);border-top:3px solid var(--yel);border-radius:12px}.yn>div{padding:20px 28px 24px}.yn>div+div{border-left:1px solid var(--line)}.yn b{display:block;color:var(--acc);font:750 40px/1.15 var(--head);letter-spacing:-.025em}[data-pv="1"][data-d] .text .how .yn p{margin:6px 0 0;max-width:46ch}
+[data-page="/en/failed-course"][data-pv="1"] .text .how details{margin-top:18px;border-top:1px solid var(--line)}[data-page="/en/failed-course"][data-pv="1"] .text .how details .turn{margin:12px 0 16px}
+@media(max-width:620px){[data-pv="1"][data-d] .text .how .yn{grid-template-columns:minmax(0,1fr)}.yn>div{padding:16px 18px 18px}.yn>div+div{border-left:0;border-top:1px solid var(--line)}.yn b{font-size:34px}}
