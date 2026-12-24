@@ -12,12 +12,19 @@ const T = {
   en: { kept: 'No. Everything stays in your own browser, and the grades are never sent to us. We don\'t ask for a name, an email or a personal number, so we don\'t know who you are.', wipe: 'Clear everything', into: 'How to get into', into2: 'What does it take to get in?', took: 'The meritvärde at the easiest and the hardest place in autumn 2026.', enough: 'Are the grades enough?', put: 'Put them in the calculator to get the meritvärde.', menu: 'Pages', more: 'Read more', calc: 'Calculate your meritvärde', loading: 'Loading the calculator...', noscript: 'The calculator needs JavaScript. <a href="/en/swedish-gymnasium-points">How to calculate it yourself</a>.' }
 };
 const thousands = n => String(n).replace(/\B(?=(\d{3})+$)/g, ','), attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const ends = rx => { const x = P.filter(p => new RegExp(rx, 'i').test(p[0])).sort((a, b) => a[3] - b[3]); if (!x.length) fail('no programme matches ' + rx); return { x, lo: x[0], hi: x[x.length - 1], free: x.filter(p => !p[3]).length }; };
+const spot = p => `<span lang="sv">${p[1]}</span>`; // the university
 const facts = html => html // figures come from data/admissions.json, so they follow when it is updated
   .replace(/{{all}}/g, thousands(P.length)).replace(/{{zero}}/g, thousands(P.filter(p => !p[3]).length)).replace(/{{reach:([\d.]+)}}/g, (m, v) => thousands(P.filter(p => p[3] <= +v).length))
   .replace(/{{share:([\d.]+)}}/g, (m, v) => (P.filter(p => p[3] <= +v).length / P.length * 100).toFixed(1))
   .replace(/{{range:(.*?)\|(.*?)\|(.*?)\|(.*?)}}/g, (m, rx, name, sv, to) => { // English only: a mark from the easiest to the hardest place, on a scale from 10 to 22.5
     const x = P.filter(p => new RegExp(rx, 'i').test(p[0])).map(p => p[3]).sort((a, b) => a - b), lo = x[0], hi = x[x.length - 1], at = n => ((Math.max(n, 10) - 10) / 12.5 * 100).toFixed(1); if (!x.length) fail('no programme matches ' + rx);
     return `<li><span><b><a href="${to}">${name}</a></b><small lang="sv">${sv}</small></span><i style="--f:${at(lo)}%;--p:${at(hi)}%"></i><em>${lo ? lo.toFixed(2) + ' to ' : 'up to '}${hi.toFixed(2)}</em></li>`;
+  })
+  .replace(/{{(lo|hi|less|loat|hiat|free|of):(.*?)}}/g, (m, k, rx) => { const { x, lo, hi, free } = ends(rx); return { lo: () => lo[3].toFixed(2), hi: () => hi[3].toFixed(2), less: () => (lo[3] - 2.5).toFixed(2), loat: () => spot(lo), hiat: () => spot(hi), free: () => free, of: () => x.length }[k](); })
+  .replace(/{{ends:(.*?)\|(.*?)\|(.*?)\|(.*?)}}/g, (m, rx, name, sv, to) => { // as range, with the place at both ends
+    const { x, lo, hi, free } = ends(rx), at = n => ((Math.max(n, 10) - 10) / 12.5 * 100).toFixed(1);
+    return `<li><span class="n"><b><a href="${to}">${name}</a></b><small lang="sv">${sv}</small></span><span class="lo"><b>${free ? 'Everyone' : lo[3].toFixed(2)}</b><small>${free ? `eligible got in at ${free} of ${x.length}` : spot(lo)}</small></span><i${free ? ' class="all"' : ''} style="--f:${at(lo[3])}%;--p:${at(hi[3])}%"></i><span class="hi"><b>${hi[3].toFixed(2)}</b><small>${spot(hi)}</small></span></li>`;
   })
   .replace(/{{scores:(.*?)\|(.*?)\|(.*?)}}/g, (m, rx, name, sv) => {
     const x = P.filter(p => new RegExp(rx, 'i').test(p[0])).map(p => p[3]).sort((a, b) => a - b); if (!x.length) fail('no programme matches ' + rx);
@@ -110,7 +117,7 @@ function html(p) {
   // a section is the same page as the calculator, so search engines are told that the calculator page is the one to show
   const links = (open ? '' : '<meta name="robots" content="noindex">\n') + `<link rel="canonical" href="${abs(own ? home : p.address)}">` + (pair ? `\n<link rel="alternate" hreflang="${p.lang}" href="${abs(p.address)}">\n<link rel="alternate" hreflang="${sib.lang}" href="${abs(sib.address)}">` : '');
   const cta = `<p><a class="cta" href="${home}">${t.calc}</a></p>`, next = `<div class="next"><div><h2>${t.enough}</h2><p>${t.put}</p></div><a class="cta" href="${home}">${t.calc}</a></div>`;
-  const intro = p.top.trim() + (own ? '' : p.look ? `\n<article class="prog21 text">\n${p.text}\n${next}\n</article>` : (p.fresh || p.remade ? '\n' + alt([p.fresh ? '22 ' + GROUPED : GROUPED, `<article class="prog21${p.fresh ? '' : ' text'}">\n${p.fresh || p.remade}\n</article>`]).trim() : '') + `\n<article class="read">\n${p.text}\n${cta}\n</article>`);
+  const intro = p.top.trim() + (own ? '' : p.look ? `\n<article class="prog21 text">\n${p.remade || p.text + '\n' + next}\n</article>` : (p.fresh || p.remade ? '\n' + alt([p.fresh ? '22 ' + GROUPED : GROUPED, `<article class="prog21${p.fresh ? '' : ' text'}">\n${p.fresh || p.remade}\n</article>`]).trim() : '') + `\n<article class="read">\n${p.text}\n${cta}\n</article>`);
   const v = { lang: p.lang, view: own ? home : p.address, look: p.look ? ` data-look="${p.look}"` : '', title: attr(p.title) + N, description: attr(p.description), links, home, nav, intro, map: MAP, hidden: own ? '' : ' hidden', loading: t.loading, noscript: t.noscript,
     switch: `<a class="lang" href="${p.other}" lang="${sib.lang}" hreflang="${sib.lang}">${sib.lang === 'en' ? 'English' : 'Svenska'}</a>`, below: own ? alt(['22', UNDER[p.lang][0]], [OLDER, UNDER[p.lang][1]], ['28', first], ['29', first.replace(/<p>[^<]*(<\/p><\/details>)(?=\s*<\/div>\s*<\/div>\s*<\/section>)/, `<p>${t.kept}</p><p class="wipe"><button type="button" data-wipe>${t.wipe}</button> <span role="status"></span></p></details>`)]) + p.below + '\n' + links2 + more : links2 + more + `\n<div class="info">${src(p.lang)}</div>` };
   return read('index.html').replace(/{{(\w+)}}/g, (m, k) => k in v ? v[k] : m);
