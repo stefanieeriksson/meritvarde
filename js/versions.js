@@ -8,6 +8,7 @@
     '/en/grades-needed': { key: 'meritvarde.p2', v: ['2', '4'], as: { 2: ['1'], 4: ['1', 'mix'] } },
     '/en/failed-course': { key: 'meritvarde.p3', v: ['0', '1', '2', '3'], as: { 0: ['0'], 1: ['1'], 2: ['2'], 3: ['2', 'mix'] } }
   };
+  PAGES['/vilka-betyg-kravs'] = PAGES['/en/grades-needed']; // the same page in Swedish
   const root = document.documentElement, TRY = /^\/design\/?$/.test(location.pathname), last = p => p.v[p.v.length - 1];
   for (const p of Object.values(PAGES)) { try { p.now = TRY && localStorage.getItem(p.key); } catch (e) {} if (!p.v.includes(p.now)) p.now = last(p); }
   function draw() {
