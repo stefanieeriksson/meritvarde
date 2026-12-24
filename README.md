@@ -32,7 +32,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `icon-v4.svg` | number 23, a comma as three bars: the same two places while design 4 is showing at `/design` |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 
-**The designs**: visitors always get 29 (Stefanie, 24 Dec 2026). At `/design` (not linked from anywhere) circles in the header switch between them; `/29` is design 29 on its own,
+**The designs**: visitors always get 29 (Stefanie, 24 Dec 2026). **The courses** are grouped as on a study plan in 29: gymnasiegemensamma, programgemensamma, inriktning, and what the student has added; by subject only at `/subject`, and in 22 to 28. At `/design` (not linked from anywhere) circles in the header switch between them; `/29` is design 29 on its own,
 without circles.
 All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
 number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 to 21, 23 and 24 were dropped (Dec 2026) and nothing is renumbered.

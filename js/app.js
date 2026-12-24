@@ -27,11 +27,13 @@
   const st = () => S[S.y], prog = () => D.gy[S.y].programs.find(p => p.id === st().prog), ready = () => { const p = prog(); return !!p && (!p.inr || !!st().inr); };
   const now = () => calc(st().rows, S.y, st().ma, st().sp), word = () => S.y === '11' ? L('kurs', 'course') : L('ämne', 'subject'), words = () => S.y === '11' ? L('kurser', 'courses') : L('ämnen', 'subjects'), pt = p => p + L(' poäng', ' points');
 
+  // How many of the programme's courses are the ones everyone in gymnasium takes: they come first in the data, and Swedish is the last of them.
+  const shared = p => Object.keys(p.s).reduce((n, k, i) => k.startsWith('Svenska') ? i + 1 : n, 0);
   function fillRows() { // the programme's courses; grades already set are kept
-    const p = prog(), T = st(), old = {}, sum = {}; T.rows.forEach(r => { if (r.g) old[r.s] = r; });
+    const p = prog(), T = st(), old = {}, sum = {}, common = p ? shared(p) : 0; T.rows.forEach(r => { if (r.g) old[r.s] = r; });
     const i = p && p.inr && p.inr.find(x => x.n === T.inr);
     [p && p.s, i && i.s].filter(Boolean).forEach(o => Object.keys(o).forEach(k => { sum[k] = (sum[k] || 0) + o[k]; }));
-    T.rows = Object.keys(sum).map(k => ({ s: k, p: sum[k], g: '', ...(old[k] && { g: old[k].g, e: old[k].e, f: old[k].f }) }));
+    T.rows = Object.keys(sum).map((k, n) => ({ s: k, p: sum[k], g: '', k: n < common ? 0 : p.s[k] ? 1 : 2, ...(old[k] && { g: old[k].g, e: old[k].e, f: old[k].f }) }));
   }
 
   /* ---------- parts that every design uses ---------- */
@@ -216,8 +218,15 @@
   document.addEventListener('page', () => { dress(); mine(); badge(); });
   // 21: the grades in groups, in one box: [name, which subjects, English]. Each group shows its own average.
   const GROUPS = () => AREAS.map(([n, , re, e]) => n === 'Resten' ? ['Övrigt', re, 'Other'] : [n, re, e]);
+  // 29: as on the school's study plan. A row's k is set by fillRows; a course the student has added has none and comes last. At /subject the groups are by subject.
+  const PLAN = () => [L('Gymnasiegemensamma ämnen', 'Courses everyone takes'), L('Programgemensamma ämnen', 'Programme courses'), L('Inriktning', 'Orientation'), L('Fördjupning och individuellt val', 'Specialisation and own choices')], BYSUBJECT = /^\/subject\/?$/.test(location.pathname);
+  function planOf(r) {
+    if (r.k != null) return r.k; const p = prog(), k = p ? Object.keys(p.s).indexOf(r.s) : -1, i = p && (p.inr || []).find(x => x.n === st().inr);
+    return k >= 0 ? (k < shared(p) ? 0 : 1) : i && i.s[r.s] ? 2 : 3;
+  }
   function grouped(T) {
-    const used = new Set();
+    const used = new Set(), box = (n, xs) => { const a = calc(xs.map(x => x[0]), S.y, 9, 1); return '<section><h3>' + n + (a.pts ? '<small>' + L('Snitt ', 'Average ') + '<b>' + num(a.avg) + '</b></small>' : '') + '</h3><ul class="rows5">' + xs.map(x => row(x[0], x[1])).join('') + '</ul></section>'; };
+    if (d === '29' && !BYSUBJECT && prog()) return '<div class="groups">' + PLAN().map((n, k) => { const xs = T.rows.map((r, i) => [r, i]).filter(x => planOf(x[0]) === k); return xs.length ? box(n, xs) : ''; }).join('') + '</div>';
     return '<div class="groups">' + GROUPS().map(([n, re, e]) => {
       const xs = T.rows.map((r, i) => [r, i]).filter(x => !used.has(x[1]) && re.test(x[0].s)); xs.forEach(x => used.add(x[1])); if (!xs.length) return '';
       const a = calc(xs.map(x => x[0]), S.y, 9, 1); return '<section><h3>' + L(n, e) + (a.pts ? '<small>' + L('Snitt ', 'Average ') + '<b>' + num(a.avg) + '</b></small>' : '') + '</h3><ul class="rows5">' + xs.map(x => row(x[0], x[1])).join('') + '</ul></section>';

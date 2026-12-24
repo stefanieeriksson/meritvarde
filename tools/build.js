@@ -128,7 +128,7 @@ for (const f of ['icon.svg', 'icon-v4.svg', 'icon-180.png', 'css', 'js', 'data',
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
 // The addresses: every page, and /design, /truten and one for each design, which are the calculator with something extra (js/app.js, js/pages.js).
 const designs = [...read('js/app.js').match(/const DESIGNS = {(.*?)};/)[1].matchAll(/(\d+):/g)].map(m => '/' + m[1]); // /11 is design 11 without the circles
-const extra = ['/design', '/truten', ...designs].map(a => [a, '/index.html']);
+const extra = ['/design', '/truten', '/subject', ...designs].map(a => [a, '/index.html']);
 fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => [p.address, '/' + file(p.address)]).concat(extra).map(x => x.join(' ') + ' 200').join('\n') + '\n');
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(x => x[0] + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);
