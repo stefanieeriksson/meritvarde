@@ -66,7 +66,7 @@ function program(x, d, lang) {
     description: spread + L(' Se betyg och högskoleprov för varje skola, hur gränsen har ändrats och vilka kurser som krävs.', ' See the grades for every school, how the limit has changed and which courses are required.') };
 }
 for (const x of JSON.parse(read('pages/programs-text.json'))) for (const l of ['sv', 'en']) pages.push(program(x, PD.p[x.address] || fail(x.address + ' has no figures: run tools/build_programs.py'), l));
-const NEW = Object.fromEntries(['sv', 'en'].map(l => [l, `<template data-for="20 21 22 23 24 25">${read(`pages/new/${l}.html`).replace(/^<!--.*?-->\s*/, '').trim()}</template>\n`])); // js/app.js shows it in those designs instead of the element after it
+const NEW = Object.fromEntries(['sv', 'en'].map(l => [l, `<template data-for="20 21 22 23 24 25 26">${read(`pages/new/${l}.html`).replace(/^<!--.*?-->\s*/, '').trim()}</template>\n`])); // js/app.js shows it in those designs instead of the element after it
 const texts = pages.slice(); // a section is the calculator page with its own address and title
 for (const x of SEC) pages.push({ ...pages.find(p => p.address === HOME[x.lang]), ...x, section: x.id });
 const by = Object.fromEntries(pages.map(p => [p.address, p])), src = lang => /<p class="src">[\s\S]*?<\/p>/.exec(by[lang === 'sv' ? '/' : '/en'].below)[0];
@@ -81,7 +81,7 @@ function html(p) {
   const more = `<nav class="readmore" aria-label="${t.more}"><h2>${t.more}</h2>` + list(texts.filter(x => !x.kind), x => /<h1>(.*?)<\/h1>/.exec(x.top)[1]) + `<h2>${t.into}</h2>` + list(texts.filter(x => x.kind), x => x.short, ' class="prog"') + '</nav>';
   // a section is the same page as the calculator, so search engines are told that the calculator page is the one to show
   const links = (open ? '' : '<meta name="robots" content="noindex">\n') + `<link rel="canonical" href="${abs(own ? home : p.address)}">` + (pair ? `\n<link rel="alternate" hreflang="${p.lang}" href="${abs(p.address)}">\n<link rel="alternate" hreflang="${sib.lang}" href="${abs(sib.address)}">` : '');
-  const cta = `<p><a class="cta" href="${home}">${t.calc}</a></p>`, intro = p.top.trim() + (own ? '' : (p.fresh ? `\n<template data-for="21 22 23 24 25"><article class="prog21">\n${p.fresh}\n</article></template>` : '') + `\n<article class="read">\n${p.text}\n${cta}\n</article>`);
+  const cta = `<p><a class="cta" href="${home}">${t.calc}</a></p>`, intro = p.top.trim() + (own ? '' : (p.fresh ? `\n<template data-for="21 22 23 24 25 26"><article class="prog21">\n${p.fresh}\n</article></template>` : '') + `\n<article class="read">\n${p.text}\n${cta}\n</article>`);
   const v = { lang: p.lang, view: own ? home : p.address, title: attr(p.title) + N, description: attr(p.description), links, home, nav, intro, map: MAP, hidden: own ? '' : ' hidden', loading: t.loading, noscript: t.noscript,
     switch: `<a class="lang" href="${p.other}" lang="${sib.lang}" hreflang="${sib.lang}">${sib.lang === 'en' ? 'English' : 'Svenska'}</a>`, below: own ? NEW[p.lang] + p.below + '\n' + more : more + `\n<div class="info">${src(p.lang)}</div>` };
   return read('index.html').replace(/{{(\w+)}}/g, (m, k) => k in v ? v[k] : m);

@@ -20,7 +20,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
 | `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
-| `css/d4.css`, `css/d7.css`, `css/d19.css`, `css/d20.css`, `css/d21.css`, `css/d22.css` (22 to 24), `css/d25.css` | what is special to each design |
+| `css/d4.css`, `css/d7.css`, `css/d19.css`, `css/d20.css`, `css/d21.css`, `css/d22.css` (22 to 24), `css/d25.css`, `css/d26.css` | what is special to each design |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -39,7 +39,7 @@ programmes you stand between.
 19: only the results have a strip (light grey with the
 header's yellow line) and coloured scores, the grades are one box, the choices are filled with colour (yellow for vocational programmes), the rest is plain. 20 is 19 with the details worked through (thin edges, no fake depth, one control per row, a flag on the chart). 21 is 20 with the grades in groups and its own look for the
 text and programme pages. 22 is 21 on white, 23 on a lighter grey, 24 is 21 with group headings that stand out a little more.
-25 is 22 with a dark blue line under the group names and separate, filled grade buttons.
+25 is 22 with a dark blue line under the group names and separate, filled grade buttons. 26 is 25 with the group names on a light blue strip as well.
 **A change goes in the newest design only** (Stefanie, 24 Dec 2026): the older ones must stay as they were, so she can compare. Texts for some designs only
 go in a `<template data-for="20 21">` before the element they replace (`dress` in `js/app.js`).
 
