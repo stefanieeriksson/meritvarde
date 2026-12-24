@@ -15,7 +15,7 @@
     if (was !== root.lang) document.dispatchEvent(new Event('language'));
   }
   function set(p, doc) { // address, title, menu and the language link
-    cur = p; document.title = PAGES[p][0] + N;
+    cur = p; document.title = PAGES[p][0] + N; window.trackPage(p, PAGES[p][0]);
     document.querySelectorAll('header nav a').forEach(a => { if (a.getAttribute('href') === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (doc) { $('header .lang').replaceWith(document.importNode($('header .lang', doc), true)); $('meta[name=description]').content = $('meta[name=description]', doc).content; }
   }
@@ -50,5 +50,5 @@
   window.addEventListener('popstate', e => { const t = e.state || {}, p = t.p || (stay ? '/' : path()); if (PAGES[p] && p !== cur) go(p, false, false, t.y); else if (t.a) window.scrollTo({ top: t.y, behavior: 'instant' }); }); // back within the questions: js/app.js
   ['wheel', 'touchmove', 'keydown', 'click'].forEach(t => window.addEventListener(t, () => { moved = true; }, { passive: true }));
   if (PAGES[cur] && PAGES[cur][2]) { const start = cur; show(start); document.addEventListener('calculator-ready', () => { if (!moved && cur === start) show(start); }); }
-  foot();
+  foot(); if (PAGES[cur]) window.trackPage(cur, PAGES[cur][0]);
 })();

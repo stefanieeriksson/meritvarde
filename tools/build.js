@@ -4,6 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const LAUNCHED = false; // set to true at launch: until then every page tells search engines to stay away
+const TRACK = process.env.TRACK_URL || ''; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent
 const SITE = 'https://meritvarde.nu', NAME = ' | Meritvärde.nu', root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const open = LAUNCHED && process.env.CONTEXT === 'production'; // Netlify says which build it is: previews are never for search engines
 const { facts, cap } = require('./figures.js'), programs = require('./programs.js'), tongues = require('./tongues.js')();
@@ -63,7 +64,7 @@ function html(p) {
   const next = `<div class="next"><div><h2>${t.enough}</h2><p>${t.put}</p></div><a class="cta" href="${home}">${t.calc}</a></div>`;
   const values = {
     lang: p.lang, page: own ? home : p.address, dir: p.tongue && p.tongue.dir === 'rtl' ? ' dir="rtl"' : '', look: own ? '' : ` class="page${p.look ? ' ' + p.look : ''}"`,
-    title: attr(p.title) + NAME, description: attr(p.description), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS,
+    title: attr(p.title) + NAME, description: attr(p.description), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS, track: JSON.stringify(TRACK),
     nav: `<nav aria-label="${t.menu}"${p.tongue ? ' lang="en"' : ''}>` + menu.map(x => `<a${x.phone ? ' class="ph"' : ''} href="${x.address}"${x.address === p.address ? ' aria-current="page"' : ''}>${x.menu}</a>`).join('') + '</nav>',
     switch: `<a class="lang" href="${p.other}" lang="${sib.lang}" hreflang="${sib.lang}">${sib.lang === 'en' ? 'English' : 'Svenska'}</a>`,
     intro: p.top + (p.tongue || p.address === GUIDE ? languages(p) : '') + (own ? '' : `\n<article class="prog21${p.kind ? '' : ' text'}">\n${p.text}\n${next}\n</article>`),

@@ -1,0 +1,129 @@
+[
+ {
+  "name": "time",
+  "type": "TIMESTAMP",
+  "mode": "REQUIRED",
+  "description": "when it happened"
+ },
+ {
+  "name": "env",
+  "type": "STRING",
+  "mode": "NULLABLE",
+  "description": "live or preview"
+ },
+ {
+  "name": "visitor",
+  "type": "STRING",
+  "mode": "NULLABLE",
+  "description": "code from IP address, browser and language, new every month. Classmates with the same kind of computer can share one"
+ },
+ {
+  "name": "session",
+  "type": "INTEGER",
+  "mode": "REQUIRED",
+  "description": "the visit"
+ },
+ {
+  "name": "n",
+  "type": "INTEGER",
+  "mode": "NULLABLE",
+  "description": "the order within the visit"
+ },
+ {
+  "name": "event",
+  "type": "STRING",
+  "mode": "REQUIRED",
+  "description": "the name of the event"
+ },
+ {
+  "name": "page",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "title",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "language",
+  "type": "STRING",
+  "mode": "NULLABLE",
+  "description": "the language of the page"
+ },
+ {
+  "name": "source",
+  "type": "STRING",
+  "mode": "NULLABLE",
+  "description": "utm_source, or the site they came from"
+ },
+ {
+  "name": "medium",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "campaign",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "term",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "content",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "referrer",
+  "type": "STRING",
+  "mode": "NULLABLE",
+  "description": "the page they came from"
+ },
+ {
+  "name": "browser",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "browser_version",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "os",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "os_version",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "device",
+  "type": "STRING",
+  "mode": "NULLABLE",
+  "description": "mobile, tablet or desktop"
+ },
+ {
+  "name": "browser_language",
+  "type": "STRING",
+  "mode": "NULLABLE"
+ },
+ {
+  "name": "active_ms",
+  "type": "INTEGER",
+  "mode": "NULLABLE",
+  "description": "time in view since the event before"
+ },
+ {
+  "name": "details",
+  "type": "JSON",
+  "mode": "NULLABLE",
+  "description": "what is special to the event"
+ }
+]

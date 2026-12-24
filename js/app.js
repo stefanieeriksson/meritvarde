@@ -1,6 +1,5 @@
 // js/app.js: the calculator: what is saved, what is drawn, and what happens on a click. The rules are js/rules.js, the look is css/look.css.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}.
-// Later, when it launches: Google Analytics (a property of its own, set up by Stefanie).
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
@@ -213,9 +212,13 @@
     app.innerHTML = view(); mine(); badge();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
-  const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };
+  const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); progress(); };
+  // For the statistics (js/track.js): which programme, and that grades are set, never which grades.
+  const which = () => { const p = prog(); return { system: S.y === '11' ? 'Gy11' : 'Gy25', programme: p ? p.n : '', orientation: st().inr }; }, set = () => { const r = st().rows, n = r.filter(x => x.g).length; return !n ? 0 : n < r.length ? 1 : 2; };
+  let far = null, filled = false; // how far: no grades, some, all
+  function progress() { const f = set(), was = far; far = f; if (was === null || f <= was) return; if (!was) window.track('grades_started', which()); if (f === 2) window.track('grades_done', { ...which(), courses: st().rows.length, filled }); }
   // The browser's back button: every answered question is a step back to, with the question open again and your answer marked.
-  function step(change) { history.replaceState({ ...history.state, q: asking() }, ''); change(); S.ed = -1; history.pushState({ p: (history.state || {}).p, q: asking() }, ''); done(); }
+  function step(change) { filled = false; history.replaceState({ ...history.state, q: asking() }, ''); change(); S.ed = -1; history.pushState({ p: (history.state || {}).p, q: asking() }, ''); done(); }
   window.addEventListener('popstate', e => {
     if (!D || !e.state || e.state.q == null || e.state.q === asking()) return; S.ask = e.state.q; S.ed = -1; done();
     if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ block: 'start' });
@@ -235,16 +238,16 @@
   }
   document.addEventListener('click', e => { // "Clear everything" in the answer to "Do you save the grades?"
     const b = e.target.closest('[data-wipe]'); if (!b) return;
-    S = fresh(); save(); draw(); b.nextElementSibling.textContent = L('Klart, allt är borta.', 'Done, everything is gone.');
+    S = fresh(); far = 0; save(); draw(); window.track('cleared'); b.nextElementSibling.textContent = L('Klart, allt är borta.', 'Done, everything is gone.');
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('button, a'); if (!b) return; const q = b.dataset, T = st();
     if (!D || !app.contains(b)) return;
-    if (q.y) step(() => { S.y = q.y; S.yset = 1; S.ask = ''; });
-    else if (q.pb) step(() => { if (T.prog !== q.pb) { T.prog = q.pb; T.inr = ''; fillRows(); } S.ask = ''; });
-    else if (q.ib) step(() => { if (T.inr !== q.ib) { T.inr = q.ib; fillRows(); } S.ask = ''; });
+    if (q.y) step(() => { S.y = q.y; S.yset = 1; S.ask = ''; far = set(); window.track('year_picked', { system: which().system }); });
+    else if (q.pb) step(() => { if (T.prog !== q.pb) { T.prog = q.pb; T.inr = ''; fillRows(); far = set(); } S.ask = ''; window.track('programme_picked', which()); });
+    else if (q.ib) step(() => { if (T.inr !== q.ib) { T.inr = q.ib; fillRows(); far = set(); } S.ask = ''; window.track('orientation_picked', which()); });
     else if (q.ask) step(() => { S.ask = asking() === q.ask ? '' : q.ask; });
-    else if (q.nd) { S.nd = +q.nd; done(); }
+    else if (q.nd) { S.nd = +q.nd; done(); if (S.nd) window.track('requirement_opened', which()); }
     else if (q.ed) { S.ed = S.ed === +q.ed ? -1 : +q.ed; done(); }
     else if (q.setp) { const [i, v] = q.setp.split(':'); T.rows[+i].p = +v; if (T.rows[+i].f >= +v) delete T.rows[+i].f; done(); }
     else if (q.setl) { const i = q.setl.indexOf(':'); T.rows[+q.setl.slice(0, i)].s = q.setl.slice(i + 1); done(); }
@@ -252,14 +255,15 @@
     else if (q.was) { const [i, g] = q.was.split(':'), r = T.rows[+i]; r.e = g; if (!r.f || r.f >= r.p) r.f = r.p > 100 ? 100 : 50; S.fo = -1; done(); }
     else if (q.fp) { const [i, v] = q.fp.split(':'); T.rows[+i].f = +v; S.fo = +i; done(); }
     else if (q.fo) { S.fo = +q.fo; done(); }
-    else if (q.fill) { T.rows.forEach(r => { if (!r.g) r.g = q.fill; }); done(); }
-    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); added(both(LEVELS[S.y][+q.lev][2]), e); }
-    else if (q.addc) { addCourse(q.addc, 100); added(both(q.addc), e); }
+    else if (q.fill) { T.rows.forEach(r => { if (!r.g) r.g = q.fill; }); filled = true; done(); }
+    else if (q.lev) { const [s, p] = LEVELS[S.y][+q.lev], r = T.rows.find(x => x.s === s); if (r) r.p = Math.max(r.p, p); else T.rows.push({ s, p, g: '' }); added(both(LEVELS[S.y][+q.lev][2]), e); window.track('course_added', { ...which(), course: LEVELS[S.y][+q.lev][2], how: 'suggestion' }); }
+    else if (q.addc) { const known = D.gy[S.y].add.concat(LANGS[S.y], LEVELS[S.y].map(x => x[0])).includes(q.addc); window.track('course_added', { ...which(), course: known ? q.addc : '(not in our list)', how: 'search' }); addCourse(q.addc, 100); added(both(q.addc), e); }
     else if (q.g) { const [i, g] = q.g.split(':'); setGrade(+i, g); }
     else if (q.x) { T.rows.splice(+q.x, 1); S.ed = -1; done(); }
-    else if ('clear' in q) { app.innerHTML = ''; S = fresh(); done(); window.scrollTo(0, 0); }
+    else if ('clear' in q) { app.innerHTML = ''; S = fresh(); far = 0; done(); window.track('cleared'); window.scrollTo(0, 0); }
   });
   document.addEventListener('input', e => { if (e.target.matches('[data-more]')) document.getElementById('sug').innerHTML = sug(e.target.value); });
+  app.addEventListener('click', e => { const s = e.target.closest('[data-fold] summary'); if (s && !s.parentElement.open) window.track('calculation_opened', which()); });
   app.addEventListener('toggle', e => { if (e.target.dataset.fold) { S[e.target.dataset.fold] = e.target.open ? 1 : 0; save(); } }, true);
   document.addEventListener('submit', e => {
     if (e.target.matches('[data-addform]')) { e.preventDefault(); const b = e.target.elements.s.value.trim() && document.querySelector('#sug .chip'); if (b) b.click(); }
@@ -273,6 +277,6 @@
   document.addEventListener('language', () => draw());
   draw();
   const load = f => fetch('/data/' + f + '.json').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  Promise.all([load('gy11'), load('gy25'), load('admissions'), load('en')]).then(r => { D = { gy: { 11: r[0], 25: r[1] }, adm: r[2], en: r[3] }; draw(); document.dispatchEvent(new Event('calculator-ready')); })
+  Promise.all([load('gy11'), load('gy25'), load('admissions'), load('en')]).then(r => { D = { gy: { 11: r[0], 25: r[1] }, adm: r[2], en: r[3] }; far = ready() ? set() : 0; draw(); document.dispatchEvent(new Event('calculator-ready')); })
     .catch(e => { console.error(e); app.innerHTML = '<p class="hint">' + L('Räknaren gick inte att ladda. Kontrollera nätet och ladda om sidan.', 'The calculator could not be loaded. Check your connection and reload the page.') + '</p>'; });
 })();
