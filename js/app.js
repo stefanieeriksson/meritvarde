@@ -1,13 +1,13 @@
 // js/app.js: the calculator on the page: what is saved, the designs (5 is the one visitors get; the circles only show at /design) and everything they share.
 // Later, when it launches: Google Analytics (a property of its own, set up by Stefanie) and the noindex line in index.html.
-// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css, d14.css and d19.css, switched by data-d on <html>.
+// The rules are js/rules.js. The look is css/look.css; what is special to a design is css/d4.css, d7.css, d17.css, d19.css and d20.css, switched by data-d on <html>.
 // Saved in this browser only (localStorage 'meritvarde.v1'): {y: '11' or '25', 11: {...}, 25: {prog, inr, rows, ma, sp}}; the design in 'meritvarde.d'.
 (function () {
   'use strict';
   const { V, G, LEVELS, LANGS, same, split, calc } = window.RULES;
   const TRUTEN = 'https://preview--vad-passar-mig.netlify.app/#familjer'; // where the last button goes; the live address when Truten is out
   const KEY = 'meritvarde.v1', DKEY = 'meritvarde.d', app = document.getElementById('app');
-  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 14: 'Listan med ljusblå rubriker', 15: 'Listan med blå rubriker', 16: 'Listan med gula rubriker', 17: 'Listan med svarta rubriker', 19: 'Listan, resultatet först' };
+  const DESIGNS = { 4: 'Räkneblad', 5: 'Listan', 7: 'Stegen', 17: 'Listan med svarta rubriker', 19: 'Listan, resultatet först', 20: 'Listan, finslipad' };
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window: works, but isn't saved */ } };
   const blank = () => ({ prog: '', inr: '', rows: [], ma: 0, sp: 0 }), fresh = () => ({ y: '11', 11: blank(), 25: blank(), fo: -1 });
   let S = fresh(), D = null;
@@ -54,11 +54,10 @@
   const ofAll = c => int(reach(c.total)) + L(' av ', ' of ') + int(D.adm.p.length), iffy = () => L('Om du är behörig, i urvalet på betyg.', 'If you are eligible, and by grades. Programme names are in Swedish, as on antagning.se.');
   function mean(c) {
     if (!c.pts) return ''; const { under, over } = picks(c, 3, 1);
-    const li = (x, up) => '<li' + (up ? ' class="over"' : '') + '><span><b>' + E(x[0]) + '</b><small>' + place(x) + '</small></span><em>' + (up ? num(x[3] - c.total) + L(' till', ' more') : num(x[3])) + '</em></li>';
-    const got = reach(c.total), all = D.adm.p.length, intro = L('Med ', 'With ') + num(c.total) + L(' hade du kommit in på ', ' you would have got into ');
-    // 14 to 16: the count is big, with a bar for how much of everything it is
-    const head = d >= 14 && d <= 16 ? intro + '<b>' + int(got) + '</b> <span>' + L('av ', 'of ') + int(all) + L(' program förra hösten', ' programmes last autumn') + '</span><i style="--w:' + (got / all * 100).toFixed(1) + '%"></i>' : intro + ofAll(c) + L(' program förra hösten', ' university programmes last autumn');
-    return '<section class="mean"><h2>' + head + '</h2><p class="hint">' + iffy() + '</p>' +
+    const li = (x, up) => '<li' + (up ? ' class="over"' : '') + '><span><b>' + soft(x[0]) + '</b><small>' + place(x) + '</small></span><em>' + (up ? num(x[3] - c.total) + L(' till', ' more') : num(x[3])) + '</em></li>';
+    const head = d === '20' ? L('Vad siffran räcker till', 'What the number is enough for') : L('Med ', 'With ') + num(c.total) + L(' hade du kommit in på ', ' you would have got into ') + ofAll(c) + L(' program förra hösten', ' university programmes last autumn');
+    const got = d === '20' ? '<p class="got"><b>' + ofAll(c) + '</b> ' + L('program hade släppt in dig förra hösten.', 'programmes would have let you in last autumn.') + '</p>' : '';
+    return '<section class="mean"><h2>' + head + '</h2>' + got + '<p class="hint">' + iffy() + '</p>' +
       (under.length ? '<h3>' + L('Några du hade klarat', 'Some you would have made') + '</h3><ul>' + under.map(x => li(x)).join('') + '</ul>' : '') + (over.length ? '<h3>' + L('Precis utom räckhåll', 'Just out of reach') + '</h3><ul>' + li(over[0], true) + '</ul>' : '') + '</section>';
   }
   function lifts(c) { // what would raise the number most: try each change and compare. [[text, gain]]
@@ -147,7 +146,7 @@
     const n = Math.round((HI - LO) / BIN), bins = Array(n).fill(0); D.adm.p.forEach(x => { if (x[3]) bins[Math.max(0, Math.min(n - 1, Math.floor((x[3] - LO) / BIN)))]++; });
     const top = Math.max(...bins), W = 1000, H = 260, w = W / n, x = Math.max(0, Math.min(W, (mv - LO) / (HI - LO) * W));
     const path = 'M0 ' + H + bins.map((b, i) => 'V' + (H - b / top * (H - 10)).toFixed(1) + 'H' + ((i + 1) * w).toFixed(1)).join('') + 'V' + H + 'Z';
-    return '<figure class="land"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + L('Hur många program som hade varje antagningspoäng förra hösten', 'How many programmes had each admission score last autumn') + '"><defs><clipPath id="me"><rect x="0" y="0" width="' + x.toFixed(1) + '" height="' + H + '"/></clipPath></defs><path class="all" d="' + path + '"/><path class="mine" clip-path="url(#me)" d="' + path + '"/></svg>' + (mv ? '<i style="left:' + (x / W * 100).toFixed(2) + '%"></i>' : '') + '<div class="axis">' + [10, 12.5, 15, 17.5, 20, 22.5].map(v => '<span style="left:' + (v - LO) / (HI - LO) * 100 + '%">' + dot(v) + '</span>').join('') + '</div></figure>';
+    return '<figure class="land"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + L('Hur många program som hade varje antagningspoäng förra hösten', 'How many programmes had each admission score last autumn') + '"><defs><clipPath id="me"><rect x="0" y="0" width="' + x.toFixed(1) + '" height="' + H + '"/></clipPath></defs><path class="all" d="' + path + '"/><path class="mine" clip-path="url(#me)" d="' + path + '"/></svg>' + (mv ? '<i style="left:' + (x / W * 100).toFixed(2) + '%;--x:' + (x / W * 100).toFixed(1) + '%" data-n="' + num(mv) + '"></i>' : '') + '<div class="axis">' + [10, 12.5, 15, 17.5, 20, 22.5].map(v => '<span style="left:' + (v - LO) / (HI - LO) * 100 + '%">' + dot(v) + '</span>').join('') + '</div></figure>';
   }
   function top(c, on, ok) { // the number beside the landscape
     return '<section class="panel top5"><div><h2>' + L('Ditt meritvärde', 'Your meritvärde') + '</h2>' + (on ? '<b class="big">' + num(c.total) + '</b>' + parts(c) + count(c) : '<p class="wait">' + (ok ? L('Sätt ett betyg, så dyker siffran upp här.', 'Set a grade and the number appears here.') : L('Svara på frågorna ovanför, så börjar vi räkna.', 'Answer the questions above and we start counting.')) + '</p>') + '</div><div>' + land(on ? c.total : 0) + '<p class="hint">' + (on ? L('Blått är program du hade kommit in på förra hösten, om du är behörig.', 'Blue is programmes you would have got into last autumn, if you are eligible.') : L('Så höga betyg krävdes förra hösten. Ju högre stapel, desto fler program.', 'The grades it took last autumn. The taller the bar, the more programmes.')) + '</p></div>' + (on ? need(c) : '') + '</section>';
@@ -161,7 +160,7 @@
       fillBox() + '<div class="cols"><div>' + addBox() + workBox(c) + saved() + '</div><aside>' + after(c) + '</aside></div>';
   }
 
-  /* ---------- 5: the list (14 to 17 and 19 are the same with their own css) ---------- */
+  /* ---------- 5: the list (17, 19 and 20 are the same with their own css) ---------- */
   function d5() {
     const T = st(), ok = ready(), c = now(), on = ok && c.pts;
     if (!ok) return choose() + top(c, false, false);
@@ -208,7 +207,7 @@
     if (!D) return;
     const a = document.activeElement, key = !focus && a && app.contains(a) && [...a.attributes].find(x => x.name.startsWith('data-'));
     app.querySelectorAll('[data-fold]').forEach(x => { S[x.dataset.fold] = x.open ? 1 : 0; }); // keep what is unfolded
-    app.innerHTML = { 4: d4, 5: d5, 7: d7, 14: d5, 15: d5, 16: d5, 17: d5, 19: d5 }[d]();
+    app.innerHTML = { 4: d4, 5: d5, 7: d7, 17: d5, 19: d5, 20: d5 }[d]();
     const f = focus ? app.querySelector(focus) : key && [...app.querySelectorAll('[' + key.name + ']')].find(x => x.getAttribute(key.name) === key.value); if (f) f.focus({ preventScroll: !focus });
   }
   const save = () => put(KEY, JSON.stringify(S)), done = focus => { save(); draw(focus); };

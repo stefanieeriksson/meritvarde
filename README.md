@@ -19,7 +19,7 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 | `js/app.js` | the calculator on the page, what is saved, and the designs |
 | `js/pages.js` | one app, no reloads: the menu scrolls on the calculator page and changes the address; a link to a text page shows that text instead of the calculator |
 | `css/base.css`, `css/look.css` | the plain structure, and Truten's look, shared by every design |
-| `css/d4.css`, `css/d7.css`, `css/d14.css` (14 to 17), `css/d19.css` | what is special to each design |
+| `css/d4.css`, `css/d7.css`, `css/d17.css`, `css/d19.css`, `css/d20.css` | what is special to each design |
 | `data/gy11.json`, `data/gy25.json` | courses and subjects per programme (from Skolverket) |
 | `data/en.json` | course and programme names in English, shown beside the Swedish ones (our own translations, not official) |
 | `data/admissions.json` | last autumn's admission figures (UHR), made by `tools/build_admissions.py` |
@@ -32,12 +32,11 @@ Plain files, no build step, no framework. Run it locally with `python3 tools/ser
 **The designs**: visitors always get 5. At `/design` (not linked from anywhere) circles in the header switch between them; `/17` is design 17 on its own,
 without circles.
 All share Truten's look (`css/look.css`) and the same parts: questions that fold away once answered, adding courses, the requirement line by the
-number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 to 13 and 18 were dropped (Dec 2026) and nothing is renumbered.
+number (`need`) and the working. No dropdowns. 1 to 3, 6, 8 to 16 and 18 were dropped (Dec 2026) and nothing is renumbered.
 4 the worksheet: squared paper, ring your grades. 5 the list, as in Truten. 7 the ladder: tiles with programme codes, a shelf and a colour for each area, and a ladder with the
 programmes you stand between.
-14, 15 and 16 are 5 with a coloured strip behind the headings (light blue, blue, yellow), the number of programmes big with a bar, and coloured scores.
-17 (black) has the strip and the coloured scores, with the heading as plain text. 19: only the results have a strip (light grey with the
-header's yellow line) and coloured scores, the grades are one box, the choices are filled with colour (yellow for vocational programmes), the rest is plain.
+17 is 5 with black headings on the boxes and coloured scores. 19: only the results have a strip (light grey with the
+header's yellow line) and coloured scores, the grades are one box, the choices are filled with colour (yellow for vocational programmes), the rest is plain. 20 is 19 with the details worked through (thin edges, no fake depth, one control per row, a flag on the chart).
 
 **Truten is hidden** until it is out: the box and the footer line only show at `/truten` (not linked from anywhere).
 
