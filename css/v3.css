@@ -6,7 +6,14 @@
 :root[data-skin=v3]:not(.page) #below>.how>.src{margin:0!important;padding-bottom:28px}
 /* on grey the light blue boxes are white */
 :root[data-skin=v3]:not(.page) #below>.how>section:nth-of-type(even) :is(.sums,.either>div,.cards a){background:#fff;border:1px solid #e3e6ef}
-:root[data-skin=v3]:not(.page) #below>.how>section:nth-of-type(even) .cards a:hover{background:#fff;border-color:var(--acc)}
+/* pointing at a card fills it with blue, as the links in the answers. Not on a phone, where it would stay blue after a tap */
+@media(hover:hover){
+  :root[data-skin=v3]:not(.page) #below>.how>section:nth-of-type(even) .cards a:hover{background:var(--blue);border-color:var(--blue)}
+  :root[data-skin=v3]:not(.page) #below>.how>section:nth-of-type(even) .cards a:hover :is(b,small){color:#fff;text-decoration:none}
+}
+@media(hover:none){
+  :root[data-skin=v3]:not(.page) #below>.how>section:nth-of-type(even) .cards a:hover{background:#fff}
+}
 :root[data-skin=v3]:not(.page) #below>.how>section>.either:nth-child(2){margin:0 0 4px}
 /* the bottom of every page */
 :root[data-skin=v3] footer.site,:root[data-skin=v3]:not(.page) footer.site{max-width:none;margin:0;padding:22px max(20px,calc((100% - 1200px)/2)) 24px;background:#141a3c;color:#bcc2da;box-shadow:none;clip-path:none}
