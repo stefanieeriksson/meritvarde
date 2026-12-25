@@ -29,6 +29,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `css/havet.css`, `css/arcade.css`, `css/norrsken.css`, `css/tacos.css`, `css/himalaya.css` | five more, at `/havet` (the deep sea), `/arcade` (a pixel game), `/norrsken` (a winter night, the only dark one), `/tacos` and `/himalaya` |
 | `css/gti.css` | a concept at `/gti`, in the spirit of gti.se. Without its logo or photos |
 | `css/aventyr.css` | a fantasy adventure, at `/aventyr`: a castle at night, a map, an old mine and a hamster in armour. Our own world, from no game |
+| `css/aventyr2.css`, `css/aventyr2/` | the darker adventure, at `/aventyr2`: a forest seen from above, an old mine and a map. `tools/paint_aventyr2.py` paints the pictures |
 | `css/pappersarbete.css` | one more, at `/pappersarbete`: a made-up office from 1978. Never a real authority's look, name or logo |
 | `css/v2.css`, `css/v3.css` | the look of the site since 25 Dec 2026, on top of `css/look.css`. `/v2` is without `v3.css`, `/v1` without both |
 | `css/polish.css` | another look, only at `/polish` |
@@ -59,7 +60,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 
 **Saved in the browser only** (localStorage): the grades, in `meritvarde.v1`. No cookies.
 
-**Open to search engines** since 24 Dec 2026 (`LAUNCHED` in `tools/build.js`), but never the preview, `/kawaii`, `/raiders`, `/jungle`, `/havet`, `/arcade`, `/norrsken`, `/tacos`, `/himalaya`, `/pappersarbete`, `/gti`, `/aventyr`, `/polish`, `/v1`, `/v2`, `/v3`, `/truten` or `/subject`. Later: change `TRUTEN`
+**Open to search engines** since 24 Dec 2026 (`LAUNCHED` in `tools/build.js`), but never the preview, `/kawaii`, `/raiders`, `/jungle`, `/havet`, `/arcade`, `/norrsken`, `/tacos`, `/himalaya`, `/pappersarbete`, `/gti`, `/aventyr`, `/aventyr2`, `/polish`, `/v1`, `/v2`, `/v3`, `/truten` or `/subject`. Later: change `TRUTEN`
 in `js/app.js` to Truten's live address, write the text about the statistics (`tracking/README.md`), and update the admission figures once a year.
 
 **Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the pages are in `pages/sv` and `pages/en`, joined by their
