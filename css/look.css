@@ -390,7 +390,6 @@ footer.site{max-width:1240px}
 :root .groups{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 :root .groups .rows5{border:0;border-radius:0}
 :root .groups h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-:root .groups h3 small{color:var(--mute);font:500 15px/1.3 var(--font);letter-spacing:0}
 :root .groups h3 b{color:var(--ink);font-weight:700}
 /* a programme: the figures first */
 :root .lede:has(~.prog21){display:none}
@@ -527,7 +526,6 @@ footer.site{max-width:1240px}
 @media(max-width:760px){
   :root .faq>div,:root .faq>div:first-child{float:none;width:auto}
 }
-:root .groups h3 small{flex:none;white-space:nowrap}
 @media(max-width:620px){
   :root .groups h3{font-size:18px}
 }

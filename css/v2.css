@@ -1,53 +1,53 @@
-/* css/v2.css: a try, at /v2: the best of css/polish.css and of the look before it (/v1). The header is polish on every page. On the first page the calculator is polish
+/* css/v2.css: a try, at /v2 (and under css/v3.css at /v3): the best of css/polish.css and of the look before it (/v1). The header is polish on every page. On the first page the calculator is polish
    on light grey, but what you choose at the start is coloured as in /v1. The texts under it, and all the text pages, are as in /v1: no rules for them here, apart from the edge where the grey ends. */
 /* the header, on every page */
-:root[data-skin=v2]{--ink:#141a3c}
-:root[data-skin=v2] header.site{--bar:#141a3c;--bar2:#232a52;--bar3:#2e3663;--bar-ink:#bcc2da;--bar-line:#444c78;--yel:#f7c948}
-:root[data-skin=v2] .mark img{object-position:-99px 0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M8 47L18 18l10 20 10-20 9 29' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/><path d='M47 47l9-31' fill='none' stroke='%23f7c948' stroke-width='6' stroke-linecap='round'/><circle cx='56' cy='15' r='5' fill='%23f7c948'/></svg>") 0 0/100% 100%}
-:root[data-skin=v2] header nav a:hover,:root[data-skin=v2] .lang:hover{background:var(--bar2)}
-:root[data-skin=v2] :is(.my,.lang){border-radius:10px}
+:root:is([data-skin=v2],[data-skin=v3]){--ink:#141a3c}
+:root:is([data-skin=v2],[data-skin=v3]) header.site{--bar:#141a3c;--bar2:#232a52;--bar3:#2e3663;--bar-ink:#bcc2da;--bar-line:#444c78;--yel:#f7c948}
+:root:is([data-skin=v2],[data-skin=v3]) .mark img{object-position:-99px 0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M8 47L18 18l10 20 10-20 9 29' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/><path d='M47 47l9-31' fill='none' stroke='%23f7c948' stroke-width='6' stroke-linecap='round'/><circle cx='56' cy='15' r='5' fill='%23f7c948'/></svg>") 0 0/100% 100%}
+:root:is([data-skin=v2],[data-skin=v3]) header nav a:hover,:root:is([data-skin=v2],[data-skin=v3]) .lang:hover{background:var(--bar2)}
+:root:is([data-skin=v2],[data-skin=v3]) :is(.my,.lang){border-radius:10px}
 /* the first page: grey is your part, white is for reading. The white goes over the whole width, from the end of the calculator to the bottom of the page */
-:root[data-skin=v2]:not(.page) body{background:#f5f6fa}
-:root[data-skin=v2]:not(.page) #below{background:#fff;clip-path:inset(0 -100vmax)}
-:root[data-skin=v2]:not(.page) #below{display:flow-root;margin-top:56px;border-top:1px solid #dfe3ee;box-shadow:0 calc(100vmax + 1px) 0 100vmax #fff,0 0 0 100vmax #dfe3ee}
-:root[data-skin=v2]:not(.page) footer.site{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(-2px -100vmax 0)}
-:root[data-skin=v2]:not(.page) #below>.how{margin-top:0}
-:root[data-skin=v2]:not(.page) #below>.how>section:first-child{border-top:0;padding-top:48px}
+:root:is([data-skin=v2],[data-skin=v3]):not(.page) body{background:#f5f6fa}
+:root:is([data-skin=v2],[data-skin=v3]):not(.page) #below{background:#fff;clip-path:inset(0 -100vmax)}
+:root:is([data-skin=v2],[data-skin=v3]):not(.page) #below{display:flow-root;margin-top:56px;border-top:1px solid #dfe3ee;box-shadow:0 calc(100vmax + 1px) 0 100vmax #fff,0 0 0 100vmax #dfe3ee}
+:root:is([data-skin=v2],[data-skin=v3]):not(.page) footer.site{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(-2px -100vmax 0)}
+:root:is([data-skin=v2],[data-skin=v3]):not(.page) #below>.how{margin-top:0}
+:root:is([data-skin=v2],[data-skin=v3]):not(.page) #below>.how>section:first-child{border-top:0;padding-top:48px}
 /* the calculator: the colours of polish */
-:root[data-skin=v2] #app{--mute:#5a6284;--mute2:#8389a5;--mute3:#3c4468;--acc:#2856dc;--blue:#2149c2;--blue2:#1d42b3;--deep:#141a3c;--yel:#f7c948;--on-yel:#141a3c;
+:root:is([data-skin=v2],[data-skin=v3]) #app{--mute:#5a6284;--mute2:#8389a5;--mute3:#3c4468;--acc:#2856dc;--blue:#2149c2;--blue2:#1d42b3;--deep:#141a3c;--yel:#f7c948;--on-yel:#141a3c;
   --soft:#fff;--pale:#fafbfd;--hd:#fff;--key:#f1f3f8;--key2:#f1f3f8;--key3:#e4e7f0;--mid:#edf1fc;--mid2:#edf1fc;--mid3:#e2e9fb;--mid4:#e2e9fb;--mid5:#d5dff9;--mid6:#b9c8f4;--mid7:#8fa5ea;--tint:#e4ebfc;
   --line:#e3e6ef;--line2:#d3d7e4;--line3:#e3e6ef;--line4:#d3d7e4;--line5:#e3e6ef;--line6:#9aa1bb;--line7:#c3cbe0;--line8:#e2e9fb;--rest:#dde1ec;
   --butter:#fdf5da;--butter2:#fbe39b;--butter3:#f9d976;--butter4:#fbe7a6;--butter5:#fffbee;--butter-line:#f1e2b0;--butter-line2:#e6d6a3;--gold:#c99a1c;--on-butter:#5a4205;--on-butter2:#141a3c;--on-butter3:#80590a;
   --good:#0c5c42;--good2:#0f6b4d;--good-bg:#d2efe2;--good-line:#a5d9c3;--bad:#b0281f;--bad2:#a4241b;--bad3:#8f1d15;--bad-bg:#fbe3e0;
   --box:0 1px 2px rgba(20,26,60,.04),0 6px 20px -8px rgba(20,26,60,.10)}
-:root[data-skin=v2]:not(.page) h1{letter-spacing:-.035em}
-:root[data-skin=v2] #app :is(h2,h3){letter-spacing:-.02em}
+:root:is([data-skin=v2],[data-skin=v3]):not(.page) h1{letter-spacing:-.035em}
+:root:is([data-skin=v2],[data-skin=v3]) #app :is(h2,h3){letter-spacing:-.02em}
 /* its boxes: white, a hairline, a soft shadow */
-:root[data-skin=v2] #app :is(.panel,aside section,.groups,.rows5.most,.chosen,.fold){border-radius:14px}
-:root[data-skin=v2] #app :is(.panel,aside section,.groups,.rows5.most,.chosen){background-color:#fff;border:1px solid var(--line);box-shadow:var(--box)}
-:root[data-skin=v2] #app :is(.top5 h2,.mean h2,.lift h2){background:none;border-bottom:1px solid var(--line);border-radius:0}
-:root[data-skin=v2] #app .groups h3{background:var(--pale);border-bottom:1px solid var(--line)}
-:root[data-skin=v2] #app .groups .rows5 li+li{border-top-color:#eceef4}
-:root[data-skin=v2] #app .fold td{font-variant-numeric:tabular-nums}
+:root:is([data-skin=v2],[data-skin=v3]) #app :is(.panel,aside section,.groups,.rows5.most,.chosen,.fold){border-radius:14px}
+:root:is([data-skin=v2],[data-skin=v3]) #app :is(.panel,aside section,.groups,.rows5.most,.chosen){background-color:#fff;border:1px solid var(--line);box-shadow:var(--box)}
+:root:is([data-skin=v2],[data-skin=v3]) #app :is(.top5 h2,.mean h2,.lift h2){background:none;border-bottom:1px solid var(--line);border-radius:0}
+:root:is([data-skin=v2],[data-skin=v3]) #app .groups h3{background:var(--pale);border-bottom:1px solid var(--line)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .groups .rows5 li+li{border-top-color:#eceef4}
+:root:is([data-skin=v2],[data-skin=v3]) #app .fold td{font-variant-numeric:tabular-nums}
 /* your number and the chart */
-:root[data-skin=v2] #app :is(.big,.got b){color:var(--ink)}
-:root[data-skin=v2] #app .big{width:fit-content;padding-right:.08em;background:linear-gradient(transparent 60%,#fde28a 60% 90%,transparent 90%) no-repeat}
-:root[data-skin=v2] #app .land i{width:2px;margin-left:-1px}
-:root[data-skin=v2] #app .land i::after{border-radius:8px;box-shadow:0 2px 6px rgba(20,26,60,.18)}
-:root[data-skin=v2] #app .axis{border-top-width:1.5px;border-color:var(--line2)}
-:root[data-skin=v2] #app .axis span{color:var(--mute);font-weight:600}
+:root:is([data-skin=v2],[data-skin=v3]) #app :is(.big,.got b){color:var(--ink)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .big{width:fit-content;padding-right:.08em;background:linear-gradient(transparent 60%,#fde28a 60% 90%,transparent 90%) no-repeat}
+:root:is([data-skin=v2],[data-skin=v3]) #app .land i{width:2px;margin-left:-1px}
+:root:is([data-skin=v2],[data-skin=v3]) #app .land i::after{border-radius:8px;box-shadow:0 2px 6px rgba(20,26,60,.18)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .axis{border-top-width:1.5px;border-color:var(--line2)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .axis span{color:var(--mute);font-weight:600}
 /* the grades: quiet until chosen */
-:root[data-skin=v2] #app .rows5 li:not(.open) .g button:not([aria-pressed=true]){background:var(--key);color:var(--mute3);font-weight:600}
-:root[data-skin=v2] #app .rows5 li:not(.open) .g button:not([aria-pressed=true]):hover{background:var(--mid3);color:var(--blue2)}
-:root[data-skin=v2] #app .g button{border-radius:10px}
-:root[data-skin=v2] #app .g [aria-pressed=true]{box-shadow:0 1px 2px rgba(20,26,60,.25)}
-:root[data-skin=v2] #app .most .nm b{font-family:var(--head);font-size:19px;letter-spacing:-.015em}
-:root[data-skin=v2] #app .edit svg{stroke:var(--mute2)}
-:root[data-skin=v2] #app .edit:is(:hover,[aria-expanded=true]) svg{stroke:var(--ink)}
-:root[data-skin=v2] #app :is(.mean em,.lift em){font-weight:650}
-:root[data-skin=v2] #app .pts{border-radius:6px}
+:root:is([data-skin=v2],[data-skin=v3]) #app .rows5 li:not(.open) .g button:not([aria-pressed=true]){background:var(--key);color:var(--mute3);font-weight:600}
+:root:is([data-skin=v2],[data-skin=v3]) #app .rows5 li:not(.open) .g button:not([aria-pressed=true]):hover{background:var(--mid3);color:var(--blue2)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .g button{border-radius:10px}
+:root:is([data-skin=v2],[data-skin=v3]) #app .g [aria-pressed=true]{box-shadow:0 1px 2px rgba(20,26,60,.25)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .most .nm b{font-family:var(--head);font-size:19px;letter-spacing:-.015em}
+:root:is([data-skin=v2],[data-skin=v3]) #app .edit svg{stroke:var(--mute2)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .edit:is(:hover,[aria-expanded=true]) svg{stroke:var(--ink)}
+:root:is([data-skin=v2],[data-skin=v3]) #app :is(.mean em,.lift em){font-weight:650}
+:root:is([data-skin=v2],[data-skin=v3]) #app .pts{border-radius:6px}
 /* what you choose at the start: light blue, and yellow for the vocational programmes, as in /v1 */
-:root[data-skin=v2] #app .q{--tint:#e3ebff;--mid:#d5e0fb;--butter:#fff3cf;--butter4:#ffeab0;--yel:#f5c842}
-:root[data-skin=v2] #app .q h3~h3+.chips .chip:not([aria-pressed=true]):hover{background:var(--butter4)}
-:root[data-skin=v2] #app .add5 .chip:not([aria-pressed=true]){background:#fff;border-color:var(--line2)}
-:root[data-skin=v2] #app .add5 .chip:not([aria-pressed=true]):hover{border-color:var(--acc)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .q{--tint:#e3ebff;--mid:#d5e0fb;--butter:#fff3cf;--butter4:#ffeab0;--yel:#f5c842}
+:root:is([data-skin=v2],[data-skin=v3]) #app .q h3~h3+.chips .chip:not([aria-pressed=true]):hover{background:var(--butter4)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .add5 .chip:not([aria-pressed=true]){background:#fff;border-color:var(--line2)}
+:root:is([data-skin=v2],[data-skin=v3]) #app .add5 .chip:not([aria-pressed=true]):hover{border-color:var(--acc)}

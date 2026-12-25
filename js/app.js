@@ -192,7 +192,7 @@
     return k >= 0 ? (k < shared(p) ? 0 : 1) : i && i.s[r.s] ? 2 : 3;
   }
   function grouped(T) {
-    const used = new Set(), box = (n, xs) => { const a = calc(xs.map(x => x[0]), S.y, 9, 1); return '<section><h3>' + n + (a.pts ? '<small>' + L('Snitt ', 'Average ') + '<b>' + num(a.avg) + '</b></small>' : '') + '</h3><ul class="rows5">' + xs.map(x => row(x[0], x[1])).join('') + '</ul></section>'; };
+    const used = new Set(), box = (n, xs) => '<section><h3>' + n + '</h3><ul class="rows5">' + xs.map(x => row(x[0], x[1])).join('') + '</ul></section>';
     if (!BYSUBJECT) return '<div class="groups">' + PLAN().map((n, k) => { const xs = T.rows.map((r, i) => [r, i]).filter(x => planOf(x[0]) === k); return xs.length ? box(n, xs) : ''; }).join('') + '</div>';
     return '<div class="groups">' + AREAS.map(([n, re, e]) => { const xs = T.rows.map((r, i) => [r, i]).filter(x => !used.has(x[1]) && re.test(x[0].s)); xs.forEach(x => used.add(x[1])); return xs.length ? box(L(n, e), xs) : ''; }).join('') + '</div>';
   }
