@@ -8,9 +8,9 @@
 :root[data-skin=v2] :is(.my,.lang){border-radius:10px}
 /* the first page: grey is your part, white is for reading. The white goes over the whole width, from the end of the calculator to the bottom of the page */
 :root[data-skin=v2]:not(.page) body{background:#f5f6fa}
-:root[data-skin=v2]:not(.page) :is(#below,footer.site){background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+:root[data-skin=v2]:not(.page) #below{background:#fff;clip-path:inset(0 -100vmax)}
 :root[data-skin=v2]:not(.page) #below{display:flow-root;margin-top:56px;border-top:1px solid #dfe3ee;box-shadow:0 calc(100vmax + 1px) 0 100vmax #fff,0 0 0 100vmax #dfe3ee}
-:root[data-skin=v2]:not(.page) footer.site{clip-path:inset(-2px -100vmax 0)}
+:root[data-skin=v2]:not(.page) footer.site{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(-2px -100vmax 0)}
 :root[data-skin=v2]:not(.page) #below>.how{margin-top:0}
 :root[data-skin=v2]:not(.page) #below>.how>section:first-child{border-top:0;padding-top:48px}
 /* the calculator: the colours of polish */
