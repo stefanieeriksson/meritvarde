@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const root = document.documentElement, PAGES = window.PAGES, $ = (q, d) => (d || document).querySelector(q), docs = {}, N = ' | Meritvärde.nu';
-  const path = () => location.pathname.replace(/(.)\/$/, '$1'), stay = /^\/(truten|subject|kawaii|raiders|jungle|havet|arcade|norrsken|tacos|himalaya|polish|v1|v2|v3)$/.test(path()); // at these the address stays, and with it Truten, the groups by subject or the other style
+  const path = () => location.pathname.replace(/(.)\/$/, '$1'), stay = /^\/(truten|subject|kawaii|raiders|jungle|havet|arcade|norrsken|tacos|himalaya|pappersarbete|gti|polish|v1|v2|v3)$/.test(path()); // at these the address stays, and with it Truten, the groups by subject or the other style
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, view = p => PAGES[p][1] || p; // the page an address belongs to
   let cur = stay ? '/' : path(), turn = 0, moved = false; // moved: the visitor has scrolled, so don't pull the page back when the calculator has loaded
   const load = p => docs[p] || (docs[p] = fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.text(); }).then(t => new DOMParser().parseFromString(t, 'text/html')).catch(e => { delete docs[p]; throw e; }));
