@@ -1,4 +1,4 @@
-/* css/v2.css: a try, at /v2 (and under css/v3.css at /v3): the best of css/polish.css and of the look before it (/v1). The header is polish on every page. On the first page the calculator is polish
+/* css/v2.css: most of the look of the site, and all of it at /v2. css/v3.css adds the rest: the best of css/polish.css and of the look before it (/v1). The header is polish on every page. On the first page the calculator is polish
    on light grey, but what you choose at the start is coloured as in /v1. The texts under it, and all the text pages, are as in /v1: no rules for them here, apart from the edge where the grey ends. */
 /* the header, on every page */
 :root:is([data-skin=v2],[data-skin=v3]){--ink:#141a3c}

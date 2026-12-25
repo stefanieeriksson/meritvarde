@@ -71,7 +71,7 @@ const share = p => [['title', p.title], ['description', p.description], ['url', 
 const maker = p => p.lang === 'sv' ? `<p>Meritvärde.nu görs av ${COMPANY[0]}, org.nr ${COMPANY[1]}, ${COMPANY[2]}.</p>` : `<p${p.tongue ? ' lang="en" dir="ltr"' : ''}>Meritvärde.nu is made by ${COMPANY[0]}, org. no. ${COMPANY[1]}, ${COMPANY[2]}.</p>`;
 
 // For speed: the styles are written into the page, and what the page needs is asked for at once. Comments and line breaks are for us, not for the visitor
-const CSS = ['base', 'look', 'pages', 'polish'].map(f => read(`css/${f}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/url\(\.\.\//g, 'url(/');
+const CSS = ['base', 'look', 'pages', 'v2', 'v3'].map(f => read(`css/${f}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/url\(\.\.\//g, 'url(/');
 const early = (href, as) => `<link rel="preload" href="${href}" as="${as}"${as === 'font' ? ' type="font/woff2"' : ''} crossorigin>`, FONTS = ['bricolage-grotesque-latin-opsz', 'figtree-latin-wght'].map(f => early(`/fonts/${f}-normal.woff2`, 'font')), DATA = ['gy11', 'gy25', 'admissions', 'en'].map(f => early(`/data/${f}.json`, 'fetch'));
 
 function html(p) {
@@ -97,9 +97,9 @@ fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['icon.svg', 'icon-96.png', 'icon-180.png', 'favicon.ico', 'css', 'js', 'data', 'fonts', 'share']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
 for (const f of fs.readdirSync(path.join(dist, 'js'))) fs.writeFileSync(path.join(dist, 'js', f), read('js/' + f).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, ''));
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
-// /truten and /subject are the calculator with something extra (js/app.js). /kawaii and /raiders are the whole site in another style (css/kawaii.css ...), /polish is the usual one, and /v1 is how it looked before 25 Dec 2026: without css/polish.css. /v2 is a try that joins the two (css/v2.css), /v3 goes on from it (css/v3.css)
+// /truten and /subject are the calculator with something extra (js/app.js). /kawaii, /raiders and /polish are the whole site in another style, each with a file of its own in css/. /v3 is the usual look, /v2 is without css/v3.css, and /v1 without css/v2.css too: how it looked before 25 Dec 2026
 const SKINS = ['kawaii', 'raiders', 'polish', 'v1', 'v2', 'v3'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
-for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('data-skin="polish"', `data-skin="${s}"`).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n${({ kawaii: ['kawaii'], raiders: ['raiders'], v2: ['v2'], v3: ['v2', 'v3'] }[s] || []).map(f => `<link rel="stylesheet" href="/css/${f}.css">\n`).join('')}</head>`));
+for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('data-skin="v3"', `data-skin="${s}"`).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n${['kawaii', 'raiders', 'polish'].includes(s) ? `<link rel="stylesheet" href="/css/${s}.css">\n` : ''}</head>`));
 fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${SKINS.includes(a.slice(1)) ? a.slice(1) : 'index'}.html 200`)).join('\n') + '\n');
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);

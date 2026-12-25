@@ -1,4 +1,4 @@
-/* css/v3.css: a try, at /v3, on top of css/v2.css: every second section under the calculator is grey, what is missing is amber, the courses to add are light blue, and the bottom of every page is navy as the header. */
+/* css/v3.css: the look of the site since 25 Dec 2026 (also at /v3), on top of css/look.css and css/v2.css: every second section under the calculator is grey, the courses to add are light blue, and the bottom of every page is navy as the header. */
 /* the sections of the first page, over the whole width: white, grey, white, grey ... and the sources on the last grey one */
 :root[data-skin=v3]:not(.page) #below>.how>section{padding:48px 0 52px;border-top:0}
 :root[data-skin=v3]:not(.page) #below>.how>:is(section:nth-of-type(even),.src){background:#f5f6fa;box-shadow:0 0 0 100vmax #f5f6fa;clip-path:inset(-.5px -100vmax)}
@@ -11,9 +11,6 @@
 /* the bottom of every page */
 :root[data-skin=v3] footer.site,:root[data-skin=v3]:not(.page) footer.site{max-width:none;margin:0;padding:22px max(20px,calc((100% - 1200px)/2)) 24px;background:#141a3c;color:#bcc2da;box-shadow:none;clip-path:none}
 :root[data-skin=v3].page .info{padding-bottom:24px}
-/* what is missing: between yellow and orange, so that yellow is for your number */
-:root[data-skin=v3] #app .pts.less{background:#ffd798;color:#5e3400}
-:root[data-skin=v3] #app .mean .lack{color:#955000}
 /* the courses you can add: light blue, as the other choices */
 :root[data-skin=v3] #app .add5 .chip:not([aria-pressed=true]){background:#e3ebff;border-color:transparent}
 :root[data-skin=v3] #app .add5 .chip:not([aria-pressed=true]):hover{background:#d5e0fb;border-color:var(--acc)}

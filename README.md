@@ -25,9 +25,8 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `css/base.css`, `css/look.css`, `css/pages.css` | fonts and the plain structure; the look and the calculator; what only the text pages have |
 | `css/kawaii.css` | the site in a kawaii style, at `/kawaii`: new values for the colours in `css/look.css`, other letters, hearts and bunny ears. Never sizes, spacing or words |
 | `css/raiders.css` | the same in the style of an old adventure film, at `/raiders`: map, leather, brass, a torch at the number. |
-| `css/polish.css` | the look of the site since 25 Dec 2026, on top of `css/look.css`: one set of rules for colours, lines, boxes and corners. Without it the site looks as before, at `/v1` |
-| `css/v2.css` | a try at `/v2`, on the preview: the header and the calculator from polish, the choices at the start, the texts and the text pages from `/v1` |
-| `css/v3.css` | the next try, at `/v3`, on top of `css/v2.css`: every second section grey, what is missing in amber, a navy footer |
+| `css/v2.css`, `css/v3.css` | the look of the site since 25 Dec 2026, on top of `css/look.css`. `/v2` is without `v3.css`, `/v1` without both |
+| `css/polish.css` | another look, only at `/polish` |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
 | `tools/programs.js`, `tools/figures.js`, `tools/tongues.js` | parts of the build: the programme pages, the figures in the texts (`{{all}}` ...), the guide for parents in more languages |
 | `js/track.js`, `tracking/` | the visitor statistics, without cookies: the script on the page, and the endpoint on Google Cloud that passes the events on. Which events there are and how it is set up: `tracking/README.md` |
