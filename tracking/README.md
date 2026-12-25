@@ -3,7 +3,8 @@
 No cookies, and nothing is saved on the visitor's device. The page (`js/track.js`) sends notes to our own endpoint (`server.js`, on Google Cloud Run in
 europe-west1), which passes them on to BigQuery (`tallai-1.meritvarde_tracking.events`) and Google Analytics 4.
 
-**Never sent:** grades, meritvärde, or anything a visitor types. The IP address is used for the visitor code and is not saved or sent on.
+**Never sent:** grades, meritvärde, or anything a visitor types. The IP address is used for the visitor code, and since 25 Dec 2026 it is sent
+on to Google Analytics, which makes it into a country and a city. It is not saved in BigQuery, so the country and city are only in Google Analytics.
 
 ## The events
 

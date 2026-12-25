@@ -1,6 +1,7 @@
 // tracking/server.js: the endpoint that js/track.js sends to. It runs on Google Cloud Run in Belgium. It is simple on purpose: it takes any event name with any
 // details, adds what the browser sends by itself (browser, system, kind of device), makes a visitor code, and passes everything on to BigQuery and Google Analytics.
-// The IP address is used for the code and the limit on how much one address may send, and is never saved or sent on. No packages. How to set it up: tracking/README.md.
+// The IP address is used for the code and the limit on how much one address may send. It is sent on to Google Analytics, which makes it into a country and a city
+// (Stefanie, 25 Dec 2026), but never saved in BigQuery. No packages. How to set it up: tracking/README.md.
 'use strict';
 const http = require('http'), { createHmac } = require('crypto'), env = process.env;
 const ORIGINS = new RegExp(env.ORIGINS || '^https://((www\\.)?meritvarde\\.nu|(preview--)?meritvardenu\\.netlify\\.app)$'), LIVE = /(^|\.)meritvarde\.nu$|^meritvardenu\.netlify\.app$/;
@@ -58,15 +59,15 @@ async function toBigQuery(rows) {
   const r = await fetch(`https://bigquery.googleapis.com/bigquery/v2/projects/${p}/datasets/${d}/tables/${t}/insertAll`, { method: 'POST', headers: { Authorization: 'Bearer ' + await access(), 'Content-Type': 'application/json' }, body: JSON.stringify({ rows: rows.map(x => ({ insertId: `${x.session}-${x.n}-${x.time}`, json: { ...x, details: JSON.stringify(x.details) } })) }) });
   const x = await r.json(); if (!r.ok || x.insertErrors) throw new Error('BigQuery: ' + JSON.stringify(x.error || x.insertErrors).slice(0, 400));
 }
-function gaBody(rows) { // one note is one visitor. An event may have 25 details in Google Analytics, each up to 100 characters
+function gaBody(rows, ip) { // one note is one visitor. An event may have 25 details in Google Analytics, each up to 100 characters
   const f = rows[0], id = parseInt(f.visitor.slice(0, 8), 16) + '.' + parseInt(f.visitor.slice(8), 16), common = r => ({ session_id: String(r.session), engagement_time_msec: Math.max(1, r.active_ms), env: r.env, ...(r.env === 'preview' && { traffic_type: 'internal' }) }); // internal: a filter in Google Analytics can leave the preview out
   const events = rows.map(r => ({ name: r.event, timestamp_micros: Date.parse(r.time) * 1000, params: { ...common(r), page_location: ('https://meritvarde.nu' + r.page).slice(0, 100), page_title: r.title.slice(0, 100), page_language: r.language, ...(r.n === 1 && r.referrer && { page_referrer: r.referrer.slice(0, 100) }), ...r.details } }));
   if (f.n === 1 && f.source) { const c = { source: f.source, medium: f.medium }; for (const k of ['campaign', 'term', 'content']) if (f[k]) c[k] = f[k]; events.unshift({ name: 'campaign_details', timestamp_micros: Date.parse(f.time) * 1000, params: { ...common(f), ...c } }); }
   const device = { category: f.device, language: f.browser_language, operating_system: f.os, operating_system_version: f.os_version, browser: f.browser, browser_version: f.browser_version }; for (const k in device) if (!device[k]) delete device[k];
-  return { client_id: id, consent: { ad_user_data: 'DENIED', ad_personalization: 'DENIED' }, device, events };
+  return { client_id: id, ...(ip && { ip_override: ip }), consent: { ad_user_data: 'DENIED', ad_personalization: 'DENIED' }, device, events };
 }
-async function toGoogleAnalytics(rows) {
-  const ids = { live: env.GA_ID, preview: env.GA_ID_PREVIEW }, id = ids[rows[0].env]; if (!id || !env.GA_SECRET) return; const b = gaBody(rows);
+async function toGoogleAnalytics(rows, ip) {
+  const ids = { live: env.GA_ID, preview: env.GA_ID_PREVIEW }, id = ids[rows[0].env]; if (!id || !env.GA_SECRET) return; const b = gaBody(rows, ip);
   for (let i = 0; i < b.events.length; i += 25) { const r = await fetch(`${env.GA_URL || 'https://region1.google-analytics.com/mp/collect'}?measurement_id=${id}&api_secret=${env.GA_SECRET}`, { method: 'POST', body: JSON.stringify({ ...b, events: b.events.slice(i, i + 25) }) }); if (!r.ok) throw new Error('Google Analytics: ' + r.status); }
 }
 
@@ -77,8 +78,8 @@ const server = http.createServer((q, a) => {
   if (q.method !== 'POST' || !ORIGINS.test(origin)) return end(403); if (BOT.test(q.headers['user-agent'] || 'bot')) return end(204);
   let body = ''; q.on('data', x => { body += x; if (body.length > MAX) { end(413); q.destroy(); } });
   q.on('end', async () => {
-    let rows; try { const ip = (q.headers['x-forwarded-for'] || q.socket.remoteAddress || '').split(',').pop().trim(), b = JSON.parse(body); if (tooMany(ip, (b.events || []).length || 1)) return end(429); rows = rowsOf(b, ip, q.headers); } catch (e) { return end(400); }
-    if (!rows) return end(400); if (rows.length) for (const r of await Promise.allSettled([toBigQuery(rows), toGoogleAnalytics(rows)])) if (r.status === 'rejected') console.error(r.reason.message);
+    let rows; const ip = (q.headers['x-forwarded-for'] || q.socket.remoteAddress || '').split(',').pop().trim(); try { const b = JSON.parse(body); if (tooMany(ip, (b.events || []).length || 1)) return end(429); rows = rowsOf(b, ip, q.headers); } catch (e) { return end(400); }
+    if (!rows) return end(400); if (rows.length) for (const r of await Promise.allSettled([toBigQuery(rows), toGoogleAnalytics(rows, ip)])) if (r.status === 'rejected') console.error(r.reason.message);
     if (env.SHOW) console.log(JSON.stringify(rows)); end(204); // answered last: Cloud Run may put the program to sleep after the answer
   });
 });
