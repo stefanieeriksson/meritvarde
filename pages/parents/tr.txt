@@ -15,8 +15,8 @@ Anne babalar için
 İsveç sistemi sizin için yeni mi? Burada üniversitenin nasıl işlediğini, puanın ne demek olduğunu, ne zaman ne olduğunu ve İsveççe bilmeseniz bile nasıl yardım edebileceğinizi okuyabilirsiniz.
 Sizi şaşırtabilecek şeyler
 İsveç'te üniversiteye giriş, alıştığınızdan çok farklı olabilir.
-Puan karar verir
-Çoğu bölüm için kompozisyon, mülakat veya okuldan mektup gerekmez. Notlar ya da sınav sonucu bir puana çevrilir ve en yüksek puanlar girer.
+Puan karar verir, üniversite değil
+Üniversiteler öğrencilerini kendileri seçmez. Çocuğunuz bütün İsveç için tek bir başvuru gönderir ve yalnızca notlar ya da ulusal sınav sonucu dikkate alınır. En yüksek puanlar önce girer. Kompozisyon yok, mülakat yok, referans mektubu yok.
 Kim olduğunuz önemli değil
 Yer satın alınamaz. İsim, din, ailenin nereden geldiği ve anne babanın ne iş yaptığı seçimde rol oynamaz. Aynı notlarla veya aynı sınav sonucuyla çocuğunuzun şansı, İsveç'teki herkesle aynıdır.
 Birbirinden ayrı iki yol
@@ -56,7 +56,7 @@ Bazı bölümlerin tarihleri farklıdır. Yer bekleyenler için ikinci cevap 22 
 Meritvärde nedir?
 Çocuğunuzun gymnasium (lise, 16 ile 19 yaş arası) notlarının ortalamasıdır. Buna ileri matematik, İngilizce ve yabancı diller için en fazla 2,5 ek puan eklenir. Mümkün olan en yüksek puan 22,5'tir.
 Sıralama kararın kendisidir
-Her tercih, bir üniversitedeki bir bölümdür ve çocuğunuz tercihleri sıraya koyar. Girebildiği en üstteki tercihte ona yer verilir, altındaki her şey silinir. Örneğin şöyle olabilir:
+Bütün tercihler, farklı üniversitelerde olsalar bile aynı başvuruda yer alır. Üniversiteler öğrencilerini kendileri seçmez: her şey merkezi olarak, puana ve çocuğunuzun seçtiği sıraya göre hesaplanır. Her tercih, belirli bir bölüm ile belirli bir üniversiteyi birleştirir. Çocuğunuza girebildiği en üstteki tercihte yer verilir, altındaki her şey silinir. Örneğin şöyle olabilir:
 *Tıp, Lund*^Bu sefer yetmedi^
 *Tıp, Umeå*^Yer verildi^
 *Hukuk, Uppsala*^Silindi, puan yetse bile^
