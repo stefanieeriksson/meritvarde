@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const LAUNCHED = true; // since 24 Dec 2026. false: every page tells search engines to stay away
 const LIVE = process.env.CONTEXT === 'production'; // Netlify says which build it is: meritvarde.nu, or the preview
-const TRACK = process.env.TRACK_URL || 'https://meritvarde-tracking-jaembrmgcq-ew.a.run.app'; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent
+const TRACK = process.env.TRACK_URL || 'https://meritvarde-tracking-jaembrmgcq-ew.a.run.app'; // the address of the endpoint for the statistics (tracking/). Empty: nothing is sent. js/track.js only sends from meritvarde.nu
 const SITE = 'https://meritvarde.nu', NAME = ' | Meritvärde.nu', root = path.join(__dirname, '..'), dist = path.join(root, 'dist'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const open = LAUNCHED && LIVE; // previews are never for search engines
 const { facts, cap } = require('./figures.js'), programs = require('./programs.js'), tongues = require('./tongues.js')();
@@ -97,9 +97,9 @@ fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['icon.svg', 'icon-96.png', 'icon-180.png', 'favicon.ico', 'css', 'js', 'data', 'fonts', 'share']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
 for (const f of fs.readdirSync(path.join(dist, 'js'))) fs.writeFileSync(path.join(dist, 'js', f), read('js/' + f).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, ''));
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
-// /truten and /subject are the calculator with something extra (js/app.js). /kawaii and /raiders are the whole site in another style (css/kawaii.css ...), /polish is the usual one, and /v1 is how it looked before 25 Dec 2026: without css/polish.css
-const SKINS = ['kawaii', 'raiders', 'polish', 'v1'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
-for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('data-skin="polish"', `data-skin="${s}"`).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n${['kawaii', 'raiders'].includes(s) ? `<link rel="stylesheet" href="/css/${s}.css">\n` : ''}</head>`));
+// /truten and /subject are the calculator with something extra (js/app.js). /kawaii and /raiders are the whole site in another style (css/kawaii.css ...), /polish is the usual one, and /v1 is how it looked before 25 Dec 2026: without css/polish.css. /v2 is a try that joins the two (css/v2.css)
+const SKINS = ['kawaii', 'raiders', 'polish', 'v1', 'v2'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
+for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('data-skin="polish"', `data-skin="${s}"`).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n${['kawaii', 'raiders', 'v2'].includes(s) ? `<link rel="stylesheet" href="/css/${s}.css">\n` : ''}</head>`));
 fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${SKINS.includes(a.slice(1)) ? a.slice(1) : 'index'}.html 200`)).join('\n') + '\n');
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);

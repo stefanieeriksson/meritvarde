@@ -1,10 +1,11 @@
 // js/track.js: counts what happens on the site, without cookies: nothing is saved on the visitor's device. Notes are sent to our own endpoint (tracking/server.js),
 // which passes them on to BigQuery and Google Analytics. window.TRACK is the endpoint's address (tools/build.js); while it is empty nothing is sent.
+// Only visits to meritvarde.nu are counted: not the preview, not Netlify's own addresses, not a computer at home.
 // A new event is one line: track('name', { detail: 'value' }). Never send grades, meritvärde or anything a visitor has typed. The events: tracking/README.md.
 (function () {
   'use strict';
   const URL_ = window.TRACK, IDLE = 30 * 60e3; window.track = () => {}; window.trackPage = () => {};
-  if (!URL_ || !navigator.sendBeacon) return;
+  if (!URL_ || !navigator.sendBeacon || !/^(www\.)?meritvarde\.nu$/.test(location.hostname)) return;
   const host = location.hostname, now = () => Date.now(), nav = (performance.getEntriesByType('navigation')[0] || {}).type;
   let from = {}; try { const r = new URL(document.referrer); from = { host: r.hostname, url: r.origin + r.pathname }; } catch (e) { /* no referrer */ }
   const own = from.host === host, utm = {}; new URLSearchParams(location.search).forEach((v, k) => { const m = /^utm_(source|medium|campaign|term|content)$/.exec(k); if (m) utm[m[1]] = v.slice(0, 100); });

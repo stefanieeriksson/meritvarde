@@ -44,7 +44,7 @@ Classmates with the same kind of computer can share a code: trust the visits, no
    `git clone -b preview https://github.com/stefanieeriksson/meritvarde && bash meritvarde/tracking/setup.sh`
    It asks for the secret and ends with an address. It also makes the service account, `meritvarde-tracking`, which has two permissions: BigQuery Data Editor on
    the table `events`, and Secret Manager Secret Accessor on the two secrets. No key file is needed.
-4. The address goes in `TRACK` in `tools/build.js`. Done 24 Dec 2026: on for meritvarde.nu and the preview.
+4. The address goes in `TRACK` in `tools/build.js`. Done 24 Dec 2026. Since 25 Dec 2026 only meritvarde.nu is counted, not the preview (`js/track.js`).
 5. In Google Analytics, Custom definitions: add `programme`, `orientation`, `system`, `question`, `button`, `course`, `env`.
 
-Visits to the preview are marked `env = preview`. An event shows under Realtime within a minute or so, in the reports the day after.
+Older visits to the preview are marked `env = preview`. An event shows under Realtime within a minute or so, in the reports the day after.
