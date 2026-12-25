@@ -25,3 +25,10 @@
   :root[data-skin=v3]:not(.page) #below>.how>section{padding:36px 0 38px}
   :root[data-skin=v3] footer.site,:root[data-skin=v3]:not(.page) footer.site{padding-inline:14px}
 }
+/* the examples on "Vad är ett bra meritvärde?": links to the programmes. The whole tag can be pressed, without a line under the words. The small mark tells them from the tags with courses, which lead nowhere */
+:root[data-skin=v3].page .how .ex .must li{padding:0;background:none}
+:root[data-skin=v3] .how .ex .must a{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:9px;background:var(--mid);color:var(--deep);text-decoration:none}
+:root[data-skin=v3] .how .ex .must a::after{content:'';flex:none;width:7px;height:7px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media(hover:hover){
+  :root[data-skin=v3] .how .ex .must a:hover{background:var(--blue);color:#fff}
+}
