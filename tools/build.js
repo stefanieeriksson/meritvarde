@@ -98,7 +98,7 @@ for (const f of ['icon.svg', 'icon-96.png', 'icon-180.png', 'favicon.ico', 'css'
 for (const f of fs.readdirSync(path.join(dist, 'js'))) fs.writeFileSync(path.join(dist, 'js', f), read('js/' + f).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, ''));
 for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
 // /truten and /subject are the calculator with something extra (js/app.js). Those in OWN are the whole site in another style, each with a file of its own in css/. /v3 is the usual look, /v2 is without css/v3.css, and /v1 without css/v2.css too: how it looked before 25 Dec 2026
-const OWN = ['kawaii', 'raiders', 'jungle', 'havet', 'arcade', 'norrsken', 'tacos', 'polish'], SKINS = [...OWN, 'v1', 'v2', 'v3'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
+const OWN = ['kawaii', 'raiders', 'jungle', 'havet', 'arcade', 'norrsken', 'tacos', 'himalaya', 'polish'], SKINS = [...OWN, 'v1', 'v2', 'v3'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
 for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('data-skin="v3"', `data-skin="${s}"`).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n${OWN.includes(s) ? `<link rel="stylesheet" href="/css/${s}.css">\n` : ''}</head>`));
 fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${SKINS.includes(a.slice(1)) ? a.slice(1) : 'index'}.html 200`)).join('\n') + '\n');
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
