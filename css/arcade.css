@@ -1,0 +1,54 @@
+/* css/arcade.css: an old arcade game at /arcade: pixel letters, a chart that is a level, a small hero at your number, coins for the grades and a cat at the bottom. Only the look: no sizes, spacing or words.
+   It gives the colours in css/look.css new values, and is made like css/jungle.css. The figures are drawn for this site and are in no game. The chart stays blue, because the text under it says so. */
+@font-face{font-family:Pixel;src:url(../fonts/jersey-15-latin-400-normal.woff2) format('woff2');font-weight:400 900;font-display:swap;size-adjust:110%}
+:root[data-skin=arcade]{--show:Pixel,monospace;--bg:#ebe5ff;--ink:#1b1035;--mute:#564a7a;--mute2:#8378a8;--mute3:#3b2f60;--acc:#6a2fe0;--blue:#5a22cc;--blue2:#5a22cc;--deep:#3a1a8a;--yel:#ffd23f;--on-yel:#1b1035;--focus:#ff4f8b;
+  --field:#fff;--soft:#f3eeff;--mid:#ddd2ff;--mid2:#ddd2ff;--mid3:#d2c4ff;--mid4:#d9cdff;--mid5:#cfc0ff;--mid6:#a98cf5;--mid7:#8560ea;--band:#ddd2ff;--key:#ece6fb;--key2:#e4dcf8;--key3:#d5c9f2;--pale:#f8f5ff;
+  --line:#cfc4ee;--shade:transparent;--rest:#d5ccee;--line2:#c0b3e6;--line3:#d8cef2;--line4:#c0b3e6;--line5:#d3c8f0;--line6:#8378a8;--line7:#a98cf5;--line8:#d2c4ff;
+  --bar:#1b1035;--bar2:#33205c;--bar3:#472e7d;--bar-ink:#c9bbf2;--bar-hi:#fff;--bar-line:#6a4fb0;
+  --butter:#fff0c2;--butter2:#ffdc70;--butter3:#ffd450;--butter4:#ffe6a0;--butter5:#fff9e3;--butter-line:#efd998;--butter-line2:#d9be70;--gold:#c98a12;--on-butter:#4a3000;--on-butter2:#1b1035;--on-butter3:#8a4300;
+  --good:#0a5a34;--good2:#0d6b3f;--good-bg:#c4f2d4;--good-line:#7bd69f;--bad:#a81848;--bad2:#9a1541;--bad3:#851037;--bad-bg:#ffd3e1}
+:root[data-skin=arcade] body{background:var(--bg) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' shape-rendering='crispEdges'><path d='M0 0H320M0 0V320' stroke='%23d9d1f7' stroke-width='2'/><path d='M0 160H320M160 0V320M0 80H320M0 240H320M80 0V320M240 0V320' stroke='%23e0d9fa' stroke-width='1'/><g transform='translate(26 40) scale(5)'><path fill='%23f3efff' d='M6 0h5v1h-5zM4 1h9v1h-9zM2 2h14v1h-14zM0 3h18v1h-18zM2 4h14v1h-14z'/></g><g transform='translate(190 210) scale(4)'><path fill='%23f3efff' d='M6 0h5v1h-5zM4 1h9v1h-9zM2 2h14v1h-14zM0 3h18v1h-18zM2 4h14v1h-14z'/></g></svg>") 0 0/320px}
+:root[data-skin=arcade] :is(h1,h2,h3,.mark,.big,.year b,.facts b){font-family:var(--show);font-weight:400;letter-spacing:.01em}
+:root[data-skin=arcade] header.site::after{content:'';position:absolute;left:0;right:0;top:calc(100% + 2px);height:16px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16' shape-rendering='crispEdges' width='64' height='16'><path fill='%231b1035' d='M0 0h64v4h-8v4h-8v-4h-8v8h-8v-8h-8v4h-8v-4h-8v8h-8z'/><path fill='%237a3ff2' d='M0 12h8v4h-8zM24 8h0M40 12h0M32 12h8v4h-8z'/><path fill='%23ff4f8b' d='M16 8h8v4h-8zM48 8h8v4h-8z'/></svg>") 0 0/64px 16px repeat-x;pointer-events:none}
+:root[data-skin=arcade] .big{position:relative;isolation:isolate;width:fit-content}
+:root[data-skin=arcade] footer.site{position:relative;max-width:none;margin:96px 0 0;padding:22px max(20px,calc((100% - 1200px)/2)) 24px;background:#5b2f8f;color:#e6dcff}
+:root[data-skin=arcade] footer.site::before,:root[data-skin=arcade] footer.site::after{content:'';position:absolute;pointer-events:none}
+@media(max-width:800px){:root[data-skin=arcade] header.site{position:relative}}
+@media(max-width:620px){:root[data-skin=arcade] footer.site{padding-inline:14px}}
+:root[data-skin=arcade] header.site{border-bottom-color:var(--bar)}
+:root[data-skin=arcade] .mark img{object-position:-99px 0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><g transform='translate(0 3)'><path fill='%23fff' d='M0 1h2v1h-2zM13 1h1v1h-1zM0 2h3v1h-3zM12 2h2v1h-2zM0 3h4v1h-4zM11 3h3v1h-3zM0 4h2v1h-2zM3 4h2v1h-2zM10 4h2v1h-2zM13 4h2v1h-2zM0 5h2v1h-2zM4 5h2v1h-2zM9 5h2v1h-2zM13 5h2v1h-2zM0 6h2v1h-2zM5 6h2v1h-2zM8 6h2v1h-2zM13 6h2v1h-2zM0 7h2v1h-2zM6 7h3v1h-3zM13 7h2v1h-2zM0 8h2v1h-2zM7 8h1v1h-1zM13 8h2v1h-2zM0 9h2v1h-2zM13 9h2v1h-2z'/><path fill='%23ffd23f' d='M14 1h2v1h-2zM14 2h2v1h-2z'/></g></svg>") 0 0/100% 100%}
+/* everything has square corners, and the boxes a pixel frame */
+:root[data-skin=arcade] :is(.panel,aside section,.groups,.rows5,.rows5 li,.chosen,.chosen button,.fold,.chip,.year button,.cta,.done,.go a,.wipe button,.tongues a,.my,.lang,.faq details,.cards a,.either>div,.give>div,.sums,.facts,.tbl,.years,.next,.score2,.must li,.steps li,.levels li,.turn,.tip,.pts,.scale b,em,input,.add5 form button,header nav a,.lede a){border-radius:0!important}
+:root[data-skin=arcade] :is(.top5 h2,.mean h2,.lift h2){border-radius:0}
+:root[data-skin=arcade] :is(.panel,aside section,.groups,.rows5.most,.facts,.prog21 .tbl){border-color:transparent;box-shadow:0 -4px 0 0 #1b1035,0 4px 0 0 #1b1035,-4px 0 0 0 #1b1035,4px 0 0 0 #1b1035}
+:root[data-skin=arcade] :is(.year button,.q .chip,.add5 .chip,.cta,.done){box-shadow:inset 0 -4px 0 rgba(27,16,53,.16)}
+:root[data-skin=arcade] :is(.year button,.q .chip,.cta,.done):active{box-shadow:inset 0 4px 0 rgba(27,16,53,.16)}
+/* your number: the score on a small screen, with a star */
+:root[data-skin=arcade] .big{color:#ffe14d;font-weight:400;letter-spacing:.02em;text-shadow:4px 4px 0 #b3246e}
+:root[data-skin=arcade] .big::before{content:'';position:absolute;z-index:-1;inset:-2px -20px 0 -14px;background:repeating-linear-gradient(#1b1035 0 3px,#261748 3px 6px);box-shadow:0 -4px 0 0 #1b1035,0 4px 0 0 #1b1035,-4px 0 0 0 #1b1035,4px 0 0 0 #1b1035}
+:root[data-skin=arcade] .big::after{content:'';position:absolute;left:calc(100% + 6px);top:-14px;width:36px;height:36px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'><path fill='%236b3f00' d='M4 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM0 2h4v1h-4zM5 2h4v1h-4zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM2 7h2v1h-2zM5 7h2v1h-2zM8 7h1v1h-1zM0 8h2v1h-2zM7 8h2v1h-2z'/><path fill='%23ffd23f' d='M4 1h1v1h-1zM4 2h1v1h-1zM1 3h7v1h-7zM2 4h5v1h-5zM2 5h5v1h-5zM1 6h3v1h-3zM5 6h3v1h-3zM1 7h1v1h-1zM7 7h1v1h-1z'/></svg>") 0 0/100% 100%}
+:root[data-skin=arcade] .top5 .big+*{margin-top:22px}
+/* the chart: a level, with a hero at your number */
+:root[data-skin=arcade] .land svg{shape-rendering:crispEdges}
+:root[data-skin=arcade] .land path{stroke-width:4px;vector-effect:non-scaling-stroke}
+:root[data-skin=arcade] .land .all{fill:#d5ccee;stroke:#bfb2e4}
+:root[data-skin=arcade] .land .mine{fill:#3d63f5;stroke:#1f2f96}
+:root[data-skin=arcade] .land i{background:#1b1035}
+:root[data-skin=arcade] .land i::after{border-radius:0;box-shadow:0 0 0 2px #1b1035}
+:root[data-skin=arcade] .land i::before{content:'';position:absolute;top:-72px;left:0;width:42px;height:42px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'><path fill='%231b1035' d='M4 0h6v1h-6zM2 1h10v1h-10zM4 2h1v1h-1zM10 2h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1z'/><path fill='%237a3ff2' d='M5 2h5v1h-5zM4 3h1v1h-1zM9 3h1v1h-1zM4 4h1v1h-1zM9 4h1v1h-1z'/><path fill='%23ffd23f' d='M13 2h1v1h-1zM13 3h1v1h-1z'/><path fill='%23f6c79a' d='M5 3h4v1h-4zM5 4h1v1h-1zM7 4h1v1h-1zM4 5h6v1h-6zM5 6h4v1h-4zM2 8h1v1h-1zM11 8h1v1h-1zM2 9h1v1h-1zM11 9h1v1h-1z'/><path fill='%23ff7a3d' d='M3 7h9v1h-9zM3 8h3v1h-3zM8 8h3v1h-3zM3 9h3v1h-3zM8 9h3v1h-3zM4 10h6v1h-6z'/><path fill='%23fff3d6' d='M6 8h2v1h-2zM6 9h2v1h-2z'/><path fill='%232f3fb5' d='M4 11h6v1h-6zM4 12h2v1h-2zM8 12h2v1h-2z'/><path fill='%23d6246e' d='M3 13h3v1h-3zM8 13h3v1h-3z'/></svg>") 0 0/100% 100% no-repeat;transform:translateX(calc(var(--x)*-1))}
+:root[data-skin=arcade] .axis{border-top-width:4px}
+/* the grades: a coin for the one that is chosen */
+:root[data-skin=arcade] .g button{border-radius:0!important;font-family:var(--show);font-size:22px;font-weight:400;box-shadow:inset 0 -4px 0 rgba(27,16,53,.12)}
+:root[data-skin=arcade] .g button[aria-pressed=true]{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'><path fill='%236b3f00' d='M3 0h8v1h-8zM2 1h1v1h-1zM11 1h1v1h-1zM1 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM13 3h1v1h-1zM0 4h1v1h-1zM13 4h1v1h-1zM0 5h1v1h-1zM13 5h1v1h-1zM0 6h1v1h-1zM13 6h1v1h-1zM0 7h1v1h-1zM13 7h1v1h-1zM0 8h1v1h-1zM13 8h1v1h-1zM0 9h1v1h-1zM13 9h1v1h-1zM0 10h1v1h-1zM13 10h1v1h-1zM1 11h1v1h-1zM12 11h1v1h-1zM2 12h1v1h-1zM11 12h1v1h-1zM3 13h8v1h-8z'/><path fill='%23ffd23f' d='M3 1h8v1h-8zM2 2h1v1h-1zM5 2h6v1h-6zM1 3h1v1h-1zM3 3h9v1h-9zM1 4h1v1h-1zM3 4h9v1h-9zM1 5h11v1h-11zM1 6h11v1h-11zM1 7h11v1h-11zM1 8h11v1h-11zM1 9h11v1h-11zM1 10h11v1h-11zM2 11h8v1h-8zM3 12h1v1h-1z'/><path fill='%23fff6cf' d='M3 2h2v1h-2zM2 3h1v1h-1zM2 4h1v1h-1z'/><path fill='%23f0a21c' d='M11 2h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 9h1v1h-1zM12 10h1v1h-1zM10 11h2v1h-2zM4 12h7v1h-7z'/></svg>") 50%/auto 100% no-repeat!important;color:#4a2b00!important;box-shadow:none}
+:root[data-skin=arcade] .pts.less{background:#ff9dbd;color:#5a0a2c}
+/* the bottom: the ground, and a cat on its way somewhere */
+:root[data-skin=arcade] footer.site{margin-top:84px}
+:root[data-skin=arcade] footer.site::before{left:0;right:0;bottom:calc(100% - 4px);height:32px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32' shape-rendering='crispEdges' width='64' height='32'><path fill='%2339c46a' d='M0 0h64v8H0z'/><path fill='%232a9a50' d='M0 8h8v4H0zM16 8h16v4H16zM40 8h8v4h-8zM56 8h8v4h-8z'/><path fill='%235b2f8f' d='M0 12h64v20H0z'/><path fill='%2339c46a' d='M8 8h8v4H8zM32 8h8v4h-8zM48 8h8v4h-8z'/><path fill='%23472276' d='M4 16h8v4H4zM28 20h8v4h-8zM48 16h8v4h-8zM16 26h8v4h-8z'/></svg>") 0 0/64px 32px repeat-x}
+:root[data-skin=arcade] footer.site::after{right:max(24px,calc((100% - 1200px)/2 + 40px));bottom:calc(100% + 27px);width:48px;height:32px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' shape-rendering='crispEdges'><path fill='%23ffb347' d='M9 0h1v1h-1zM11 0h1v1h-1zM1 1h1v1h-1zM9 1h3v1h-3zM1 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM1 3h11v1h-11zM2 4h9v1h-9zM2 5h9v1h-9zM2 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1z'/><path fill='%231b1035' d='M8 2h1v1h-1zM10 2h1v1h-1z'/></svg>") 0 0/100% 100% no-repeat}
+@media(prefers-reduced-motion:no-preference){
+  :root[data-skin=arcade] .land i::before{animation:hop 1.2s steps(2) infinite}
+  :root[data-skin=arcade] .big::after{animation:hop 1.6s steps(3) infinite}
+  :root[data-skin=arcade] footer.site::after{animation:walk 9s steps(36) infinite alternate}
+}
+@keyframes hop{50%{translate:0 -6px}}
+@keyframes walk{0%{translate:-160px 0;scale:1 1}92%{translate:0 0;scale:1 1}100%{translate:0 0;scale:1 1}}

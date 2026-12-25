@@ -26,6 +26,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `css/kawaii.css` | the site in a kawaii style, at `/kawaii`: new values for the colours in `css/look.css`, other letters, hearts and bunny ears. Never sizes, spacing or words |
 | `css/raiders.css` | the same in the style of an old adventure film, at `/raiders`: map, leather, brass, a torch at the number. |
 | `css/jungle.css` | the same as a jungle, at `/jungle`: leaves, a treetop chart, a toucan at the number and eyes at the bottom |
+| `css/havet.css`, `css/arcade.css`, `css/norrsken.css`, `css/tacos.css` | four more, at `/havet` (the deep sea), `/arcade` (a pixel game), `/norrsken` (a winter night, the only dark one) and `/tacos` |
 | `css/v2.css`, `css/v3.css` | the look of the site since 25 Dec 2026, on top of `css/look.css`. `/v2` is without `v3.css`, `/v1` without both |
 | `css/polish.css` | another look, only at `/polish` |
 | `tools/build.js` | makes `dist/`: one HTML file per address, with its own title, text and language. `LAUNCHED` at the top lets search engines in |
@@ -55,7 +56,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 
 **Saved in the browser only** (localStorage): the grades, in `meritvarde.v1`. No cookies.
 
-**Open to search engines** since 24 Dec 2026 (`LAUNCHED` in `tools/build.js`), but never the preview, `/kawaii`, `/raiders`, `/jungle`, `/polish`, `/v1`, `/v2`, `/v3`, `/truten` or `/subject`. Later: change `TRUTEN`
+**Open to search engines** since 24 Dec 2026 (`LAUNCHED` in `tools/build.js`), but never the preview, `/kawaii`, `/raiders`, `/jungle`, `/havet`, `/arcade`, `/norrsken`, `/tacos`, `/polish`, `/v1`, `/v2`, `/v3`, `/truten` or `/subject`. Later: change `TRUTEN`
 in `js/app.js` to Truten's live address, write the text about the statistics (`tracking/README.md`), and update the admission figures once a year.
 
 **Two languages:** calculator texts are `L('svenska', 'English')` in `js/app.js`; the pages are in `pages/sv` and `pages/en`, joined by their
