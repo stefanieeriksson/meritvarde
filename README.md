@@ -31,7 +31,7 @@ Plain files, no framework. A small build puts texts and figures together into on
 | `js/track.js`, `tracking/` | the visitor statistics, without cookies: the script on the page, and the endpoint on Google Cloud that passes the events on. Which events there are and how it is set up: `tracking/README.md` |
 | `tools/serve.py` | runs the site locally with Netlify's addresses |
 | `tools/test_rules.js` | checks the rules: `node tools/test_rules.js` |
-| `icon.svg`, `icon-180.png` | the icon in the header, the browser tab and on a phone's home screen (an M that runs into a V as a data line) |
+| `icon.svg`, `icon-96.png`, `icon-180.png`, `favicon.ico` | the icon in the header, the browser tab, on Google and on a phone's home screen (an M that runs into a V as a data line) |
 | `share/`, `tools/share.py` | the picture that shows when someone shares a link, one per language, and the script that makes it. The words beside it are the page's own title and description |
 | `fonts/` | the fonts and their licences (SIL OFL), hosted here so no visitor data goes to Google |
 

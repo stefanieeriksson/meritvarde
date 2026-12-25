@@ -4,10 +4,11 @@ import os
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAKE = '''() => {
-  const img = document.querySelector('.mark img'), logo = `<b class="logo" style='background:${getComputedStyle(img).backgroundImage} 0 0/100% 100%'></b>`; // the logo as in the header, without its square
+  const logo = getComputedStyle(document.querySelector('.mark img')).backgroundImage; // the logo as in the header, without a square around it
   const h1 = document.querySelector('h1').textContent, bars = document.querySelector('.land .all').getAttribute('d'), box = document.querySelector('.land svg').getAttribute('viewBox'), W = +box.split(' ')[2], H = +box.split(' ')[3], x = W * .72;
-  document.body.innerHTML = `<div class="share"><div class="bar">${logo}Meritvärde.nu</div><p>${h1}</p>
+  document.body.innerHTML = `<div class="share"><div class="bar"><b class="logo"></b>Meritvärde.nu</div><p>${h1}</p>
     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><clipPath id="c"><rect width="${x}" height="${H}"/></clipPath><path d="${bars}" fill="var(--rest)"/><path d="${bars}" fill="var(--acc)" clip-path="url(#c)"/></svg><i></i></div>`;
+  Object.assign(document.querySelector('.logo').style, { backgroundImage: logo, backgroundSize: '100% 100%' });
   const s = document.createElement('style');
   s.textContent = `body{margin:0;background:#fff}.share{position:relative;width:1200px;height:630px;overflow:hidden;background:#fff}
     .bar{display:flex;align-items:center;gap:14px;height:112px;padding:0 64px;background:var(--bar);border-bottom:6px solid var(--yel);color:var(--yel);font:800 56px/1 var(--head);letter-spacing:-.025em}.logo{width:80px;height:80px;margin-left:-12px}
