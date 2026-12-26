@@ -1,0 +1,23 @@
+/* css/program-v4.css: the fourth version of a programme page (/lakarprogrammet/v4), on top of css/program-v3.css. Only loaded there. On <html>: second third fourth */
+/* a fourth figure at the top: whether you need merit points */
+.fourth .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.page.fourth:root .facts b{font-size:48px}
+.fourth .facts div{padding:20px 22px 22px}
+.page.fourth:root .facts .mp b{color:var(--on-yel);background:linear-gradient(transparent 62%,#ffe08a 62% 92%,transparent 92%);width:max-content;max-width:100%}
+.fourth .mp a{white-space:nowrap}
+/* both groups with grades in the same colour, the later one lighter */
+.fourth .w3{--w:#8d80dd}
+.fourth .routes .w3{border-top-style:dashed}
+/* fewer choices, with room for several names in one */
+.fourth .picks.tall button{min-height:52px;font-size:15.5px}
+.fourth .picks.tall i,.fourth .duo h3 i{font-style:normal;font-weight:500}
+.fourth .duo h3{font-size:18px;line-height:1.3}
+@media(max-width:1000px){.fourth .facts{grid-template-columns:1fr 1fr}.fourth .facts div:nth-child(3){border-left:0}.fourth .facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:620px){
+  .page.fourth:root .facts b{font-size:36px}
+  .fourth .facts div{padding:13px 14px 15px}
+  .fourth .facts div:nth-child(2n){border-left:1px solid var(--line)}
+  .fourth .facts div:nth-child(2){border-top:0}
+  .fourth .picks.tall{grid-template-columns:minmax(0,1fr)}
+  .fourth .picks.tall button{min-height:46px}
+}

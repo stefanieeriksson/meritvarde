@@ -1,10 +1,10 @@
-// tools/programs-v3.js: the three sections that are different in the third version of a programme page (/lakarprogrammet/v3). Called by tools/programs-v2.js, which makes the rest.
+// tools/programs-v3.js: the three sections that are different in the third version of a programme page (/lakarprogrammet/v3), and in the fourth (four: /v4, css/program-v4.css). Called by tools/programs-v2.js, which makes the rest.
 // The look is css/program-v3.css, the choices are js/where.js. The words are about medicine.
 'use strict';
 const fs = require('fs'), path = require('path'), GY = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/gy11.json'), 'utf8')).programs;
 // The courses that come before a required one
 const BEFORE = { 'Biologi 2': ['Biologi 1'], 'Fysik 2': ['Fysik 1'], 'Kemi 2': ['Kemi 1'], 'Matematik 4': ['Matematik 2', 'Matematik 3'] };
-module.exports = ({ L, Y, R, place, dec, part, low, courses, points, int, sum, sw }) => {
+module.exports = ({ four, L, Y, R, place, dec, part, low, courses, points, int, sum, sw }) => {
   // How they were accepted, for all universities or one of them
   const schools = R.map(r => [r[1], r[2]]).sort((a, b) => a[1].localeCompare(b[1], 'sv')), figures = i => [Object.values(place.split).reduce((a, s) => a + s[i], 0), ...schools.map(s => place.split[s[0]][i])];
   const ways = [
@@ -12,7 +12,13 @@ module.exports = ({ L, Y, R, place, dec, part, low, courses, points, int, sum, s
     ['w2', L('Högskoleprovet', 'The national test'), L('Ett frivilligt prov som du kan göra två gånger om året.', 'A voluntary test (<span lang="sv">högskoleprovet</span>), held twice a year.')],
     ['w3', L('Kompletterade betyg', 'Grades added later'), L('Du har läst till en kurs eller höjt ett betyg efter gymnasiet, till exempel på komvux.', 'You took a course or raised a grade after gymnasium, for example in adult education (<span lang="sv">komvux</span>).')],
     ['w4', L('Andra vägar', 'Other ways'), L('Till exempel folkhögskola eller skolans eget urval.', 'For example folk high school, or the university\'s own selection.')]];
-  const all = ways.map((w, i) => figures(i));
+  let all = ways.map((w, i) => figures(i));
+  if (four) { // the two groups with grades beside each other, in the same colour: both are compared by merit rating
+    ways[0][2] = L('Du söker med dina betyg från gymnasiet.', 'You apply with your grades from gymnasium.');
+    ways[2][2] = L('Också meritvärde, men i en egen grupp (BII). Du har läst till en kurs eller höjt ett betyg efter gymnasiet.', 'Also by merit rating, but in a separate group (BII). You took a course or raised a grade after gymnasium.');
+    ways[1][2] = L('Du söker med ditt provresultat. Betygen räknas inte här.', 'You apply with your test result (<span lang="sv">högskoleprovet</span>). Grades are not used here.');
+    const to = [0, 2, 1, 3], w = to.map(i => ways[i]); all = to.map(i => all[i]); ways.splice(0, 4, ...w);
+  }
   const how = `<section class="how-in">
 <h2>${L('Så kom de in', 'How they were accepted')}</h2>
 <p>${L('Vägen in ser olika ut på olika skolor. Välj en, så ser du hur det var där.', 'It differs between the universities. Choose one to see how it was there.')}</p>
@@ -28,6 +34,7 @@ module.exports = ({ L, Y, R, place, dec, part, low, courses, points, int, sum, s
 <p class="hint">${L('Matematik 2, 3 och 4 ger inga meritpoäng här, eftersom Matematik 4 krävs.', '<span lang="sv">Matematik 2</span>, <span lang="sv">3</span> and <span lang="sv">4</span> give no merit points here, because <span lang="sv">Matematik 4</span> is required.')} ${points}</p>`);
   // Which gymnasium programme fits: what is missing in each, with the courses that come before
   const lack = (p, i) => { const has = [...Object.keys(p.s), ...Object.keys((i && i.s) || {})]; return courses.map(q => [...BEFORE[q], q].filter(c => !has.some(h => h.startsWith(c)))); };
+  const need = four ? `<div class="mp"><small>${L('Meritpoäng', 'Merit points')}</small><b>${low > 20 ? L('Behövs', 'Needed') : L('Behövs inte', 'Not needed')}</b><span>${low > 20 ? L('A i allt räcker bara till 20,00.', 'A in everything only gives 20.00.') : L('betygen kan räcka', 'grades can be sufficient')} ${points}</span></div>` : '';
   const kinds = new Map(); // programmes that lack the same courses are one choice
   for (const p of GY) for (const i of p.inr || [null]) { const miss = lack(p, i), key = p.id.length > 2 ? '' : JSON.stringify(miss); if (key) (kinds.get(key) || kinds.set(key, { miss, who: [] }).get(key)).who.push([p, i]); }
   const list = [...kinds.values()], best = list.find(k => !k.miss.flat().length).who[0], rows = [];
@@ -36,6 +43,12 @@ module.exports = ({ L, Y, R, place, dec, part, low, courses, points, int, sum, s
     const n = k.miss.flat().length; if (!n) continue; const progs = [...new Set(k.who.map(w => w[0]))];
     for (const p of progs) { if (VOC.test(p.id)) continue; const mine = k.who.filter(w => w[0] === p), every = !p.inr || mine.length === p.inr.length; rows.push({ n, miss: k.miss, name: p.n, sub: every ? '' : mine.length > 1 ? L('Andra inriktningar', 'Other specializations') : mine[0][1].n, sv: every || mine.length === 1, on: every ? p.id : mine.map(w => p.id + '/' + w[1].n).join('|') }); }
     if (progs.some(p => VOC.test(p.id))) rows.push({ n, miss: k.miss, name: L('Andra yrkesprogram', 'Other vocational programs'), sub: '', sv: false, on: '' });
+  }
+  if (four) { // those that lack the same courses are one choice, with short names
+    const short = n => n.replace(/s?programmet$/, '').trim(), by = new Map();
+    for (const r of rows) { const k = JSON.stringify(r.miss), g = by.get(k) || by.set(k, { ...r, name: '', sub: '', sv: true, names: [], ons: [] }).get(k); g.names.push(!r.on ? [L('andra yrkesprogram', 'other vocational programs'), ''] : [short(r.name), r.sub]); if (r.on) g.ons.push(r.on); if (!r.on) g.rest = true; }
+    const all = [...by.values()];
+    rows.splice(0, rows.length, ...all.map(g => ({ ...g, on: g.ons.join('|'), last: g.rest, name: g.names.map(([n, s]) => s ? `${n} <i>${g.names.length > 1 ? '(' : ''}${s.toLowerCase() === s ? s : s[0] === 'A' && /^(Andra|Other)/.test(s) ? s.toLowerCase() : s}${g.names.length > 1 ? ')' : ''}</i>` : n).join(', ') })));
   }
   rows.sort((a, b) => a.n - b.n || (a.on ? 0 : 1) - (b.on ? 0 : 1));
   const and = xs => { const s = xs[0].replace(/ \d$/, ''), d = xs.map(x => x.slice(-1)); return `<span lang="sv">${s} ${d.length > 1 ? d.slice(0, -1).join(', ') + L(' och ', '</span> and <span lang="sv">') + d[d.length - 1] : d[0]}</span>`; };
@@ -47,5 +60,5 @@ module.exports = ({ L, Y, R, place, dec, part, low, courses, points, int, sum, s
 <div><div class="picks tall" role="group" aria-label="${L('Gymnasieprogram', 'Gymnasium program')}">${rows.map((r, i) => `<button type="button" data-pick="${i}"${r.on ? ` data-for="${r.on}"` : ''} aria-pressed="${!i}"><span${r.on ? ' lang="sv"' : ''}>${r.name}${r.sub ? `<small${r.sv ? ' lang="sv"' : ''}>${r.sub}</small>` : ''}</span><b>+${r.n}</b></button>`).join('')}</div></div>
 <div class="shown">${rows.map((r, i) => `<div data-fit="${i}"${i ? ' hidden' : ''}><p class="tag no">${L(`${r.n} kurser att läsa till`, `${r.n} courses to add`)}</p><h3${r.on ? ' lang="sv"' : ''}>${r.name}</h3><small${r.sv ? ' lang="sv"' : ''}>${r.sub || '&nbsp;'}</small>${lines(r.miss)}<p class="way">${L('Som individuellt val, på komvux eller på ett basår', 'As electives, in adult education or in a preparatory year')}</p></div>`).join('')}</div></div>
 </section>`;
-  return { how, grades, school };
+  return { how, grades: four ? '' : grades, school, need };
 };
