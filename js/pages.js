@@ -15,7 +15,7 @@
     if (was !== root.lang) document.dispatchEvent(new Event('language'));
   }
   function set(p, doc) { // address, title, menu and the language link
-    cur = p; document.title = PAGES[p][0] + (p === '/' ? '' : N); window.trackPage(p, PAGES[p][0]);
+    cur = p; document.title = PAGES[p][0] + (p === '/' || p === '/en' ? '' : N); window.trackPage(p, PAGES[p][0]);
     document.querySelectorAll('header nav a').forEach(a => { if (a.getAttribute('href') === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (doc) { $('header .lang').replaceWith(document.importNode($('header .lang', doc), true)); $('meta[name=description]').content = $('meta[name=description]', doc).content; }
   }
