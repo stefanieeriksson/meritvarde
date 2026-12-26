@@ -101,9 +101,9 @@ for (const p of pages) for (const [, a] of (p.top + p.text).matchAll(/href="(\/[
 fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['icon.svg', 'icon-96.png', 'icon-180.png', 'favicon.ico', 'css', 'js', 'data', 'fonts', 'share']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
 for (const f of fs.readdirSync(path.join(dist, 'js'))) fs.writeFileSync(path.join(dist, 'js', f), read('js/' + f).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, ''));
-// A trial (/lakarprogrammet/v2) is not for search engines and has a style file of its own
-const trial = s => s.replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/css/program-v2.css">\n</head>');
-for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), p.trial ? trial(html(p)) : html(p));
+// A trial (/lakarprogrammet/v2 and /v3) is not for search engines and has a style file of its own
+const trial = (s, n) => s.replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/css/program-v2.css">\n' + (n === 3 ? '<link rel="stylesheet" href="/css/program-v3.css">\n' : '') + '</head>');
+for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), p.trial ? trial(html(p), p.trial) : html(p));
 // /truten and /subject are the calculator with something extra (js/app.js). Those in OWN are the whole site in another style, each with a file of its own in css/. /v3 is the usual look, /v2 is without css/v3.css, and /v1 without css/v2.css too: how it looked before 25 Dec 2026
 const OWN = ['kawaii', 'raiders', 'jungle', 'havet', 'arcade', 'norrsken', 'tacos', 'himalaya', 'pappersarbete', 'gti', 'aventyr', 'aventyr2', 'polish'], SKINS = [...OWN, 'v1', 'v2', 'v3'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
 for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('data-skin="v3"', `data-skin="${s}"`).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n${OWN.includes(s) ? `<link rel="stylesheet" href="/css/${s}.css">\n` : ''}</head>`));

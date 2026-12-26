@@ -1,0 +1,59 @@
+/* css/program-v3.css: the third version of a programme page (/lakarprogrammet/v3), on top of css/program-v2.css. Only loaded there. On <html>: second third */
+/* where you would have been accepted: green with a tick, so that it reads as a result */
+.third{--yes:#0d7a50;--yes-bg:#d8f1e5}
+.third .own .spot.in::before{content:'✓';width:20px;height:20px;margin-top:-10px;left:-1px;background:var(--yes);color:#fff;font:800 13px/20px var(--font);text-align:center}
+.third .own .spot.left.in::before{left:auto;right:-1px}
+.third .own tr.in td b{background:var(--yes-bg);color:#07593a}
+.third .own tr.in td b::before{content:'✓ '}
+.third .key span:first-child::before{content:'✓';top:2px;width:18px;height:18px;margin-left:-2px;background:var(--yes);color:#fff;font:800 12px/18px var(--font);text-align:center}
+/* buttons to choose with */
+.third .how section:is(.how-in,.fits){display:block}
+.third :is(.how-in,.fits) h2{max-width:none;margin-bottom:8px}
+.third .how :is(.how-in,.fits)>*{max-width:none}
+.third .picks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.third .picks button{min-height:44px;padding:9px 18px;border:1.5px solid var(--line7);border-radius:22px;background:#fff;color:var(--ink);font:650 16px/1.2 var(--font);cursor:pointer}
+.third .picks button:hover{background:var(--soft);border-color:var(--mid7)}
+.third .picks button[aria-pressed=true]{background:#141a3c;border-color:#141a3c;color:#fff}
+/* how they were accepted: colours of their own, that are not used for results */
+.third .w1{--w:#5a49c8}.third .w2{--w:#e0702a}.third .w3{--w:#b8478f}.third .w4{--w:#5f7488}
+.third .sumup{margin-bottom:14px}
+.third .sumup b{font:750 26px/1 var(--head)}
+.third .how .routes{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.third .how .routes li{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0 36px;align-items:center;margin:0;padding:16px 0;border-top:1px solid var(--line);list-style:none}
+.third .routes h3{margin:0;font-size:18px}
+.third .routes p{grid-column:1;margin:2px 0 0;color:var(--mute);font-size:15.5px;line-height:1.4}
+.third .routes .line{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:12px}
+.third .routes i{flex:0 0 auto;width:calc(var(--n)*.78);min-width:6px;height:38px;border-radius:4px 10px 10px 4px;background:var(--w);transition:width .35s ease}
+.third .routes b{font:750 24px/1 var(--head);color:var(--w);white-space:nowrap}
+.third .routes em{color:var(--mute);font-style:normal}
+.third .answer{font-size:20px}
+/* which gymnasium programme fits */
+.third .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.third .duo h3{margin:0;font-size:19px}
+.third .duo :is(.best,[data-fit]){padding:18px 20px 16px;border:2px solid var(--line);border-radius:14px}
+.third .duo .best{border-color:#8fd0b2;background:#f4fbf7}
+.third .duo :is(.best,[data-fit])>small{color:var(--mute)}
+.third .duo .tag{display:inline-block;margin:0 0 10px;padding:4px 11px;border-radius:7px;background:var(--yes-bg);color:#07593a;font-size:14.5px;font-weight:700}
+.third .duo .tag.no{background:var(--butter);color:var(--on-butter)}
+.third .how .duo ul{margin:12px 0 0;padding:0;list-style:none}
+.third .how .duo li{position:relative;margin:0;padding:9px 0 9px 32px;border-top:1px solid var(--line);line-height:1.3;list-style:none}
+.third .duo li small{display:block;color:var(--mute);font-size:14.5px}
+.third .duo li::before{position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;font:800 14px/22px var(--font);text-align:center}
+.third .duo li.yes::before{content:'✓';background:var(--yes);color:#fff}
+.third .duo li.no::before{content:'+';background:var(--butter3);color:#141a3c}
+.third .duo .way{margin:10px 0 0;color:var(--mute);font-size:14.5px;line-height:1.4}
+.third .picks.tall{display:grid;gap:6px;margin:0}
+.third .picks.tall button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:7px 8px 7px 16px;border-radius:11px;text-align:left}
+.third .picks.tall small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;opacity:.75}
+.third .picks.tall b{flex:none;min-width:36px;padding:5px 7px;border-radius:7px;background:var(--butter);color:var(--on-butter);font-size:15px;text-align:center}
+@media(max-width:1000px){.third .duo{grid-template-columns:1fr 1fr}.third .duo .best{grid-column:1/-1}}
+@media(max-width:800px){
+  .third .duo{grid-template-columns:minmax(0,1fr)}
+  .third .picks.tall{grid-template-columns:1fr 1fr}
+  .third .picks.tall button{padding:7px 7px 7px 11px;font-size:14.5px;overflow-wrap:anywhere;hyphens:auto}
+  .third .how .routes li{grid-template-columns:minmax(0,1fr);gap:8px}
+  .third .routes .line{grid-column:1;grid-row:auto}
+  .third .routes i{height:28px;width:calc(var(--n)*.66)}
+  .third .answer{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.third .routes i{transition:none}}

@@ -1,4 +1,4 @@
-// js/where.js: the map on a programme page (/lakarprogrammet): autumn or spring, and what it took at a university when you point at it or tap it.
+// js/where.js: what can be chosen on a programme page (/lakarprogrammet): how people were accepted at each university, which gymnasium programme you compare with, and the map: autumn or spring, and what it took at a university when you point at it or tap it.
 // The figures are read from the table beside the map, so there is one copy of them. Made by tools/programs.js from pages/places.json.
 (function () {
   'use strict';
@@ -25,7 +25,22 @@
     you.classList.add('mine'); you.innerHTML = '<b></b><p><strong></strong><span></span> <a></a></p>'; const q = s => you.querySelector(s);
     q('b').textContent = num(mv); q('strong').textContent = L('Ditt meritvärde till ', 'Your merit rating for ') + name; q('span').textContent = line + more; q('a').textContent = L('Ändra dina betyg', 'Change your grades'); q('a').href = L('/', '/en');
   }
-  document.addEventListener('own', e => own(e.target));
+  document.addEventListener('own', e => { own(e.target); fits(e.target.dataset.prog); });
+  const press = b => all('button', b.parentElement).forEach(x => x.setAttribute('aria-pressed', x === b));
+  // How they were accepted: a button per university. data-n has the four figures for each, all of them first. The bars have the same scale everywhere: half of those admitted is a full bar
+  function split(b) {
+    press(b); const box = b.closest('.how-in'), i = +b.dataset.split, items = all('[data-n]', box), n = items.map(x => +x.dataset.n.split(',')[i]), sum = n.reduce((a, c) => a + c, 0), sv = document.documentElement.lang === 'sv';
+    items.forEach((x, k) => { x.style.setProperty('--n', (n[k] / sum * 200).toFixed(1) + '%'); x.querySelector('b').textContent = Math.round(n[k] / sum * 100) + (sv ? ' %' : '%'); x.querySelector('em').textContent = n[k]; });
+    box.querySelector('.total').textContent = String(sum).replace(/(\d)(?=\d{3}$)/, sv ? '$1\u00a0' : '$1,');
+  }
+  // Which gymnasium programme you compare with. Yours is chosen when the calculator knows it
+  function pick(b) { press(b); all('[data-fit]', b.closest('.fits')).forEach(x => { x.hidden = x.dataset.fit !== b.dataset.pick; }); }
+  function fits(prog) {
+    const f = document.querySelector('.fits'); if (!f || !prog || prog[0] === '/') return;
+    const best = f.querySelector('[data-best]'), mine = best.dataset.best === prog; best.querySelector('.mine').hidden = !mine; if (mine) return;
+    const has = b => b.dataset.for ? b.dataset.for.split('|').some(p => p === prog || p === prog.split('/')[0]) : false, b = all('[data-pick]', f).find(has) || all('[data-pick]', f).pop(); pick(b);
+  }
+  document.addEventListener('click', e => { const s = e.target.closest('[data-split]'), p = e.target.closest('[data-pick]'); if (s) split(s); if (p) pick(p); });
   document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') over(e); });
   document.addEventListener('focusin', over);
   document.addEventListener('click', e => {

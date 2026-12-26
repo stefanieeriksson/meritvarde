@@ -1,7 +1,7 @@
 // tools/programs-v2.js: the text of the second version of a programme page (/lakarprogrammet/v2), to compare with the first. Called by tools/programs.js, which works out
 // the figures. The look is css/program-v2.css; your own number on the map is js/where.js. So far only for medicine: the words below are about medicine.
 'use strict';
-module.exports = ({ L, W, Y, M, R, H, d, place, dec, num, sw, bi, facts, test, part, words, low, courses, need, trend, score, points, terms, ma }) => {
+module.exports = ({ three, L, W, Y, M, R, H, d, place, dec, num, sw, bi, facts, test, part, words, low, courses, need, trend, score, points, terms, ma }) => {
   const order = R.map(r => r[1]), rows = { ht: R.map(r => [r[1], r[2], r[3], r[5], place.admitted[r[1]]]), vt: place.spring };
   const from = Math.max(0, Math.min(...R.map(r => M.town[r[2]][1])) - 62), tall = M.h - from; // the map starts a bit above the northernmost town
   const tables = terms.map(([k]) => `<div class="tbl" data-for="${k}"${k === 'ht' ? '' : ' hidden'}><table>\n<thead><tr><th scope="col">${L('Skola', 'University')}</th><th scope="col">${L('Betyg', 'Grades')}</th><th scope="col">${L('Prov', 'Test')}</th><th scope="col">${L('Antagna', 'Admitted')}</th></tr></thead>\n<tbody>\n${rows[k].map(r => `<tr data-s="${order.indexOf(r[0])}" data-took="${r[2]}" data-town="${r[1]}"><td${sw}>${r[0]}${r[0].includes(r[1]) ? '' : `<small>${r[1]}</small>`}</td><td><b>${num(r[2])}</b></td><td>${num(r[3])}</td><td>${r[4]}</td></tr>`).join('\n')}\n</tbody></table></div>`).join('\n');
@@ -40,5 +40,6 @@ module.exports = ({ L, W, Y, M, R, H, d, place, dec, num, sw, bi, facts, test, p
   const job = part(L('Går det att få jobb?', 'Are there jobs?'), `<div class="either jobs">${box(L('Chansen till jobb nu', 'Chances of a job now'), L('Stor', 'Good'), L('i hela landet', 'in all of Sweden'))}${box(L('Behovet om fem år', 'Demand in five years'), L('Ökar', 'Growing'), L('fler läkare behövs', 'more doctors are needed'))}</div>
 <p class="hint">${L('Från Arbetsförmedlingens Yrkesbarometer, andra halvåret 2026. Gäller läkare som inte är specialister.', 'From the Swedish Public Employment Service (<span lang="sv">Yrkesbarometern</span>), second half of 2026. For doctors who are not specialists.')}</p>`);
   const near = part(...W.more[W.more.length - 1]);
-  return `<p class="lede say">${W.text}</p>\n<div class="facts">${facts}${test}</div>\n<div class="how">\n${[where, how, grades, years, need, school, after, job, near].join('\n')}\n</div>`;
+  const third = three && require('./programs-v3.js')({ L, Y, M, R, place, dec, num, part, low, courses, points, int, sum, sw }); // version 3 has other sections for three of these
+  return `<p class="lede say">${W.text}</p>\n<div class="facts">${facts}${test}</div>\n<div class="how">\n${(third ? [where, third.how, third.grades, years, need, third.school, after, job, near] : [where, how, grades, years, need, school, after, job, near]).join('\n')}\n</div>`;
 };
