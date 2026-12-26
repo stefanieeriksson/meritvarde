@@ -64,7 +64,7 @@ const BUTTONS = JSON.stringify(Object.fromEntries(tongues.map(x => [x.code, [x.b
 const HERE = LIVE ? SITE : process.env.DEPLOY_PRIME_URL || SITE;
 // The site's name for Google, which only reads it on the front page
 const NAMED = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Meritvärde.nu', alternateName: ['Meritvärde', 'meritvarde.nu'], url: SITE + '/' })}</script>`;
-const share = p => [['title', p.title], ['description', p.description], ['url', HERE + p.address], ['image', `${HERE}/share/${p.lang === 'sv' ? 'sv' : 'en'}.png`], ['image:width', '1200'], ['image:height', '630'], ['type', 'website'], ['site_name', 'Meritvärde.nu']]
+const share = p => [['title', p.title], ['description', p.description], ['url', HERE + p.address], ['image', `${HERE}/share/${p.lang === 'sv' ? 'sv' : 'en'}.png`], ['image:width', '1200'], ['image:height', '630'], ['image:alt', p.lang === 'sv' ? 'Meritvärde.nu: Räkna ut ditt meritvärde. Ett diagram över antagningspoängen, med ett streck vid ditt meritvärde.' : 'Meritvärde.nu: Calculate your meritvärde. A chart of the admission scores, with a line at your meritvärde.'], ['type', 'website'], ['site_name', 'Meritvärde.nu']]
   .map(([k, v]) => `<meta property="og:${k}" content="${attr(v)}">`).join('\n') + '\n<meta name="twitter:card" content="summary_large_image">';
 
 // The bottom of every page: who is behind the site. In English on the guide for parents in more languages
@@ -80,7 +80,7 @@ function html(p) {
   const next = `<div class="next"><div><h2>${t.enough}</h2><p>${t.put}</p></div><a class="cta" href="${home}">${t.calc}</a></div>`;
   const values = {
     lang: p.lang, page: own ? home : p.address, dir: p.tongue && p.tongue.dir === 'rtl' ? ' dir="rtl"' : '', look: own ? '' : ` class="page${p.look ? ' ' + p.look : ''}"`,
-    title: attr(p.title) + NAME, description: attr(p.description), share: share(p) + (p.address === '/' ? '\n' + NAMED : ''), early: FONTS.concat(own ? DATA : []).join('\n'), css: CSS, by: maker(p), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS, track: JSON.stringify(TRACK),
+    title: attr(p.title) + (p.address === '/' ? '' : NAME), /* the front page's title is long enough without the name, and Google shows it anyway */ description: attr(p.description), share: share(p) + (p.address === '/' ? '\n' + NAMED : ''), early: FONTS.concat(own ? DATA : []).join('\n'), css: CSS, by: maker(p), links: links(p, sib), home, loading: t.loading, noscript: t.noscript, hidden: own ? '' : ' hidden', map: MAP, tongues: BUTTONS, track: JSON.stringify(TRACK),
     nav: `<nav aria-label="${t.menu}"${p.tongue ? ' lang="en"' : ''}>` + menu.map(x => `<a${x.phone ? ' class="ph"' : ''} href="${x.address}"${x.address === p.address ? ' aria-current="page"' : ''}>${x.menu}</a>`).join('') + '</nav>',
     switch: `<a class="lang" href="${p.other}" lang="${sib.lang}" hreflang="${sib.lang}">${sib.lang === 'en' ? 'English' : 'Svenska'}</a>`,
     intro: p.top + (p.tongue || p.address === GUIDE ? languages(p) : '') + (own ? '' : `\n<article class="prog21${p.kind ? '' : ' text'}">\n${p.text}\n${next}\n</article>`),
