@@ -15,7 +15,7 @@ const COMPANY = ['Build Measure Learn Sweden AB', '559265-4890', 'Fabriksgatan 3
 const HOME = { sv: '/', en: '/en' }, GUIDE = '/en/parents'; // the calculator page, and the guide for parents
 const T = { // the few words the build puts in itself
   sv: { menu: 'Sidor', more: 'Läs mer', into: 'Vad krävs för att komma in?', took: 'Meritvärdet på det lättaste och det svåraste stället hösten 2026.', enough: 'Räcker dina betyg?', put: 'Fyll i dem i räknaren, så får du ditt meritvärde.', calc: 'Räkna ut ditt meritvärde', loading: 'Laddar räknaren...', noscript: 'Räknaren behöver JavaScript. <a href="/rakna-ut-sjalv">Så räknar du själv</a>.' },
-  en: { menu: 'Pages', more: 'Read more', into: 'What does it take to get in?', took: 'The meritvärde at the easiest and the hardest place in autumn 2026.', enough: 'Are the grades enough?', put: 'Put them in the calculator to get the meritvärde.', calc: 'Calculate your meritvärde', loading: 'Loading the calculator...', noscript: 'The calculator needs JavaScript. <a href="/en/swedish-gymnasium-points">How to calculate it yourself</a>.' }
+  en: { menu: 'Pages', more: 'Read more', into: 'What does it take to get in?', took: 'The meritvärde at the easiest and the hardest place in autumn 2026.', enough: 'Check your own grades', put: 'Fill in your grades and see which programs would have accepted you.', calc: 'Calculate your merit rating', loading: 'Loading the calculator...', noscript: 'The calculator needs JavaScript. <a href="/en/swedish-gymnasium-points">How to calculate it yourself</a>.' }
 };
 // The groups of programmes under the calculator: [Swedish, English, the Swedish addresses]
 const AREAS = [
