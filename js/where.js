@@ -29,9 +29,17 @@
   const press = b => all('button', b.parentElement).forEach(x => x.setAttribute('aria-pressed', x === b));
   // How they were accepted: a button per university. data-n has the four figures for each, all of them first. The bars have the same scale everywhere: half of those admitted is a full bar
   function split(b) {
-    press(b); const box = b.closest('.how-in'), i = +b.dataset.split, items = all('[data-n]', box), n = items.map(x => +x.dataset.n.split(',')[i]), sum = n.reduce((a, c) => a + c, 0), sv = document.documentElement.lang === 'sv';
+    press(b); const box = b.closest('.how-in'), i = +b.dataset.split, items = all('[data-n]', box), t = box.hasAttribute('data-map') && document.querySelector('.where [data-term][aria-pressed=true]'), spring = t && t.dataset.term === 'vt', n = items.map(x => +(spring ? x.dataset.vt : x.dataset.n).split(',')[i]), sum = n.reduce((a, c) => a + c, 0), sv = document.documentElement.lang === 'sv';
     items.forEach((x, k) => { x.style.setProperty('--n', (n[k] / sum * 200).toFixed(1) + '%'); x.querySelector('b').textContent = Math.round(n[k] / sum * 100) + (sv ? ' %' : '%'); x.querySelector('em').textContent = n[k]; });
     box.querySelector('.total').textContent = String(sum).replace(/(\d)(?=\d{3}$)/, sv ? '$1\u00a0' : '$1,');
+    if (t) { box.querySelector('.when').textContent = t.textContent.toLowerCase(); all('.where [data-s]', document).forEach(x => x.classList.toggle('chosen', x.dataset.s === b.dataset.at)); }
+  }
+  // Version 5: a university on the map or in the table is chosen there too, and the split follows autumn or spring
+  function fromMap(e) {
+    const box = document.querySelector('.how-in[data-map]'), x = e.target.closest('.where [data-s]'); if (!box) return;
+    if (e.target.closest('.where [data-term]')) { split(box.querySelector('[data-split][aria-pressed=true]')); return; }
+    const b = x && box.querySelector('[data-at="' + x.dataset.s + '"]'); if (!b) return;
+    split(b); box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }
   // Which gymnasium programme you compare with. Yours is chosen when the calculator knows it
   function pick(b) { press(b); all('[data-fit]', b.closest('.fits')).forEach(x => { x.hidden = x.dataset.fit !== b.dataset.pick; }); }
@@ -47,4 +55,5 @@
     const w = box(e), t = w && e.target.closest('[data-term]'); if (!t) { over(e); return; }
     clear(w); all('[data-term]', w).forEach(b => b.setAttribute('aria-pressed', b === t)); all('[data-for]', w).forEach(x => { x.hidden = x.dataset.for !== t.dataset.term; }); own(w);
   });
+  document.addEventListener('click', fromMap); // after the one above, so that the term has changed
 })();

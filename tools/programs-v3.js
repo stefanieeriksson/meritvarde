@@ -1,30 +1,30 @@
-// tools/programs-v3.js: the three sections that are different in the third version of a programme page (/lakarprogrammet/v3), and in the fourth (four: /v4, css/program-v4.css). Called by tools/programs-v2.js, which makes the rest.
+// tools/programs-v3.js: the three sections that are different in the third version of a programme page (/lakarprogrammet/v3), and in the fourth (four: /v4, css/program-v4.css) and fifth (five: /v5, css/program-v5.css). Called by tools/programs-v2.js, which makes the rest.
 // The look is css/program-v3.css, the choices are js/where.js. The words are about medicine.
 'use strict';
 const fs = require('fs'), path = require('path'), GY = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/gy11.json'), 'utf8')).programs;
 // The courses that come before a required one
 const BEFORE = { 'Biologi 2': ['Biologi 1'], 'Fysik 2': ['Fysik 1'], 'Kemi 2': ['Kemi 1'], 'Matematik 4': ['Matematik 2', 'Matematik 3'] };
-module.exports = ({ four, L, Y, R, place, dec, part, low, courses, points, int, sum, sw }) => {
+module.exports = ({ four, five, L, Y, R, place, dec, part, low, courses, points, int, sum, sw }) => {
   // How they were accepted, for all universities or one of them
-  const schools = R.map(r => [r[1], r[2]]).sort((a, b) => a[1].localeCompare(b[1], 'sv')), figures = i => [Object.values(place.split).reduce((a, s) => a + s[i], 0), ...schools.map(s => place.split[s[0]][i])];
+  const schools = R.map(r => [r[1], r[2]]).sort((a, b) => a[1].localeCompare(b[1], 'sv')), figures = (i, of = place.split) => [Object.values(of).reduce((a, s) => a + s[i], 0), ...schools.map(s => of[s[0]][i])], order = R.map(r => r[1]);
   const ways = [
     ['w1', L('Gymnasiebetyg', 'Gymnasium grades'), L('Betygen från gymnasiet, utan att ha läst till något efteråt.', 'The grades from gymnasium, with nothing added later.')],
     ['w2', L('Högskoleprovet', 'The national test'), L('Ett frivilligt prov som du kan göra två gånger om året.', 'A voluntary test (<span lang="sv">högskoleprovet</span>), held twice a year.')],
     ['w3', L('Kompletterade betyg', 'Grades added later'), L('Du har läst till en kurs eller höjt ett betyg efter gymnasiet, till exempel på komvux.', 'You took a course or raised a grade after gymnasium, for example in adult education (<span lang="sv">komvux</span>).')],
     ['w4', L('Andra vägar', 'Other ways'), L('Till exempel folkhögskola eller skolans eget urval.', 'For example folk high school, or the university\'s own selection.')]];
-  let all = ways.map((w, i) => figures(i));
+  let all = ways.map((w, i) => figures(i)), later = five && ways.map((w, i) => figures(i, place.splitSpring)); // later: the spring figures, for the switch above the map
   if (four) { // the two groups with grades beside each other, in the same colour: both are compared by merit rating
     ways[0][2] = L('Du söker med dina betyg från gymnasiet.', 'You apply with your grades from gymnasium.');
     ways[2][2] = L('Också meritvärde, men i en egen grupp (BII). Du har läst till en kurs eller höjt ett betyg efter gymnasiet.', 'Also by merit rating, but in a separate group (BII). You took a course or raised a grade after gymnasium.');
     ways[1][2] = L('Du söker med ditt provresultat. Betygen räknas inte här.', 'You apply with your test result (<span lang="sv">högskoleprovet</span>). Grades are not used here.');
-    const to = [0, 2, 1, 3], w = to.map(i => ways[i]); all = to.map(i => all[i]); ways.splice(0, 4, ...w);
+    const to = [0, 2, 1, 3], w = to.map(i => ways[i]); all = to.map(i => all[i]); if (five) later = to.map(i => later[i]); ways.splice(0, 4, ...w);
   }
-  const how = `<section class="how-in">
+  const how = `<section class="how-in"${five ? ' data-map' : ''}>
 <h2>${L('Så kom de in', 'How they were accepted')}</h2>
-<p>${L('Vägen in ser olika ut på olika skolor. Välj en, så ser du hur det var där.', 'It differs between the universities. Choose one to see how it was there.')}</p>
-<div class="picks" role="group" aria-label="${L('Skola', 'University')}">${[[L('Alla', 'All')], ...schools].map((s, i) => `<button type="button" data-split="${i}" aria-pressed="${!i}"${i ? sw : ''}>${i ? s[1] : s[0]}</button>`).join('')}</div>
-<p class="sumup"><b class="total">${int(sum)}</b> ${L(`fick en plats hösten ${Y}.`, `were given a place in autumn ${Y}.`)}</p>
-<ul class="routes">${ways.map(([k, n, s], i) => `<li class="${k}" data-n="${all[i].join()}" style="--n:${(all[i][0] / sum * 200).toFixed(1)}%"><h3>${n}</h3><p>${s}</p><div class="line"><i></i><b>${Math.round(all[i][0] / sum * 100)}${L(' %', '%')}</b> <em>${all[i][0]}</em></div></li>`).join('')}</ul>
+<p>${five ? L('Vägen in ser olika ut på olika skolor. Välj en här eller på kartan, så ser du hur det var där.', 'It differs between the universities. Choose one here or on the map to see how it was there.') : L('Vägen in ser olika ut på olika skolor. Välj en, så ser du hur det var där.', 'It differs between the universities. Choose one to see how it was there.')}</p>
+<div class="picks" role="group" aria-label="${L('Skola', 'University')}">${[[L('Alla', 'All')], ...schools].map((s, i) => `<button type="button" data-split="${i}"${five && i ? ` data-at="${order.indexOf(s[0])}"` : ''} aria-pressed="${!i}"${i ? sw : ''}>${i ? s[1] : s[0]}</button>`).join('')}</div>
+<p class="sumup"><b class="total">${int(sum)}</b> ${five ? L(`fick en plats <span class="when">hösten ${Y}</span>.`, `were given a place in <span class="when">autumn ${Y}</span>.`) : L(`fick en plats hösten ${Y}.`, `were given a place in autumn ${Y}.`)}</p>
+<ul class="routes">${ways.map(([k, n, s], i) => `<li class="${k}" data-n="${all[i].join()}"${five ? ` data-vt="${later[i].join()}"` : ''} style="--n:${(all[i][0] / sum * 200).toFixed(1)}%"><h3>${n}</h3><p>${s}</p><div class="line"><i></i><b>${Math.round(all[i][0] / sum * 100)}${L(' %', '%')}</b> <em>${all[i][0]}</em></div></li>`).join('')}</ul>
 </section>`;
   // Do you need merit points? One answer instead of two boxes
   const grades = part(L('Behöver du meritpoäng?', 'Do you need merit points?'), `<p class="answer"><b>${L('Ja.', 'Yes.')}</b> ${L(`A i alla kurser ger 20,00, och den lägsta gränsen var ${dec(low)}.`, `A in every course gives 20.00, and the lowest limit was ${dec(low)}.`)}</p>

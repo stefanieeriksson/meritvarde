@@ -40,6 +40,6 @@ module.exports = ({ version, L, W, Y, M, R, H, d, place, dec, num, sw, bi, facts
   const job = part(L('Går det att få jobb?', 'Are there jobs?'), `<div class="either jobs">${box(L('Chansen till jobb nu', 'Chances of a job now'), L('Stor', 'Good'), L('i hela landet', 'in all of Sweden'))}${box(L('Behovet om fem år', 'Demand in five years'), L('Ökar', 'Growing'), L('fler läkare behövs', 'more doctors are needed'))}</div>
 <p class="hint">${L('Från Arbetsförmedlingens Yrkesbarometer, andra halvåret 2026. Gäller läkare som inte är specialister.', 'From the Swedish Public Employment Service (<span lang="sv">Yrkesbarometern</span>), second half of 2026. For doctors who are not specialists.')}</p>`);
   const near = part(...W.more[W.more.length - 1]);
-  const third = version > 2 && require('./programs-v3.js')({ four: version === 4, L, Y, M, R, place, dec, num, part, low, courses, points, int, sum, sw }); // versions 3 and 4 have other sections for three of these
+  const third = version > 2 && require('./programs-v3.js')({ four: version > 3, five: version > 4, L, Y, M, R, place, dec, num, part, low, courses, points, int, sum, sw }); // versions 3 to 5 have other sections for three of these
   return `<p class="lede say">${W.text}</p>\n<div class="facts">${facts}${test}${(third && third.need) || ''}</div>\n<div class="how">\n${(third ? [where, third.how, third.grades, years, need, third.school, after, job, near] : [where, how, grades, years, need, school, after, job, near]).filter(Boolean).join('\n')}\n</div>`;
 };

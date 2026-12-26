@@ -1,0 +1,20 @@
+/* css/program-v5.css: the fifth version of a programme page (/lakarprogrammet/v5), on top of css/program-v4.css. Only loaded there. On <html>: second third fourth fifth */
+/* the gymnasium boxes keep their size: all choices lie in the same place, so the tallest decides, and the three columns are as high as each other */
+.fifth .duo{align-items:stretch}
+.fifth .shown{display:grid}
+.fifth .shown>[data-fit]{grid-area:1/1}
+.fifth .shown>[data-fit][hidden]{display:block;visibility:hidden}
+.fifth .shown h3{min-height:52px}
+.fifth .shown>[data-fit]>small{display:none}
+.fifth .best h3{min-height:27px}
+.fifth .best>small{display:block;min-height:25px;line-height:25px}
+.fifth .duo>div:nth-child(2){display:grid}
+.fifth .picks.tall{grid-auto-rows:1fr}
+/* the colour from version 3 for grades added later */
+.fifth .w3{--w:#b8478f}
+.fifth .routes .w3{border-top-style:solid}
+/* a university can be chosen on the map and in the table */
+.fifth .where tr[data-s]{cursor:pointer}
+.fifth .where tr.chosen td{background:var(--soft)}
+.fifth .spot.chosen{z-index:1;background:#fff;box-shadow:0 0 0 2px #141a3c}
+.fifth .how-in{scroll-margin:100px 0 20px}
