@@ -13,10 +13,23 @@
     tip.hidden = false;
   }
   const over = e => { const w = box(e); if (!w) { all('.where', document).forEach(clear); return; } const x = e.target.closest('[data-s]'); if (x) light(w, x.dataset.s); else clear(w); };
+  // Your own number (from js/app.js, when there are grades): which towns you reach in the term that is shown, and a sentence about it
+  function own(w) {
+    const you = w.querySelector('.you'), mv = +w.dataset.own; if (!you || !mv) return;
+    const en = document.documentElement.lang !== 'sv', L = (s, e) => en ? e : s, num = n => L(n.toFixed(2).replace('.', ','), n.toFixed(2)), rows = all('tr[data-took]', w).filter(r => !r.closest('[hidden]')), reach = r => +r.dataset.took <= mv;
+    w.classList.add('own'); w.querySelector('.key').hidden = false;
+    rows.forEach(r => { r.classList.toggle('in', reach(r)); w.querySelector('.spot[data-s="' + r.dataset.s + '"]').classList.toggle('in', reach(r)); });
+    const n = rows.filter(reach).length, next = rows.filter(r => !reach(r)).sort((a, b) => a.dataset.took - b.dataset.took)[0], term = w.querySelector('[data-term][aria-pressed=true]').textContent.toLowerCase(), name = w.dataset.name;
+    const line = !n ? L('Det hade inte räckt ' + term + '. ', 'It would not have been sufficient in ' + term + '. ') : n === rows.length ? L('Du hade kommit in på alla ' + n + ' ' + term + ', om du har kurserna som krävs.', 'All ' + n + ' would have accepted you in ' + term + ', if you have passed the required courses.') : L('Du hade kommit in på ' + n + ' av ' + rows.length + ' ' + term + ', om du har kurserna som krävs. ', n + ' of ' + rows.length + ' would have accepted you in ' + term + ', if you have passed the required courses. ');
+    const more = next ? L('Det fattas ' + num(next.dataset.took - mv) + ' till ' + next.dataset.town + '.', 'You need ' + num(next.dataset.took - mv) + ' more for ' + next.dataset.town + '.') : '';
+    you.classList.add('mine'); you.innerHTML = '<b></b><p><strong></strong><span></span> <a></a></p>'; const q = s => you.querySelector(s);
+    q('b').textContent = num(mv); q('strong').textContent = L('Ditt meritvärde till ', 'Your merit rating for ') + name; q('span').textContent = line + more; q('a').textContent = L('Ändra dina betyg', 'Change your grades'); q('a').href = L('/', '/en');
+  }
+  document.addEventListener('own', e => own(e.target));
   document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') over(e); });
   document.addEventListener('focusin', over);
   document.addEventListener('click', e => {
     const w = box(e), t = w && e.target.closest('[data-term]'); if (!t) { over(e); return; }
-    clear(w); all('[data-term]', w).forEach(b => b.setAttribute('aria-pressed', b === t)); all('[data-for]', w).forEach(x => { x.hidden = x.dataset.for !== t.dataset.term; });
+    clear(w); all('[data-term]', w).forEach(b => b.setAttribute('aria-pressed', b === t)); all('[data-for]', w).forEach(x => { x.hidden = x.dataset.for !== t.dataset.term; }); own(w);
   });
 })();

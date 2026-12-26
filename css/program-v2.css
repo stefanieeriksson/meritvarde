@@ -1,0 +1,82 @@
+/* css/program-v2.css: the look of the second version of a programme page (/lakarprogrammet/v2). Only loaded there. On <html>: second. Builds on css/pages.css */
+.second .how section.where{display:block}
+.second .where h2{max-width:none;margin-bottom:16px;font-size:34px}
+.second .you{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;margin:0 0 22px;padding:20px 26px;border-radius:14px;background:var(--deep);color:#fff}
+.second .you p{flex:1 1 300px;margin:0;font-size:18px;line-height:1.45}
+.second .you.mine{justify-content:flex-start}
+.second .you>b{font:750 56px/1 var(--head);letter-spacing:-.025em;color:var(--yel)}
+.second .you strong{display:block;font-size:20px}
+.second .you a:not(.cta){color:#fff}
+.second .both{grid-template-columns:320px minmax(0,1fr);gap:14px 48px}
+.second .map svg{mask-image:linear-gradient(transparent,#000 14%)}
+.second .map path{fill:#c4d4fb;stroke:#8ea6e6}
+.second .spot{font-size:15px}
+.second .spot::before{left:1px;width:16px;height:16px;margin-top:-8px}
+.second .spot.left::before{left:auto;right:1px}
+.second .own .spot:not(.in)::before,.second .key span+span::before{background:#8b93ad}
+.second .own .spot:not(.in){color:var(--mute)}
+.second .own tr:not(.in) td b{background:#e9ebf1;color:#5a6284}
+.second .key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:15px}
+.second .key span{position:relative;padding-left:22px}
+.second .key span::before{content:'';position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+/* how they were accepted */
+.second .how section>:is(.share,.split,.paths,.road){max-width:none}
+.second .share{display:flex;gap:3px;height:58px;margin:14px 0 16px}
+.second .share i{display:flex;align-items:center;justify-content:center;min-width:44px;font:750 18px/1 var(--head);color:#fff}
+.second .share i:first-child{border-radius:10px 0 0 10px}
+.second .share i:last-child{border-radius:0 10px 10px 0}
+.second .share .BI,.second .split .BI::before{background:var(--acc)}
+.second .share .HP,.second .split .HP::before{background:var(--yel);color:#141a3c}
+.second .share .BII,.second .split .BII::before{background:#7e9df2}
+.second .share .BII{color:#141a3c}
+.second .share .w4,.second .split .w4::before{background:#c9cfdf;color:#141a3c}
+.second .how .split li{border:0}
+.second .you .cta{background:var(--yel);color:#141a3c}
+.second .how .split{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 20px;margin:0;padding:0;list-style:none}
+.second .how .split li{position:relative;margin:0;padding-left:22px;list-style:none}
+.second .split li::before{content:'';position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:4px}
+.second .split b{display:block;font:750 24px/1.2 var(--head)}
+.second .split small{display:block;color:var(--mute);line-height:1.35}
+.second .either+h3{margin-top:26px}
+.second .plus{margin:10px 0 14px}
+.second .years{padding-top:36px}
+.second .years div{height:120px;margin-bottom:14px}
+/* the gymnasium programmes */
+.second .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.second .paths>div{padding:18px 22px 14px;border:1px solid var(--line);border-radius:12px}
+.second .paths h3{margin:0;font-size:19px}
+.second .paths>div>small{color:var(--mute)}
+.second .how .paths ul{margin:12px 0 0;padding:0;list-style:none}
+.second .how .paths li{position:relative;display:flex;justify-content:space-between;gap:10px;margin:0;padding:8px 0 8px 32px;border-top:1px solid var(--line);list-style:none}
+.second .paths li::before{position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;font:700 14px/22px var(--font);text-align:center}
+.second .paths .yes::before{content:'✓';background:var(--good-bg);color:var(--good)}
+.second .paths .no::before{content:'+';background:var(--butter);color:var(--on-butter)}
+.second .paths li small{color:var(--mute)}
+/* what comes after */
+.second .how .road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:8px 0 0;padding:0;list-style:none}
+.second .how .road li{position:relative;margin:0;padding:34px 18px 0 0;list-style:none}
+.second .road li::before{content:'';position:absolute;left:0;right:0;top:9px;height:4px;background:#c4d4fb}
+.second .road li:last-child::before{right:auto;width:22px}
+.second .road li::after{content:'';position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--acc)}
+.second .road li:last-child::after{background:var(--yel)}
+.second .road b{line-height:1.3}
+.second .road p{margin:4px 0 0;color:var(--mute3);line-height:1.4}
+@media(max-width:800px){
+  .second .where h2{font-size:27px}
+  .second .both{grid-template-columns:minmax(0,1fr)}
+  .second .map{width:250px}
+  .second .you{padding:18px 20px}
+  .second .how .split{grid-template-columns:1fr 1fr}
+  .second .paths{grid-template-columns:1fr}
+  .second .how .road{grid-template-columns:1fr}
+  .second .how .road li{padding:0 0 20px 38px}
+  .second .road li::before{left:9px;right:auto;top:0;bottom:0;width:4px;height:auto}
+  .second .road li:last-child::before{width:0}
+  .second .plus{display:grid;grid-template-columns:1fr;gap:0;padding:8px 18px}
+  .second .plus i{display:none}
+  .second .plus p{display:flex;align-items:baseline;gap:14px;margin:0;padding:8px 0}
+  .second .plus p b{min-width:52px}
+  .second .plus p:last-child{border-top:2px solid var(--deep)}
+  .second .share{height:48px}
+  .second .share i{font-size:15px;min-width:36px}
+}

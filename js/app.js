@@ -200,7 +200,8 @@
   function mine() {
     if (!D) return;
     const c = ready() ? now() : null, mv = c && c.pts ? c.total : 0, say = document.querySelector('.yours'); if (say) say.textContent = mv ? L('Med dina betyg ser det ut så här, om du är behörig.', 'With your grades it looks like this, if you have passed the courses they require.') : '';
-    document.querySelectorAll('[data-took]').forEach(a => {
+    const w = document.querySelector('.where[data-ma]'); if (w) { w.dataset.own = mv ? calc(st().rows, S.y, +w.dataset.ma, 0).total : ''; w.dispatchEvent(new Event('own', { bubbles: true })); } // the map on a programme page: js/where.js
+    document.querySelectorAll('a[data-took]').forEach(a => {
       const own = mv ? calc(st().rows, S.y, +a.dataset.ma, 0).total : 0, t = a.dataset.took.split(',').map(Number), n = t.filter(x => x <= own).length, gap = Math.min(...t) - own; let e = a.querySelector('em'); if (!mv) { if (e) e.remove(); return; }
       if (!e) { e = document.createElement('em'); a.append(e); }
       e.className = n === t.length ? 'all' : n ? 'some' : gap <= 1 ? 'near' : 'far';

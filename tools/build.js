@@ -39,7 +39,7 @@ for (const x of tongues) {
   T[x.code] = { ...T.en, enough: x.enough, put: x.put, calc: x.calc }; HOME[x.code] = '/en';
   pages.push({ lang: x.code, tongue: x, address: GUIDE + '/' + x.code, other: GUIDE, short: x.name, title: x.title, description: x.description, look: 'parents', top: x.top, text: x.text });
 }
-const texts = pages.slice(), SECTIONS = JSON.parse(read('pages/sections.json')); // the parts of the calculator page: the menu scrolls to them, and each has an address
+const texts = pages.filter(p => !p.trial), SECTIONS = JSON.parse(read('pages/sections.json')); // the parts of the calculator page: the menu scrolls to them, and each has an address
 for (const x of SECTIONS) pages.push({ ...pages.find(p => p.address === HOME[x.lang]), ...x, section: x.id });
 const by = Object.fromEntries(pages.map(p => [p.address, p])), isHome = p => p.section || p.address === HOME[p.lang] && !p.tongue; // the calculator page; every other page is a text without the calculator
 
@@ -101,7 +101,9 @@ for (const p of pages) for (const [, a] of (p.top + p.text).matchAll(/href="(\/[
 fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist);
 for (const f of ['icon.svg', 'icon-96.png', 'icon-180.png', 'favicon.ico', 'css', 'js', 'data', 'fonts', 'share']) fs.cpSync(path.join(root, f), path.join(dist, f), { recursive: true });
 for (const f of fs.readdirSync(path.join(dist, 'js'))) fs.writeFileSync(path.join(dist, 'js', f), read('js/' + f).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, ''));
-for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p));
+// A trial (/lakarprogrammet/v2) is not for search engines and has a style file of its own
+const trial = s => s.replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/css/program-v2.css">\n</head>');
+for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), p.trial ? trial(html(p)) : html(p));
 // /truten and /subject are the calculator with something extra (js/app.js). Those in OWN are the whole site in another style, each with a file of its own in css/. /v3 is the usual look, /v2 is without css/v3.css, and /v1 without css/v2.css too: how it looked before 25 Dec 2026
 const OWN = ['kawaii', 'raiders', 'jungle', 'havet', 'arcade', 'norrsken', 'tacos', 'himalaya', 'pappersarbete', 'gti', 'aventyr', 'aventyr2', 'polish'], SKINS = [...OWN, 'v1', 'v2', 'v3'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
 for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('data-skin="v3"', `data-skin="${s}"`).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n${OWN.includes(s) ? `<link rel="stylesheet" href="/css/${s}.css">\n` : ''}</head>`));
@@ -109,7 +111,7 @@ fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== 
 // The page for an address that doesn't exist: Netlify shows 404.html by itself
 const LOST = { lang: 'sv', address: '/404', other: '/en', title: 'Sidan finns inte', description: 'Sidan finns inte.', top: '<h1>Sidan finns inte</h1>\n<p class="lede">Adressen kan vara felskriven, eller så har sidan flyttat.</p>\n<p class="lost"><a class="cta" href="/">Räkna ut ditt meritvärde</a> <a href="/en" lang="en">In English</a></p>', text: '' };
 fs.writeFileSync(path.join(dist, '404.html'), html(LOST).replace(/<article[\s\S]*?<\/article>/, '').replace(/<div class="info">[\s\S]*?<\/p><\/div>/, '').replace(/<link rel="(canonical|alternate)".*\n|<meta property="og:.*\n/g, '').replace(/<meta name="robots".*\n/, '').replace('</head>', '<meta name="robots" content="noindex">\n</head>'));
-fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
+fs.writeFileSync(path.join(dist, '_headers'), extra.concat(pages.filter(p => p.trial).map(p => p.address)).map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);
 if (open) fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + texts.map(p => `<url><loc>${SITE}${p.address}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(`build: ${pages.length} pages, ${open ? 'open to' : 'hidden from'} search engines`);
