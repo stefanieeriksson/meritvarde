@@ -42,7 +42,7 @@
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'), p = a && a.getAttribute('href'); if (p && /^#./.test(p)) { e.preventDefault(); jump(p.slice(1)); return; }
-    if (!PAGES[p] || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (!PAGES[p] || !PAGES[cur] || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); go(p, true, a.matches('.lang') && !PAGES[p][2] && !PAGES[cur][2] && !PAGES[p][1] === !PAGES[cur][1]); // switching language keeps your place
   });
   document.addEventListener('pointerover', e => { const a = e.target.closest && e.target.closest('a[href]'), p = a && a.getAttribute('href'); if (PAGES[p]) load(p).catch(() => {}); }); // ready before the click

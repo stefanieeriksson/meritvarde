@@ -270,3 +270,45 @@ header.site{direction:ltr}
   [dir=rtl] .how .line li{padding:0 38px 22px 0}
   [dir=rtl] .line li::before,[dir=rtl] .line li:last-child::before{left:auto;right:8px}
 }
+/* the map on a programme page, with autumn or spring (tools/programs.js, js/where.js) */
+.where [hidden]{display:none!important}
+.how section.where>*{max-width:none}
+.how section.where>.terms{display:flex;width:max-content;gap:4px;margin:2px 0 18px;padding:4px;border-radius:12px;background:var(--soft)}
+.terms button{min-height:42px;padding:8px 18px;border:0;border-radius:9px;background:none;color:var(--ink);font:650 16px/1.2 var(--font);cursor:pointer}
+.terms button:hover{background:var(--mid)}
+.terms button[aria-pressed=true]{background:var(--acc);color:#fff}
+.both{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px 44px;align-items:start}
+.map{position:relative;aspect-ratio:var(--w)/var(--h)}
+.map svg{display:block;width:100%;height:100%}
+.map path{fill:var(--mid);stroke:var(--mid6);stroke-width:1}
+.spot{position:absolute;display:flex;align-items:center;gap:5px;min-height:24px;margin:-12px 0 0 -9px;padding:0 4px 0 22px;border:0;border-radius:7px;background:none;color:var(--ink);font:500 14px/1 var(--font);white-space:nowrap;cursor:pointer}
+.spot::before{content:'';position:absolute;left:3px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #fff}
+.spot b{font-weight:750}
+.spot.left{margin-left:0;padding:0 22px 0 4px;transform:translateX(calc(-100% + 9px))}
+.spot.left::before{left:auto;right:3px}
+.spot.on{z-index:2;background:#fff;box-shadow:0 0 0 2px var(--acc)}
+/* in the corner where there are no towns */
+.map .said{position:absolute;z-index:3;left:0;top:0;display:grid;gap:2px;width:max-content;max-width:250px;margin:0;padding:10px 14px;border-radius:9px;background:#141a3c;color:#fff;font-size:15px;line-height:1.35;pointer-events:none}
+.where tr.on td{background:var(--soft)}
+.where .tbl :is(td,th):not(:first-child){width:auto;text-align:right}
+.how .ways,.how .near{margin:0;padding:0;list-style:none}
+.how .ways li{margin:0;list-style:none;padding:12px 0;border-top:1px solid var(--line)}
+.ways li:first-child{border-top:0;padding-top:0}
+.ways b{display:block}
+.how .near{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.near li{margin:0}
+.near a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border-radius:10px;background:var(--soft);color:var(--ink);text-decoration:none}
+.near a:hover{background:var(--mid)}
+.near small{color:var(--mute);white-space:nowrap}
+/* the page for an address that doesn't exist */
+.lost{margin-bottom:80px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}
+/* the pages about sources: numbered steps, and a last row like the others */
+.count{padding-left:22px!important}
+.count li{list-style:decimal!important}
+.text .tbl .plain tr:last-child td{font-weight:400}
+.tbl .plain td:last-child{white-space:nowrap}
+@media(max-width:800px){
+  .both{grid-template-columns:minmax(0,1fr)}
+  .map{width:min(250px,72vw);margin:0 auto}
+  .how .near{grid-template-columns:1fr}
+}

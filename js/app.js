@@ -57,8 +57,8 @@
     const lacks = o => { const n = o.m.miss[0]; return '<small class="lack">' + (/^[CD] i /.test(n) ? L('Kräver minst ' + n, 'Requires at least ' + n.replace(' i ', ' in ')) : L('Saknar ', 'Missing ') + both(n)) + '</small>'; };
     const li = (o, how) => '<li' + (how ? ' class="' + how + '"' : '') + '><span><b>' + soft(o.x[0]) + '</b><small>' + place(o.x) + '</small>' + (how === 'one' ? lacks(o) : '') + '</span><em>' + (how === 'over' ? num(o.gap) + L(' till', ' more') : num(o.x[3])) + '</em></li>', list = (n, xs, how) => xs.length ? '<h3>' + n + '</h3><ul>' + xs.map(o => li(o, how)).join('') + '</ul>' : '';
     return '<section class="mean"><h2>' + L('Vad siffran räcker till', 'Where you would have been accepted') + '</h2><p class="got"><b>' + int(made.length) + L(' av ', ' of ') + int(all.length) + '</b> ' + L('program hade släppt in dig på betygen förra hösten.', 'university programs would have accepted your grades last autumn.') + '</p>' +
-      '<p class="have">' + L('Du har kurserna till <b>' + int(can.length) + '</b> av dem.', 'You have the courses for <b>' + int(can.length) + '</b> of them.') + '</p><p class="hint">' + (blank ? L('För ' + blank + ' kan vi inte säga säkert. ', 'For ' + blank + ' we can\'t tell for certain. ') : '') + L('Kolla mot antagning.se innan du söker, för kraven kan ändras.', 'Check with antagning.se before you apply, since requirements can change. Program names are in Swedish, as they are there.') + '</p>' +
-      list(L('Några du hade klarat', 'Some you would have made'), under) + list(L('En kurs ifrån', 'One course away'), one, 'one') + list(L('Precis utom räckhåll', 'Just out of reach'), over, 'over') + '</section>';
+      '<p class="have">' + L('Du har kurserna till <b>' + int(can.length) + '</b> av dem.', 'You meet the course requirements for <b>' + int(can.length) + '</b> of them.') + '</p><p class="hint">' + (blank ? L('För ' + blank + ' kan vi inte säga säkert. ', 'For ' + blank + ' we can\'t tell for certain. ') : '') + L('Kolla mot antagning.se innan du söker, för kraven kan ändras.', 'Check with antagning.se before you apply, since requirements can change. Program names are in Swedish, as they are there.') + '</p>' +
+      list(L('Några du hade klarat', 'Programs that would have accepted you'), under) + list(L('En kurs ifrån', 'One course away'), one, 'one') + list(L('Precis utom räckhåll', 'Just out of reach'), over, 'over') + '</section>';
   }
   // What has to be read before a level: nobody can take Matematik 5 without Matematik 4. A number is points: fortsättning nivå 2 is 200 points of fortsättning.
   const FIRST = { 11: { 'Matematik 3': 'Matematik 2', 'Matematik 4': 'Matematik 3', 'Matematik 5': 'Matematik 4', 'Matematik – specialisering': 'Matematik 4', 'Moderna språk 4': 'Moderna språk 3', 'Moderna språk 5': 'Moderna språk 4' }, 25: { 'Matematik – specialisering B': ['Matematik – fortsättning', 100], 'Matematik – specialisering C': ['Matematik – fortsättning', 100], 'Matematik – fördjupning': ['Matematik – fortsättning', 200], 'Moderna språk – fördjupning': ['Moderna språk – fortsättning', 200] } };
@@ -81,7 +81,7 @@
   }
   function lift(c) {
     const xs = lifts(c); if (!xs.length) return '';
-    return '<section class="lift"><h2>' + L('Det här lyfter mest', 'What would raise it most') + '</h2><ul>' + xs.map(x => '<li><span>' + E(x[0]) + '</span><em>+' + num(x[1]) + '</em></li>').join('') + '</ul></section>';
+    return '<section class="lift"><h2>' + L('Det här lyfter mest', 'The best ways to raise your merit rating') + '</h2><ul>' + xs.map(x => '<li><span>' + E(x[0]) + '</span><em>+' + num(x[1]) + '</em></li>').join('') + '</ul></section>';
   }
   // Truten is only shown at /truten until it is out (js/pages.js adds the line in the footer).
   const truten = () => location.pathname.replace(/\/$/, '') !== '/truten' ? '' : '<section class="truten"><h2>' + L('Vet du inte vad du vill bli?', 'Not sure what you want to be?') + '</h2><p>' + L('I Truten kan du prova en dag på jobbet i olika yrken, och se vilka utbildningar som leder dit.', 'In Truten you can try a day at work in different jobs, and see which programs lead there.') + '</p><a href="' + TRUTEN + '">' + L('Öppna Truten', 'Open Truten') + '</a></section>';
@@ -105,12 +105,12 @@
   }
   function choose() {
     const T = st(), p = prog(), set = isSet(), ask = asking();
-    const done1 = [set && ['y', L('Började', 'Started'), S.y === '11' ? L('2024 eller tidigare', '2024 or earlier') : L('2025 eller senare', '2025 or later')], p && ['prog', L('Program', 'Program'), p.n], p && p.inr && T.inr && ['inr', L('Inriktning', 'Orientation'), T.inr]].filter(Boolean);
+    const done1 = [set && ['y', L('Började', 'Started'), S.y === '11' ? L('2024 eller tidigare', '2024 or earlier') : L('2025 eller senare', '2025 or later')], p && ['prog', L('Program', 'Program'), p.n], p && p.inr && T.inr && ['inr', L('Inriktning', 'Specialization'), T.inr]].filter(Boolean);
     let h = done1.length ? '<div class="chosen">' + done1.map(x => '<button type="button" data-ask="' + x[0] + '" aria-expanded="' + (ask === x[0]) + '"><small>' + x[1] + '</small><b>' + E(x[2]) + '</b><span>' + L('Ändra', 'Change') + '</span></button>').join('') + '</div>' : '';
     const list = (xs, key, cur) => '<div class="chips">' + xs.map(x => chip('data-' + key + '="' + E(x[0]) + '"', cur === x[0], x[1], x[1])).join('') + '</div>';
     if (ask === 'y') h += '<section class="panel q"><h2>' + L('När började du gymnasiet?', 'When did you start gymnasium (upper secondary school)?') + '</h2><div class="year">' + YEARS().map(x => '<button type="button" data-y="' + x[0] + '" aria-pressed="' + !!(set && S.y === x[0]) + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join('') + '</div></section>';
-    if (ask === 'prog') { const P = D.gy[S.y].programs; h += '<section class="panel q"><h2>' + L('Vilket program går du?', 'Which program are you in?') + '</h2><h3>' + L('Högskoleförberedande', 'Preparing for university') + '</h3>' + list(P.filter(x => !x.voc).map(x => [x.id, x.n]), 'pb', T.prog) + '<h3>' + L('Yrkesprogram', 'Vocational') + '</h3>' + list(P.filter(x => x.voc && !x.old).map(x => [x.id, x.n]), 'pb', T.prog) + '</section>'; }
-    if (ask === 'inr') h += '<section class="panel q"><h2>' + L('Vilken inriktning?', 'Which orientation?') + '</h2>' + list(p.inr.map(x => [x.n, x.n]), 'ib', T.inr) + '</section>';
+    if (ask === 'prog') { const P = D.gy[S.y].programs; h += '<section class="panel q"><h2>' + L('Vilket program går du?', 'Which gymnasium program are you in?') + '</h2><h3>' + L('Högskoleförberedande', 'Preparing for university') + '</h3>' + list(P.filter(x => !x.voc).map(x => [x.id, x.n]), 'pb', T.prog) + '<h3>' + L('Yrkesprogram', 'Vocational') + '</h3>' + list(P.filter(x => x.voc && !x.old).map(x => [x.id, x.n]), 'pb', T.prog) + '</section>'; }
+    if (ask === 'inr') h += '<section class="panel q"><h2>' + L('Vilken inriktning?', 'Which specialization?') + '</h2>' + list(p.inr.map(x => [x.n, x.n]), 'ib', T.inr) + '</section>';
     return h;
   }
   function more(r, i) { // what opens under a course: language level, points, remove
@@ -133,11 +133,11 @@
   const missing = () => prog().total - st().rows.reduce((x, r) => x + r.p, 0);
   function pill() {
     const n = missing(), g = st().rows.reduce((x, r) => x + (r.g ? 0 : r.p), 0), one = (c, t) => '<span class="pts ' + c + '">' + t + '</span>', pts = x => int(x) + L(' poäng', ' points');
-    return '<div class="todo">' + ((n > 0 ? one('less', L('Kurser saknas: ', 'Courses missing: ') + pts(n)) : n ? one('over', L('Kurser för mycket: ', 'Too many courses: ') + pts(-n)) : '') + (g ? one('less', L('Betyg saknas: ', 'Grades missing: ') + pts(g)) : '') || one('all', L('Alla kurser och betyg är med', 'All courses and grades are in'))) + '</div>';
+    return '<div class="todo">' + ((n > 0 ? one('less', L('Kurser saknas: ' + pts(n), 'Add ' + int(n) + ' more points of courses')) : n ? one('over', L('Kurser för mycket: ', 'Too many courses: ') + pts(-n)) : '') + (g ? one('less', L('Betyg saknas: ', 'Grades missing: ') + pts(g)) : '') || one('all', L('Alla kurser och betyg är med', 'All courses and grades are in'))) + '</div>';
   }
   function addBox() {
     const whole = L('Programmet är på ', 'The program is ') + int(prog().total) + L(' poäng. ', ' points. ') + (missing() < 0 ? L('Kurser utöver det räknas bara om de krävs eller ger meritpoäng, så ta bort de andra. ', 'Courses on top of that only count if they are required or give merit points, so remove the others. ') : '');
-    return '<section class="panel add5"><h2>' + L('Har du läst något mer?', 'Have you taken anything more?') + '</h2>' + pill() + '<p class="hint">' + whole + L('De här kan ge meritpoäng. Sök efter andra ', 'These can give merit points. Search for other ') + words() + '.</p><form data-addform><input name="s" data-more="1" aria-label="' + L('Sök ', 'Search ') + word() + '" placeholder="' + L('Sök ', 'Search ') + word() + '" autocomplete="off"></form><p class="added" role="status">' + (S.added ? E(S.added) + L(' finns nu i listan ovanför. Fyll i betyget där.', ' is in the list above now. Fill in the grade there.') : '') + '</p><div class="chips" id="sug">' + sug('') + '</div></section>';
+    return '<section class="panel add5"><h2>' + L('Har du läst något mer?', 'Have you taken any extra courses?') + '</h2>' + pill() + '<p class="hint">' + whole + L('De här kan ge meritpoäng. Sök efter andra ', 'These can give merit points. Search for other ') + words() + '.</p><form data-addform><input name="s" data-more="1" aria-label="' + L('Sök ', 'Search ') + word() + '" placeholder="' + L('Sök ', 'Search ') + word() + '" autocomplete="off"></form><p class="added" role="status">' + (S.added ? E(S.added) + L(' finns nu i listan ovanför. Fyll i betyget där.', ' is in the list above now. Fill in the grade there.') : '') + '</p><div class="chips" id="sug">' + sug('') + '</div></section>';
   }
   // A course that a programme requires gives no merit points there. A line by the number, shown only when it would change the number.
   // What the programme requires, as far as it matters here: maths and languages count only when the student has merit points from them to lose.
@@ -148,8 +148,8 @@
     const M = a ? ['', 'Matematik 2', 'Matematik 3', 'Matematik 4'] : ['', 'Matematik nivå 2', 'Matematik – fortsättning nivå 1', 'Matematik – fortsättning nivå 2'], sp = a ? 'Moderna språk 3' : 'Moderna språk – fortsättning nivå 1';
     if (!S.nd) {
       const what = [M[T.ma], T.sp && sp].filter(Boolean).map(both).join(L(' och ', ' and ')), btn = '<button type="button" class="edit" data-nd="1">' + (what ? L('Ändra', 'Change') : L('Räkna om', 'Recalculate')) + '</button>';
-      return '<div class="need"><p>' + (what ? (plain.total === c.total ? '<b>' + L('Samma siffra', 'The same number') + '</b>' : '<b>' + num(c.total) + L(' i stället för ', ' instead of ') + num(plain.total) + '</b>') + L(' när utbildningen kräver ', ' when the program requires ') + E(what) + '.'
-        : '<b>' + L('Kräver utbildningen du vill till matte eller språk?', 'Does the program you want require math or languages?') + '</b> ' + L('Då ger de kurserna inga meritpoäng dit, och din siffra blir lägre.', 'Then those courses give no merit points there, and your number is lower.')) + ' ' + btn + '</p></div>';
+      return '<div class="need"><p>' + (what ? (plain.total === c.total ? '<b>' + L('Samma siffra', 'The same merit rating') + '</b>' : '<b>' + num(c.total) + L(' i stället för ', ' instead of ') + num(plain.total) + '</b>') + L(' när utbildningen kräver ', ' when the program requires ') + E(what) + '.'
+        : '<b>' + L('Kräver utbildningen du vill till matte eller språk?', 'Does the program you want require math or languages?') + '</b> ' + L('Då ger de kurserna inga meritpoäng dit, och din siffra blir lägre.', 'Then those courses give no merit points there, and your merit rating is lower.')) + ' ' + btn + '</p></div>';
     }
     const J = [L('Inget av det här', 'None of these'), L('Sjuksköterska, fysioterapeut', 'Nurse, physiotherapist'), L('Civilekonom, högskoleingenjör', 'Business (civilekonom), engineer (3 years)'), L('Civilingenjör, läkare', 'Engineer (5 years), doctor')];
     return '<div class="need open"><h3>' + L('Vad vill du läsa?', 'What do you want to study?') + '</h3><div class="chips">' + (can.ma ? J : []).map((x, k) => '<button type="button" class="chip" data-setr="ma:' + k + '" aria-pressed="' + (T.ma === k) + '">' + x + '<small>' + (k ? L('kräver ', 'requires ') + E(both(M[k])) : L('ingen särskild matte', 'no special math')) + '</small></button>').join('') + '</div>' +
@@ -186,7 +186,7 @@
   /* ---------- drawing and events ---------- */
   document.addEventListener('page', () => { mine(); badge(); });
   // The groups are those on the school's study plan. A row's k is set by fillRows; a course the student has added has none and comes last. At /subject the groups are by subject.
-  const PLAN = () => [L('Gymnasiegemensamma ämnen', 'Courses everyone takes'), L('Programgemensamma ämnen', 'Program courses'), L('Inriktning', 'Orientation'), L('Fördjupning och individuellt val', 'Specialisation and own choices')], BYSUBJECT = /^\/subject\/?$/.test(location.pathname);
+  const PLAN = () => [L('Gymnasiegemensamma ämnen', 'Courses everyone takes'), L('Programgemensamma ämnen', 'Program courses'), L('Inriktning', 'Specialization'), L('Fördjupning och individuellt val', 'Specialization and electives')], BYSUBJECT = /^\/subject\/?$/.test(location.pathname);
   function planOf(r) {
     if (r.k != null) return r.k; const p = prog(), k = p ? Object.keys(p.s).indexOf(r.s) : -1, i = p && (p.inr || []).find(x => x.n === st().inr);
     return k >= 0 ? (k < shared(p) ? 0 : 1) : i && i.s[r.s] ? 2 : 3;

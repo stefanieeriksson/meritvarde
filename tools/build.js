@@ -50,6 +50,8 @@ function programmes(lang) { // what it takes to get in, right after the calculat
   const card = a => { const w = programs.WORDS.find(x => x.address === a) || fail('no page for ' + a), x = by[lang === 'sv' ? a : w.en.address]; return `<li><a href="${x.address}" data-took="${x.each}" data-ma="${x.ma}"><b>${cap(x.short)}</b><small>${x.took}</small></a></li>`; };
   return `<section class="links"><h2>${T[lang].into}</h2><p>${T[lang].took} <span class="yours"></span></p><div class="areas">` + AREAS.map(([sv, en, xs]) => `<div><h3>${lang === 'sv' ? sv : en}</h3><ul>${xs.map(card).join('')}</ul></div>`).join('') + '</div></section>';
 }
+// {{near:/a,/b}} on a programme page: links to similar programmes, with what they took
+for (const p of pages) if (p.kind === 'program') p.text = p.text.replace(/{{near:(.*?)}}/g, (m, a) => '<ul class="near">' + a.split(',').map(s => { const w = programs.WORDS.find(x => x.address === s) || fail('no page for ' + s), x = by[p.lang === 'sv' ? s : w.en.address]; return `<li><a href="${x.address}"><b>${cap(x.short)}</b><small>${x.took}</small></a></li>`; }).join('') + '</ul>');
 const cards = lang => `<section class="links"><h2>${T[lang].more}</h2><ul class="cards">${texts.filter(x => x.lang === lang && x.say).map(x => `<li><a href="${x.address}"><b>${/<h1>(.*?)<\/h1>/.exec(x.top)[1]}</b><small>${x.say}</small></a></li>`).join('')}</ul></section>`;
 const sources = p => p.tongue ? `<p class="src">${p.tongue.check.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>')}</p>` : /<p class="src">[\s\S]*?<\/p>/.exec(by[HOME[p.lang]].text)[0];
 function links(p, sib) { // for search engines. A section is the same page as the calculator, so they are told that the calculator page is the one to show
@@ -67,8 +69,11 @@ const NAMED = `<script type="application/ld+json">${JSON.stringify({ '@context':
 const share = p => [['title', p.title], ['description', p.description], ['url', HERE + p.address], ['image', `${HERE}/share/${p.lang === 'sv' ? 'sv' : 'en'}.png`], ['image:width', '1200'], ['image:height', '630'], ['image:alt', p.lang === 'sv' ? 'Meritvärde.nu: Räkna ut ditt meritvärde. Ett diagram över antagningspoängen, med ett streck vid ditt meritvärde.' : 'Meritvärde.nu: Calculate your meritvärde. A chart of the admission scores, with a line at your meritvärde.'], ['type', 'website'], ['site_name', 'Meritvärde.nu']]
   .map(([k, v]) => `<meta property="og:${k}" content="${attr(v)}">`).join('\n') + '\n<meta name="twitter:card" content="summary_large_image">';
 
+// When the figures and the rules were last updated and checked: change it every time that is done. The dates per source are on the pages about sources (pages/sv/kallor.html, pages/en/sources.html)
+const UPDATED = { sv: 'december 2026', en: 'December 2026' };
+const updated = p => p.lang === 'sv' ? `<p>Uppgifterna uppdaterades i ${UPDATED.sv}. <a href="/kallor">Källor och hur vi räknar</a></p>` : `<p${p.tongue ? ' lang="en" dir="ltr"' : ''}>Data last updated in ${UPDATED.en}. <a href="/en/sources">Sources and how we calculate</a></p>`;
 // The bottom of every page: who is behind the site. In English on the guide for parents in more languages
-const maker = p => p.lang === 'sv' ? `<p>Meritvärde.nu görs av ${COMPANY[0]}, org.nr ${COMPANY[1]}, ${COMPANY[2]}.</p>` : `<p${p.tongue ? ' lang="en" dir="ltr"' : ''}>Meritvärde.nu is made by ${COMPANY[0]}, org. no. ${COMPANY[1]}, ${COMPANY[2]}.</p>`;
+const maker = p => updated(p) + (p.lang === 'sv' ? `<p>Meritvärde.nu görs av ${COMPANY[0]}, org.nr ${COMPANY[1]}, ${COMPANY[2]}.</p>` : `<p${p.tongue ? ' lang="en" dir="ltr"' : ''}>Meritvärde.nu is made by ${COMPANY[0]}, org. no. ${COMPANY[1]}, ${COMPANY[2]}.</p>`);
 
 // For speed: the styles are written into the page, and what the page needs is asked for at once. Comments and line breaks are for us, not for the visitor
 const CSS = ['base', 'look', 'pages', 'v2', 'v3'].map(f => read(`css/${f}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/url\(\.\.\//g, 'url(/');
@@ -101,6 +106,9 @@ for (const p of pages) fs.writeFileSync(path.join(dist, file(p.address)), html(p
 const OWN = ['kawaii', 'raiders', 'jungle', 'havet', 'arcade', 'norrsken', 'tacos', 'himalaya', 'pappersarbete', 'gti', 'aventyr', 'aventyr2', 'polish'], SKINS = [...OWN, 'v1', 'v2', 'v3'], extra = ['/truten', '/subject', ...SKINS.map(s => '/' + s)];
 for (const s of SKINS) fs.writeFileSync(path.join(dist, s + '.html'), html(by['/']).replace('data-skin="v3"', `data-skin="${s}"`).replace(/<meta name="robots".*\n|<link rel="(canonical|alternate)".*\n/g, '').replace('</head>', `<meta name="robots" content="noindex">\n${OWN.includes(s) ? `<link rel="stylesheet" href="/css/${s}.css">\n` : ''}</head>`));
 fs.writeFileSync(path.join(dist, '_redirects'), pages.filter(p => p.address !== '/').map(p => `${p.address} /${file(p.address)} 200`).concat(extra.map(a => `${a} /${SKINS.includes(a.slice(1)) ? a.slice(1) : 'index'}.html 200`)).join('\n') + '\n');
+// The page for an address that doesn't exist: Netlify shows 404.html by itself
+const LOST = { lang: 'sv', address: '/404', other: '/en', title: 'Sidan finns inte', description: 'Sidan finns inte.', top: '<h1>Sidan finns inte</h1>\n<p class="lede">Adressen kan vara felskriven, eller så har sidan flyttat.</p>\n<p class="lost"><a class="cta" href="/">Räkna ut ditt meritvärde</a> <a href="/en" lang="en">In English</a></p>', text: '' };
+fs.writeFileSync(path.join(dist, '404.html'), html(LOST).replace(/<article[\s\S]*?<\/article>/, '').replace(/<div class="info">[\s\S]*?<\/p><\/div>/, '').replace(/<link rel="(canonical|alternate)".*\n|<meta property="og:.*\n/g, '').replace(/<meta name="robots".*\n/, '').replace('</head>', '<meta name="robots" content="noindex">\n</head>'));
 fs.writeFileSync(path.join(dist, '_headers'), extra.map(a => a + '\n  X-Robots-Tag: noindex\n').join(''));
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${open ? 'Sitemap: ' + SITE + '/sitemap.xml\n' : ''}`);
 if (open) fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + texts.map(p => `<url><loc>${SITE}${p.address}</loc></url>`).join('\n') + '\n</urlset>\n');
